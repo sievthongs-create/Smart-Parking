@@ -1,0 +1,43 @@
+# ==============================================================================
+# Netlify Production Deployment Configuration
+# Smart Parking Cambodia (ParkEase)
+# ==============================================================================
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["data/**"]
+
+# 1. API Proxy: Forward all /api/* calls to Netlify serverless function
+# 'force = true' guarantees that /api/* requests are handled by the backend function
+# and NEVER fall through to the React SPA index.html
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+# 2. Health check endpoint for external uptime monitors & probes
+[[redirects]]
+  from = "/health"
+  to = "/.netlify/functions/api/health"
+  status = 200
+  force = true
+
+# 3. SPA Fallback: Route all client-side view paths to the single-page application
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# 4. Self-hosted Font Assets: CORS + long-lived cache for preload crossorigin
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=31536000, immutable"
+

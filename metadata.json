@@ -1,0 +1,10 @@
+{
+  "name": "Remix Remix Remix Remix Remix Remix 1-Smart Parking Cambodia",
+  "description": "Find Parking Easier · Save Time · Smarter Cities. Real-time parking locator, reservations, KHQR payments, operator management dashboard, and AI camera vehicle detection.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
