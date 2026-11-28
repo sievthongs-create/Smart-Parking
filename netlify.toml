@@ -4,6 +4,9 @@
 # ==============================================================================
 
 [build]
+  # Override the dashboard "Base directory" setting, which points at a file
+  # (package.json) instead of a folder. The project lives at the repo root.
+  base = "/"
   command = "npm run build"
   publish = "dist"
   functions = "netlify/functions"
