@@ -51,11 +51,12 @@ export const ReportsExportModal: React.FC<ReportsExportModalProps> = ({ onClose,
 <head>
   <meta charset="utf-8">
   <title>Smart Parking Cambodia - Facility Operations Report (${dateRange})</title>
-  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Noto+Sans+Khmer:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Battambang:wght@400;700&family=Noto+Sans+Khmer:wght@400;700&display=swap" rel="stylesheet">
   <style>
+    @font-face { font-family: 'Inter'; font-weight: 400 900; src: local('Inter'), url('${window.location.origin}/fonts/inter-latin.woff2') format('woff2'); }
     @font-face { font-family: 'Khmer OS Battambang'; font-weight: 400; src: local('Khmer OS Battambang'), local('KhmerOSBattambang'), url('${window.location.origin}/fonts/battambang-khmer-400.woff2') format('woff2'); unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC; }
     @font-face { font-family: 'Khmer OS Battambang'; font-weight: 700; src: local('Khmer OS Battambang Bold'), local('Khmer OS Battambang'), local('KhmerOSBattambang'), url('${window.location.origin}/fonts/battambang-khmer-700.woff2') format('woff2'); unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC; }
-    body { font-family: 'Khmer OS Battambang', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, 'Battambang', 'Noto Sans Khmer', sans-serif; padding: 28px; color: #0f172a; margin: 0; line-height: 1.6; }
+    body { font-family: 'Khmer OS Battambang', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, 'Battambang', 'Noto Sans Khmer', sans-serif; padding: 28px; color: #0f172a; margin: 0; line-height: 1.6; }
     h1 { color: #1e3a8a; font-size: 22px; margin-bottom: 4px; }
     p.subtitle { color: #64748b; font-size: 13px; margin-top: 0; }
     .kpis { display: flex; gap: 16px; margin: 20px 0; }

@@ -1105,8 +1105,12 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
             {/* Brand column */}
             <div className="md:col-span-5 space-y-3">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-md bg-[#0D6B4E] text-white font-bold flex items-center justify-center text-sm">
-                  P
+                <div className="w-7 h-7 rounded-md bg-white overflow-hidden flex items-center justify-center shadow-xs shrink-0">
+                  <img
+                    src="/assets/logo-white.png?v=2"
+                    alt="Smart Parking"
+                    className="w-full h-full object-contain bg-white"
+                  />
                 </div>
                 <span className="font-bold text-base text-white tracking-tight">ParkEase Cambodia</span>
               </div>

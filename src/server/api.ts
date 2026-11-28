@@ -101,6 +101,15 @@ async function acquireBookingLock<T>(key: string, fn: () => Promise<T>): Promise
 
 const router = express.Router();
 
+// API Health Probe
+router.get('/health', (_req: Request, res: Response) => {
+  res.json({
+    status: 'ok',
+    uptime: Math.floor(process.uptime()),
+    timestamp: new Date().toISOString(),
+  });
+});
+
 // Mount Overstay Detection and Alert System
 router.use('/overstay', overstayRoutes);
 
@@ -3291,6 +3300,14 @@ router.get('/maps/reverse-geocode', async (req: Request, res: Response) => {
   } catch (err: any) {
     res.status(502).json({ error: err?.message || 'Reverse geocoding request failed' });
   }
+});
+
+// Catch-all for unmatched /api/* routes so they never fall through to Vite proxy or SPA HTML
+router.use((req: Request, res: Response) => {
+  res.status(404).json({
+    error: 'API endpoint not found',
+    path: req.originalUrl,
+  });
 });
 
 export default router;

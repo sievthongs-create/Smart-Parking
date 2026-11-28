@@ -145,8 +145,12 @@ export const AuthPanel: React.FC<AuthPanelProps> = ({
         {/* Card Header with ParkEase Branding */}
         <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 text-white p-6 sm:p-7 border-b border-slate-800">
           <div className="flex items-center gap-3.5 mb-2">
-            <div className="w-11 h-11 rounded-2xl bg-[#0D6B4E] text-white flex items-center justify-center font-black text-xl shadow-md shadow-emerald-950/40 border border-emerald-400/20">
-              P
+            <div className="w-11 h-11 rounded-2xl bg-white overflow-hidden flex items-center justify-center shadow-md shadow-slate-950/30 border border-white/80 shrink-0">
+              <img
+                src="/assets/logo-white.png?v=2"
+                alt="Smart Parking"
+                className="w-full h-full object-contain bg-white"
+              />
             </div>
             <div>
               <div className="flex items-center gap-2">

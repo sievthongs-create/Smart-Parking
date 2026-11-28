@@ -1,9 +1,35 @@
 @import "tailwindcss";
 
 /*
+ * Inter — English / Latin typography across weights 400, 500, 600, 700 (and 800/900 via variable axis)
+ * Self-hosted WOFF2 with Google Fonts CDN fallback.
+ */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: local('Inter'),
+       url('/fonts/inter-latin-ext.woff2') format('woff2'),
+       url('https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: local('Inter'),
+       url('/fonts/inter-latin.woff2') format('woff2'),
+       url('https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/*
  * Khmer OS Battambang — scoped strictly to Khmer Unicode script ranges
  * (U+1780-17FF Khmer, U+19E0-19FF Khmer Symbols, U+200C-200D joiners, U+25CC dotted circle)
- * so English/Latin glyphs continue to use Plus Jakarta Sans / Inter / JetBrains Mono.
+ * so English/Latin glyphs continue to use Inter (or JetBrains Mono for .font-mono).
  */
 @font-face {
   font-family: 'Khmer OS Battambang';
@@ -95,13 +121,13 @@
 
 :root {
   --font-khmer: 'Khmer OS Battambang', 'Battambang', 'Noto Sans Khmer', 'Khmer OS', 'Khmer OS System';
-  --font-english: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-app-sans: 'Khmer OS Battambang', 'Plus Jakarta Sans', 'Inter', 'Battambang', 'Noto Sans Khmer', 'Khmer OS', 'Khmer OS System', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-english: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-app-sans: 'Khmer OS Battambang', 'Inter', 'Battambang', 'Noto Sans Khmer', 'Khmer OS', 'Khmer OS System', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-app-mono: 'Khmer OS Battambang', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @theme {
-  --font-sans: 'Khmer OS Battambang', 'Plus Jakarta Sans', 'Inter', 'Battambang', 'Noto Sans Khmer', 'Khmer OS', 'Khmer OS System', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: 'Khmer OS Battambang', 'Inter', 'Battambang', 'Noto Sans Khmer', 'Khmer OS', 'Khmer OS System', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: 'Khmer OS Battambang', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 

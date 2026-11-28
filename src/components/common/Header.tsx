@@ -110,8 +110,12 @@ export const Header: React.FC = () => {
               className="flex items-center gap-2 text-left group cursor-pointer focus:outline-hidden"
               aria-label="ParkEase Home"
             >
-              <div className="w-8 h-8 rounded-xl bg-[#0D6B4E] text-white flex items-center justify-center font-black text-base shadow-xs shadow-[#0D6B4E]/30 group-hover:bg-[#0A5C43] transition">
-                P
+              <div className="w-8 h-8 rounded-xl bg-white border border-slate-200/80 overflow-hidden flex items-center justify-center shadow-xs group-hover:opacity-90 transition shrink-0">
+                <img
+                  src="/assets/logo-white.png?v=2"
+                  alt="Smart Parking"
+                  className="w-full h-full object-contain bg-white"
+                />
               </div>
               <div className="leading-none">
                 <span className="text-base sm:text-lg font-black tracking-tight text-slate-900 block">
