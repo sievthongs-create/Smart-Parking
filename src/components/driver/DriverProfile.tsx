@@ -94,7 +94,7 @@ export const DriverProfile: React.FC<DriverProfileProps> = ({
             <div className="flex items-center gap-3.5 min-w-0">
               <div className="relative w-14 h-14 rounded-2xl overflow-hidden shadow-sm border border-slate-100 bg-slate-50 shrink-0">
                 <img
-                  src="/src/assets/images/cambodia_driver_avatar_1791127538832.jpg"
+                  src="/assets/images/cambodia_driver_avatar_1791127538832.jpg"
                   alt={displayName}
                   className="w-full h-full object-cover"
                 />

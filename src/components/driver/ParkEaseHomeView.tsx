@@ -43,6 +43,7 @@ import {
 import { Button } from '../ui/Button';
 import { ActiveBookingCard } from './ActiveBookingCard';
 import { authClient } from '../../services/authClient';
+import { LeafletPhnomPenhMap } from './LeafletPhnomPenhMap';
 import { navigateTo } from '../../services/router';
 import {
   getGoogleMapParkingAreaUrl,
@@ -104,7 +105,18 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
   const [isPolicyModalOpen, setIsPolicyModalOpen] = useState<'terms' | 'privacy' | 'support' | null>(null);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
-  const hasGoogleMapsApiKey = Boolean(import.meta.env.VITE_GOOGLE_MAPS_API_KEY);
+  const [mapsAuthFailed, setMapsAuthFailed] = useState<boolean>(
+    Boolean((window as any).__gmpMapsFailed)
+  );
+
+  useEffect(() => {
+    const handleMapsFailure = () => setMapsAuthFailed(true);
+    window.addEventListener('gmp-quota-exceeded', handleMapsFailure);
+    return () => window.removeEventListener('gmp-quota-exceeded', handleMapsFailure);
+  }, []);
+
+  const hasGoogleMapsApiKey =
+    Boolean(import.meta.env.VITE_GOOGLE_MAPS_API_KEY) && !mapsAuthFailed;
 
   // Overstay Enforcement & Unsettled Charge Banner
   const [driverUnpaidOverstay, setDriverUnpaidOverstay] = useState<any | null>(null);
@@ -550,11 +562,23 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                     <div className="relative w-18 h-18 rounded-xl overflow-hidden shrink-0 bg-slate-900 border border-slate-200 shadow-2xs">
                       <img
                         key={`${heroLot?.id}-m-img`}
-                        src={getGoogleMapParkingAreaUrl(heroLot?.lat || 11.5695, heroLot?.lng || 104.9218, 240, 240, 18, 'hybrid') || heroLot?.imageUrl}
+                        src={
+                          (hasGoogleMapsApiKey &&
+                            getGoogleMapParkingAreaUrl(
+                              heroLot?.lat || 11.5695,
+                              heroLot?.lng || 104.9218,
+                              240,
+                              240,
+                              18,
+                              'hybrid'
+                            )) ||
+                          heroLot?.imageUrl ||
+                          '/assets/images/city_center_garage_1793253328222.jpg'
+                        }
                         alt={heroLot?.name || 'Parking'}
                         className="w-full h-full object-cover"
                         onError={(e) => {
-                          (e.target as HTMLImageElement).src = '/src/assets/images/city_center_garage_1793253328222.jpg';
+                          (e.target as HTMLImageElement).src = '/assets/images/city_center_garage_1793253328222.jpg';
                         }}
                       />
                       <div className="absolute top-1 left-1 bg-slate-950/85 text-[8px] font-black text-white px-1.5 py-0.5 rounded-full flex items-center gap-1 border border-white/20">
@@ -605,38 +629,59 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
 
             </div>
 
-            {/* Desktop Side Column: Live Interactive Google Maps Location Showcase */}
+            {/* Desktop Side Column: Live Interactive Map Showcase (Google Maps or Leaflet OpenStreetMap fallback) */}
             <div className="hidden lg:block lg:col-span-5 relative">
               <div className="relative w-full aspect-16/11 rounded-3xl overflow-hidden border border-neutral-200/90 bg-slate-950 shadow-xl group">
-                {/* Real Google Maps Location Image */}
-                <img
-                  key={`${heroLot?.id}-${heroViewMode}`}
-                  src={
-                    heroViewMode === 'parking_area'
-                      ? getGoogleMapParkingAreaUrl(heroLot?.lat || 11.5564, heroLot?.lng || 104.9282, 720, 460, 18, 'hybrid') || heroLot?.imageUrl
-                      : heroViewMode === 'satellite'
-                      ? getGoogleSatelliteMapUrl(heroLot?.lat || 11.5564, heroLot?.lng || 104.9282, 720, 460, 19) || heroLot?.imageUrl
-                      : heroViewMode === 'roadmap'
-                      ? getGoogleRoadmapParkingUrl(heroLot?.lat || 11.5564, heroLot?.lng || 104.9282, 720, 460, 17) || heroLot?.imageUrl
-                      : getGoogleStreetViewUrl(heroLot?.lat || 11.5564, heroLot?.lng || 104.9282, 720, 460) || getGoogleMapParkingAreaUrl(heroLot?.lat || 11.5564, heroLot?.lng || 104.9282, 720, 460) || heroLot?.imageUrl
-                  }
-                  alt={heroLot ? `${heroLot.name} Google Maps Location` : 'Google Maps Location'}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-102"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = '/src/assets/images/city_center_garage_1793253328222.jpg';
-                  }}
-                />
+                {hasGoogleMapsApiKey || heroViewMode === 'streetview' ? (
+                  <img
+                    key={`${heroLot?.id}-${heroViewMode}`}
+                    src={
+                      hasGoogleMapsApiKey
+                        ? heroViewMode === 'parking_area'
+                          ? getGoogleMapParkingAreaUrl(heroLot?.lat || 11.5564, heroLot?.lng || 104.9282, 720, 460, 18, 'hybrid') || heroLot?.imageUrl
+                          : heroViewMode === 'satellite'
+                          ? getGoogleSatelliteMapUrl(heroLot?.lat || 11.5564, heroLot?.lng || 104.9282, 720, 460, 19) || heroLot?.imageUrl
+                          : heroViewMode === 'roadmap'
+                          ? getGoogleRoadmapParkingUrl(heroLot?.lat || 11.5564, heroLot?.lng || 104.9282, 720, 460, 17) || heroLot?.imageUrl
+                          : getGoogleStreetViewUrl(heroLot?.lat || 11.5564, heroLot?.lng || 104.9282, 720, 460) || getGoogleMapParkingAreaUrl(heroLot?.lat || 11.5564, heroLot?.lng || 104.9282, 720, 460) || heroLot?.imageUrl
+                        : heroLot?.imageUrl || '/assets/images/city_center_garage_1793253328222.jpg'
+                    }
+                    alt={heroLot ? `${heroLot.name} Map Location` : 'Parking Location'}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-102"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = '/assets/images/city_center_garage_1793253328222.jpg';
+                    }}
+                  />
+                ) : (
+                  <LeafletPhnomPenhMap
+                    lots={lots}
+                    selectedLot={heroLot || null}
+                    onSelectLot={(lot) => {
+                      if (lot) {
+                        setActiveHeroLotId(lot.id);
+                        setSelectedLot(lot);
+                      }
+                    }}
+                    userLocation={userLocation}
+                    center={heroLot ? { lat: heroLot.lat, lng: heroLot.lng } : { lat: 11.5564, lng: 104.9282 }}
+                    zoom={heroViewMode === 'satellite' ? 16 : 15}
+                    mapType={heroViewMode === 'satellite' ? 'hybrid' : 'roadmap'}
+                    variant="compact"
+                    lang={lang}
+                    className="w-full h-full"
+                  />
+                )}
                 
                 {/* Gradient Overlays */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/35 to-black/40 pointer-events-none" />
+                <div className="absolute inset-0 z-15 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-black/35 pointer-events-none" />
 
-                {/* Top Google Maps Badges & View Switcher */}
-                <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between gap-2 z-10">
+                {/* Top Maps Badges & View Switcher */}
+                <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between gap-2 z-20">
                   <div className="flex items-center gap-1.5">
                     <span className="px-2.5 py-1 rounded-full bg-slate-950/85 backdrop-blur-md text-white text-[11px] font-extrabold flex items-center gap-1.5 border border-white/20 shadow-md">
                       <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
-                      <span>Google Maps Live Location</span>
+                      <span>{hasGoogleMapsApiKey ? 'Google Maps Live Location' : 'Phnom Penh Live Map'}</span>
                     </span>
                   </div>
 
@@ -695,7 +740,7 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
 
                 {/* Bottom Hub Details Overlay with 1-click Book / Navigate */}
                 {heroLot && (
-                  <div className="absolute bottom-3.5 inset-x-3.5 text-white space-y-2 z-10">
+                  <div className="absolute bottom-3.5 inset-x-3.5 text-white space-y-2 z-20">
                     <div className="flex items-center justify-between gap-2">
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 text-[11px] text-emerald-300 font-mono">

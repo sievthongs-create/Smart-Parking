@@ -233,7 +233,7 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
 
           {/* TAB 2: MAP / SEARCH EXPLORER */}
           {driverTab === 'map' && (
-            <div className="relative flex-1 min-h-0 w-full overflow-hidden">
+            <div className="relative flex-1 min-h-0 w-full flex flex-col overflow-hidden">
               {/* TOP MAP CONTROLS BASED ON DEDICATED INTERACTION STATE */}
               {isRouteComparisonOpen && multiRouteTrip ? (
                 /* STATE 1: ROUTE SELECTION MODE - Keep top clean to maximize map viewport */

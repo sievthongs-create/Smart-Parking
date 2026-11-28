@@ -125,7 +125,9 @@ export const ParkEaseFindParkingView: React.FC<ParkEaseFindParkingViewProps> = (
     lng: userLocation?.lng || 104.9282
   });
   const [mapZoom, setMapZoom] = useState<number>(13);
-  const [mapsAuthFailed, setMapsAuthFailed] = useState<boolean>(false);
+  const [mapsAuthFailed, setMapsAuthFailed] = useState<boolean>(
+    Boolean((window as any).__gmpMapsFailed)
+  );
 
   useEffect(() => {
     const handleMapsFailure = () => setMapsAuthFailed(true);

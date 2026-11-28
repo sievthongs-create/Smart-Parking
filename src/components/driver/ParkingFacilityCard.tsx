@@ -68,7 +68,7 @@ export const ParkingFacilityCard: React.FC<ParkingFacilityCardProps> = ({
             className="w-full h-full object-cover group-hover:scale-102 transition duration-500"
             onError={(e) => {
               (e.currentTarget as HTMLImageElement).src =
-                '/src/assets/images/modern_parking_facility_1793253326759.jpg';
+                '/assets/images/modern_parking_facility_1793253326759.jpg';
             }}
           />
 

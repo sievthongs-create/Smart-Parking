@@ -107,7 +107,7 @@ export const LotManagerModal: React.FC<LotManagerModalProps> = ({ onClose, activ
         availableSpaces: Math.floor(Number(totalSpaces) * 0.4),
         hourlyRate: Number(hourlyRate),
         hourlyRateKhr: Math.round(Number(hourlyRate) * 4000),
-        imageUrl: '/src/assets/images/modern_parking_facility_1793253326759.jpg',
+        imageUrl: '/assets/images/modern_parking_facility_1793253326759.jpg',
         levels,
         features: ['security_24_7', 'cctv_ai'],
         operatorId: 'op-custom',

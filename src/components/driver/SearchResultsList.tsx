@@ -179,7 +179,7 @@ export const SearchResultsList: React.FC<SearchResultsListProps> = ({
                     alt={lot.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src = '/src/assets/images/modern_parking_facility_1793253326759.jpg';
+                      (e.target as HTMLImageElement).src = '/assets/images/modern_parking_facility_1793253326759.jpg';
                     }}
                   />
                   <div className="absolute bottom-1 right-1 bg-slate-950/85 backdrop-blur-xs text-[8px] font-black text-white px-1.5 py-0.5 rounded-full flex items-center gap-1 shadow-2xs border border-white/20">

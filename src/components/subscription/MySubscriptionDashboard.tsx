@@ -966,7 +966,7 @@ export const MySubscriptionDashboard: React.FC<MySubscriptionDashboardProps> = (
                       className="w-20 h-20 rounded-lg object-cover shrink-0 border border-slate-200 bg-slate-100"
                       onError={(e) => {
                         (e.currentTarget as HTMLImageElement).src =
-                          '/src/assets/images/modern_parking_facility_1793253326759.jpg';
+                          '/assets/images/modern_parking_facility_1793253326759.jpg';
                       }}
                     />
                     <div className="min-w-0 flex-1 space-y-1">

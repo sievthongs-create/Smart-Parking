@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 import {
   ParkingLot,
   DestinationPoint,
@@ -72,30 +73,58 @@ function escapeHtml(text: string): string {
     .replace(/'/g, '&#39;');
 }
 
-function getTileConfig(mapType: LeafletMapType): {
+interface TileCandidate {
   url: string;
   attribution: string;
   maxZoom: number;
-} {
+}
+
+function getTileCandidates(mapType: LeafletMapType): TileCandidate[] {
   if (mapType === 'hybrid') {
-    return {
-      url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-      attribution: '&copy; Esri, Maxar, Earthstar Geographics',
-      maxZoom: 19
-    };
+    return [
+      {
+        url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        attribution: '&copy; Esri, Maxar, Earthstar Geographics',
+        maxZoom: 19
+      },
+      {
+        url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+        maxZoom: 19
+      }
+    ];
   }
   if (mapType === 'terrain') {
-    return {
-      url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
-      attribution: '&copy; OpenStreetMap contributors, &copy; OpenTopoMap',
-      maxZoom: 17
-    };
+    return [
+      {
+        url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
+        attribution: '&copy; OpenStreetMap contributors, &copy; OpenTopoMap',
+        maxZoom: 17
+      },
+      {
+        url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+        maxZoom: 19
+      }
+    ];
   }
-  return {
-    url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-    attribution: '&copy; OpenStreetMap contributors',
-    maxZoom: 19
-  };
+  return [
+    {
+      url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+      attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+      maxZoom: 19
+    },
+    {
+      url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19
+    },
+    {
+      url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+      attribution: '&copy; Esri, HERE, Garmin, OpenStreetMap',
+      maxZoom: 19
+    }
+  ];
 }
 
 export const LeafletPhnomPenhMap: React.FC<LeafletPhnomPenhMapProps> = ({
@@ -214,13 +243,26 @@ export const LeafletPhnomPenhMap: React.FC<LeafletPhnomPenhMapProps> = ({
       });
     }
 
-    // Ensure tiles size accurately if mounted inside animated containers
-    const resizeTimer = window.setTimeout(() => {
-      map.invalidateSize();
-    }, 120);
+    // Ensure tiles size accurately across flex animations, tab switches, and Netlify hydration
+    const rafId = window.requestAnimationFrame(() => map.invalidateSize({ pan: false }));
+    const resizeTimer1 = window.setTimeout(() => map.invalidateSize({ pan: false }), 150);
+    const resizeTimer2 = window.setTimeout(() => map.invalidateSize({ pan: false }), 500);
+
+    let resizeObserver: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(() => {
+        map.invalidateSize({ pan: false });
+      });
+      resizeObserver.observe(container);
+    }
 
     return () => {
-      window.clearTimeout(resizeTimer);
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(resizeTimer1);
+      window.clearTimeout(resizeTimer2);
+      if (resizeObserver) {
+        resizeObserver.disconnect();
+      }
       if (onMapReadyRef.current) {
         onMapReadyRef.current(null);
       }
@@ -234,24 +276,48 @@ export const LeafletPhnomPenhMap: React.FC<LeafletPhnomPenhMapProps> = ({
     };
   }, []);
 
-  // 2. Sync tile layer when mapType changes
+  // 2. Sync tile layer when mapType changes with automatic failover if a tile host errors
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
 
-    if (tileLayerRef.current) {
-      map.removeLayer(tileLayerRef.current);
-      tileLayerRef.current = null;
-    }
+    const candidates = getTileCandidates(mapType);
+    let candidateIdx = 0;
+    let errorCountForCurrent = 0;
+    let cancelled = false;
 
-    const cfg = getTileConfig(mapType);
-    const tileLayer = L.tileLayer(cfg.url, {
-      attribution: cfg.attribution,
-      maxZoom: cfg.maxZoom
-    });
-    tileLayer.addTo(map);
-    tileLayer.bringToBack();
-    tileLayerRef.current = tileLayer;
+    const attachCandidate = (idx: number) => {
+      if (cancelled || !mapRef.current || idx >= candidates.length) return;
+      if (tileLayerRef.current) {
+        mapRef.current.removeLayer(tileLayerRef.current);
+        tileLayerRef.current = null;
+      }
+
+      const cfg = candidates[idx];
+      errorCountForCurrent = 0;
+      const layer = L.tileLayer(cfg.url, {
+        attribution: cfg.attribution,
+        maxZoom: cfg.maxZoom
+      });
+
+      layer.on('tileerror', () => {
+        errorCountForCurrent += 1;
+        if (errorCountForCurrent >= 4 && candidateIdx === idx && idx + 1 < candidates.length) {
+          candidateIdx = idx + 1;
+          attachCandidate(candidateIdx);
+        }
+      });
+
+      layer.addTo(mapRef.current);
+      layer.bringToBack();
+      tileLayerRef.current = layer;
+    };
+
+    attachCandidate(0);
+
+    return () => {
+      cancelled = true;
+    };
   }, [mapType]);
 
   // 3. Sync controlled center / zoom props when passed
@@ -619,8 +685,8 @@ export const LeafletPhnomPenhMap: React.FC<LeafletPhnomPenhMapProps> = ({
   }, [userLocation.lat, userLocation.lng, internalZoom, variant, lang]);
 
   return (
-    <div className={`relative ${className}`}>
-      <div ref={containerRef} className="w-full h-full z-10" />
+    <div className={`relative min-h-[220px] bg-slate-100 ${className}`}>
+      <div ref={containerRef} className="absolute inset-0 w-full h-full z-10" />
     </div>
   );
 };

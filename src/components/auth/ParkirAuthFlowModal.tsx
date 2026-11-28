@@ -167,7 +167,7 @@ export const ParkirAuthFlowModal: React.FC<ParkirAuthFlowModalProps> = ({
         {currentScreen === 'welcome' && (
           <div className="w-full h-full relative flex flex-col justify-end bg-slate-950 text-white">
             <img
-              src="/src/assets/images/hero_parking_building_1793253328981.jpg"
+              src="/assets/images/hero_parking_building_1793253328981.jpg"
               alt="Smart parking building and area"
               className="absolute inset-0 w-full h-full object-cover object-center"
             />
@@ -550,7 +550,7 @@ export const ParkirAuthFlowModal: React.FC<ParkirAuthFlowModalProps> = ({
               <div className="flex justify-center pt-2">
                 <div className="relative">
                   <img
-                    src="/src/assets/images/cambodia_driver_avatar_1791127538832.jpg"
+                    src="/assets/images/cambodia_driver_avatar_1791127538832.jpg"
                     alt="Profile Avatar"
                     className="w-20 h-20 rounded-full object-cover ring-4 ring-[#EEF2FF] shadow-md"
                   />

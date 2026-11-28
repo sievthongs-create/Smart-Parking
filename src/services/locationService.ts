@@ -346,7 +346,7 @@ export function generateLocalParkingLots(userLat: number, userLng: number, cityN
     availableSpaces: o.avail,
     hourlyRate: o.rate,
     hourlyRateKhr: Math.round(o.rate * 4100),
-    imageUrl: '/src/assets/images/modern_parking_facility_1793253326759.jpg',
+    imageUrl: '/assets/images/modern_parking_facility_1793253326759.jpg',
     levels: ['Level B1', 'Level B2', 'Level 1'],
     features: ['ev_charging', 'covered', 'security_24_7', 'cctv_ai'],
     operatorId: 'op-local-smart',

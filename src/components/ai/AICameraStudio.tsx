@@ -56,7 +56,7 @@ export const AICameraStudio: React.FC = () => {
 
       img.onerror = () => {
         // Fallback to local generated asset
-        img.src = '/src/assets/images/shopping_mall_parking_1793253327173.jpg';
+        img.src = '/assets/images/shopping_mall_parking_1793253327173.jpg';
       };
 
       img.onload = () => {

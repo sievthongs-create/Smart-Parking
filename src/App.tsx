@@ -398,10 +398,18 @@ const GOOGLE_MAPS_API_KEY =
   (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string) || '';
 
 export default function App() {
-  const [gmpQuotaExceeded, setGmpQuotaExceeded] = useState(false);
+  const [gmpQuotaExceeded, setGmpQuotaExceeded] = useState(
+    Boolean((window as any).__gmpQuotaExceeded)
+  );
 
   useEffect(() => {
-    const handleQuotaExceeded = () => setGmpQuotaExceeded(true);
+    const handleQuotaExceeded = (ev: Event) => {
+      const reason = (ev as CustomEvent)?.detail?.reason;
+      (window as any).__gmpMapsFailed = true;
+      if (!reason || reason === 'quota') {
+        setGmpQuotaExceeded(true);
+      }
+    };
     window.addEventListener('gmp-quota-exceeded', handleQuotaExceeded);
     return () => window.removeEventListener('gmp-quota-exceeded', handleQuotaExceeded);
   }, []);
@@ -430,6 +438,12 @@ export default function App() {
           libraries={['routes', 'marker']}
           language="en"
           region="KH"
+          onError={() => {
+            (window as any).__gmpMapsFailed = true;
+            window.dispatchEvent(
+              new CustomEvent('gmp-quota-exceeded', { detail: { reason: 'script_error' } })
+            );
+          }}
         >
           <ParkingProvider>
             <AppContent />

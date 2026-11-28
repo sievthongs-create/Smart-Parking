@@ -67,7 +67,7 @@ export const ParkEaseWelcomeScreen: React.FC<ParkEaseWelcomeScreenProps> = ({
       <div className="my-5 flex flex-col items-center">
         <div className="relative w-full aspect-4/3 max-w-sm rounded-3xl overflow-hidden shadow-xl border border-slate-100 bg-slate-50 group">
           <img
-            src="/src/assets/images/hero_parking_building_1793253328981.jpg"
+            src="/assets/images/hero_parking_building_1793253328981.jpg"
             alt="ParkEase Smart Parking Facility Building"
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           />

@@ -92,7 +92,7 @@ export const ExtendBookingModal: React.FC<ExtendBookingModalProps> = ({
       levels: [booking.level],
       operatorId: 'op-01',
       contactPhone: '+855 12 345 678',
-      imageUrl: '/src/assets/images/shopping_mall_parking_1793253327173.jpg',
+      imageUrl: '/assets/images/shopping_mall_parking_1793253327173.jpg',
       operatingHours: '24/7'
     };
   }, [lots, booking]);

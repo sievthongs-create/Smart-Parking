@@ -438,7 +438,9 @@ export const ParkingMap: React.FC<ParkingMapProps> = ({
   const [currentZoom, setCurrentZoom] = useState<number>(13);
   const [mapInstance, setMapInstance] = useState<google.maps.Map | LeafletMapController | null>(null);
   const [isUserLocationInfoOpen, setIsUserLocationInfoOpen] = useState<boolean>(false);
-  const [mapsAuthFailed, setMapsAuthFailed] = useState<boolean>(false);
+  const [mapsAuthFailed, setMapsAuthFailed] = useState<boolean>(
+    Boolean((window as any).__gmpMapsFailed)
+  );
 
   useEffect(() => {
     const handleMapsFailure = () => setMapsAuthFailed(true);
@@ -877,7 +879,7 @@ export const ParkingMap: React.FC<ParkingMapProps> = ({
                 className="w-full h-28 object-cover rounded-xl mb-2"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src =
-                    '/src/assets/images/modern_parking_facility_1793253326759.jpg';
+                    '/assets/images/modern_parking_facility_1793253326759.jpg';
                 }}
               />
               <h4 className="font-extrabold text-sm text-slate-900 leading-snug">

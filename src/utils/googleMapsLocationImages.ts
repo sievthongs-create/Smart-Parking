@@ -92,7 +92,7 @@ export function getGoogleStreetViewUrl(
 export function getFallbackBuildingImage(name = ''): string {
   const lower = name.toLowerCase();
   if (lower.includes('aeon') || lower.includes('mall') || lower.includes('market') || lower.includes('sorya')) {
-    return '/src/assets/images/shopping_mall_parking_1793253327173.jpg';
+    return '/assets/images/shopping_mall_parking_1793253327173.jpg';
   }
   if (
     lower.includes('vattanac') ||
@@ -104,15 +104,15 @@ export function getFallbackBuildingImage(name = ''): string {
     lower.includes('bank') ||
     lower.includes('nagaworld')
   ) {
-    return '/src/assets/images/glass_tower_parking_1793253329398.jpg';
+    return '/assets/images/glass_tower_parking_1793253329398.jpg';
   }
   if (lower.includes('river') || lower.includes('waterfront') || lower.includes('quay') || lower.includes('pier')) {
-    return '/src/assets/images/riverfront_plaza_parking_1793253327443.jpg';
+    return '/assets/images/riverfront_plaza_parking_1793253327443.jpg';
   }
   if (lower.includes('garage') || lower.includes('city center') || lower.includes('central')) {
-    return '/src/assets/images/city_center_garage_1793253328222.jpg';
+    return '/assets/images/city_center_garage_1793253328222.jpg';
   }
-  return '/src/assets/images/modern_parking_facility_1793253326759.jpg';
+  return '/assets/images/modern_parking_facility_1793253326759.jpg';
 }
 
 /**
