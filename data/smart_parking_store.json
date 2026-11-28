@@ -1,6 +1,6 @@
 {
   "version": "1.2.0",
-  "lastSavedAt": "2026-11-28T08:58:12.659Z",
+  "lastSavedAt": "2026-11-28T09:39:37.777Z",
   "telegramBindings": [
     {
       "userId": "usr-drv-01",
@@ -90,7 +90,7 @@
     "username": "ParkEaseKHbot",
     "botName": "ParkEase KH",
     "botId": 9038708862,
-    "lastVerifiedAt": "2026-11-28T08:58:08.442Z"
+    "lastVerifiedAt": "2026-11-28T09:35:39.296Z"
   },
   "subscriptions": [
     {
@@ -350,8 +350,8 @@
       "spaceId": "lot-aeon-1-sp-1",
       "spaceNumber": "A-01",
       "vehiclePlate": "2BC-9812",
-      "startTime": "2026-11-28T06:58:06.600Z",
-      "paidEndTime": "2026-11-28T09:58:06.604Z",
+      "startTime": "2026-11-28T07:35:36.729Z",
+      "paidEndTime": "2026-11-28T10:35:36.732Z",
       "durationHours": 4,
       "totalPaid": 4,
       "status": "ACTIVE",
@@ -365,8 +365,8 @@
         "expirySent": false,
         "graceEndSent": false
       },
-      "createdAt": "2026-11-28T06:58:06.600Z",
-      "lastCheckedAt": "2026-11-28T08:58:11.658Z"
+      "createdAt": "2026-11-28T07:35:36.729Z",
+      "lastCheckedAt": "2026-11-28T09:39:36.775Z"
     },
     {
       "id": "SES-KH-2026-9902",
@@ -382,8 +382,8 @@
       "spaceId": "lot-aeon-1-sp-3",
       "spaceNumber": "A-03",
       "vehiclePlate": "2AC-4419",
-      "startTime": "2026-11-28T07:58:06.600Z",
-      "paidEndTime": "2026-11-28T09:06:06.600Z",
+      "startTime": "2026-11-28T08:35:36.729Z",
+      "paidEndTime": "2026-11-28T09:43:36.729Z",
       "durationHours": 1,
       "totalPaid": 1,
       "status": "EXPIRING_SOON",
@@ -393,12 +393,12 @@
       "overstayCharge": 0,
       "reminders": {
         "m15Sent": true,
-        "m5Sent": false,
+        "m5Sent": true,
         "expirySent": false,
         "graceEndSent": false
       },
-      "createdAt": "2026-11-28T07:58:06.600Z",
-      "lastCheckedAt": "2026-11-28T08:58:11.658Z"
+      "createdAt": "2026-11-28T08:35:36.729Z",
+      "lastCheckedAt": "2026-11-28T09:39:36.775Z"
     },
     {
       "id": "SES-KH-2026-9903",
@@ -414,8 +414,8 @@
       "spaceId": "lot-olympic-stadium-sp-2",
       "spaceNumber": "VIP-02",
       "vehiclePlate": "2AD-9012",
-      "startTime": "2026-11-28T06:58:06.600Z",
-      "paidEndTime": "2026-11-28T08:54:06.600Z",
+      "startTime": "2026-11-28T07:35:36.729Z",
+      "paidEndTime": "2026-11-28T09:31:36.729Z",
       "durationHours": 2,
       "totalPaid": 1.5,
       "status": "GRACE_PERIOD",
@@ -429,8 +429,8 @@
         "expirySent": true,
         "graceEndSent": false
       },
-      "createdAt": "2026-11-28T06:58:06.600Z",
-      "lastCheckedAt": "2026-11-28T08:58:11.658Z"
+      "createdAt": "2026-11-28T07:35:36.729Z",
+      "lastCheckedAt": "2026-11-28T09:39:36.775Z"
     },
     {
       "id": "SES-KH-2026-7744",
@@ -446,15 +446,15 @@
       "spaceId": "lot-aeon-1-sp-2",
       "spaceNumber": "A-02",
       "vehiclePlate": "2AX-1234",
-      "startTime": "2026-11-28T05:58:06.600Z",
-      "paidEndTime": "2026-11-28T08:34:06.600Z",
+      "startTime": "2026-11-28T06:35:36.729Z",
+      "paidEndTime": "2026-11-28T09:11:36.729Z",
       "durationHours": 3,
       "totalPaid": 3,
       "status": "OVERSTAY",
       "presenceStatus": "confirmed_present",
       "telemetrySource": "alpr_camera",
-      "overstayMinutes": 14,
-      "overstayCharge": 2,
+      "overstayMinutes": 18,
+      "overstayCharge": 2.5,
       "reminders": {
         "m15Sent": true,
         "m5Sent": true,
@@ -462,8 +462,8 @@
         "graceEndSent": true
       },
       "linkedAlertId": "ALR-2026-001",
-      "createdAt": "2026-11-28T05:58:06.600Z",
-      "lastCheckedAt": "2026-11-28T08:58:11.658Z"
+      "createdAt": "2026-11-28T06:35:36.729Z",
+      "lastCheckedAt": "2026-11-28T09:39:36.775Z"
     },
     {
       "id": "SES-KH-2026-7755",
@@ -479,14 +479,14 @@
       "spaceId": "lot-olympic-stadium-sp-1",
       "spaceNumber": "VIP-01",
       "vehiclePlate": "2AF-5501",
-      "startTime": "2026-11-28T06:58:06.600Z",
-      "paidEndTime": "2026-11-28T08:35:06.600Z",
+      "startTime": "2026-11-28T07:35:36.729Z",
+      "paidEndTime": "2026-11-28T09:12:36.729Z",
       "durationHours": 2,
       "totalPaid": 1.5,
       "status": "EXIT_UNCONFIRMED",
       "presenceStatus": "unconfirmed",
       "telemetrySource": "unverified",
-      "overstayMinutes": 8,
+      "overstayMinutes": 12,
       "overstayCharge": 1.38,
       "reminders": {
         "m15Sent": true,
@@ -495,8 +495,8 @@
         "graceEndSent": true
       },
       "linkedAlertId": "ALR-2026-002",
-      "createdAt": "2026-11-28T06:58:06.600Z",
-      "lastCheckedAt": "2026-11-28T08:58:11.658Z"
+      "createdAt": "2026-11-28T07:35:36.729Z",
+      "lastCheckedAt": "2026-11-28T09:39:36.775Z"
     },
     {
       "id": "SES-KH-2026-6601",
@@ -512,14 +512,14 @@
       "spaceId": "lot-aeon-1-sp-4",
       "spaceNumber": "A-04",
       "vehiclePlate": "2BB-9999",
-      "startTime": "2026-11-28T04:58:06.600Z",
-      "paidEndTime": "2026-11-28T08:00:06.600Z",
+      "startTime": "2026-11-28T05:35:36.729Z",
+      "paidEndTime": "2026-11-28T08:37:36.729Z",
       "durationHours": 4,
       "totalPaid": 4,
       "status": "OVERSTAY",
       "presenceStatus": "confirmed_present",
       "telemetrySource": "manual_attendant",
-      "overstayMinutes": 48,
+      "overstayMinutes": 52,
       "overstayCharge": 3.5,
       "reminders": {
         "m15Sent": true,
@@ -528,8 +528,8 @@
         "graceEndSent": true
       },
       "linkedAlertId": "ALR-2026-003",
-      "createdAt": "2026-11-28T04:58:06.600Z",
-      "lastCheckedAt": "2026-11-28T08:58:11.658Z"
+      "createdAt": "2026-11-28T05:35:36.729Z",
+      "lastCheckedAt": "2026-11-28T09:39:36.775Z"
     },
     {
       "id": "SES-CYCLE-TEST-88",
@@ -553,7 +553,7 @@
       "status": "OVERSTAY",
       "presenceStatus": "confirmed_present",
       "telemetrySource": "alpr_camera",
-      "overstayMinutes": 956,
+      "overstayMinutes": 998,
       "overstayCharge": 30,
       "reminders": {
         "m15Sent": true,
@@ -562,7 +562,7 @@
         "graceEndSent": true
       },
       "createdAt": "2026-11-27T15:39:26.456Z",
-      "lastCheckedAt": "2026-11-28T08:58:11.667Z",
+      "lastCheckedAt": "2026-11-28T09:39:36.775Z",
       "linkedAlertId": "ALR-2026-004"
     },
     {
@@ -587,7 +587,7 @@
       "status": "OVERSTAY",
       "presenceStatus": "confirmed_present",
       "telemetrySource": "alpr_camera",
-      "overstayMinutes": 898,
+      "overstayMinutes": 940,
       "overstayCharge": 30,
       "reminders": {
         "m15Sent": true,
@@ -596,7 +596,7 @@
         "graceEndSent": true
       },
       "createdAt": "2026-11-27T16:39:33.025Z",
-      "lastCheckedAt": "2026-11-28T08:58:11.668Z",
+      "lastCheckedAt": "2026-11-28T09:39:36.775Z",
       "linkedAlertId": "ALR-2026-005"
     },
     {
@@ -621,7 +621,7 @@
       "status": "OVERSTAY",
       "presenceStatus": "confirmed_present",
       "telemetrySource": "confirmed_sensor",
-      "overstayMinutes": 950,
+      "overstayMinutes": 991,
       "overstayCharge": 30,
       "reminders": {
         "m15Sent": true,
@@ -630,7 +630,7 @@
         "graceEndSent": true
       },
       "createdAt": "2026-11-27T15:54:53.491Z",
-      "lastCheckedAt": "2026-11-28T08:58:11.668Z",
+      "lastCheckedAt": "2026-11-28T09:39:36.775Z",
       "linkedAlertId": "ALR-2026-005"
     },
     {
@@ -655,7 +655,7 @@
       "status": "OVERSTAY",
       "presenceStatus": "confirmed_present",
       "telemetrySource": "confirmed_sensor",
-      "overstayMinutes": 950,
+      "overstayMinutes": 991,
       "overstayCharge": 30,
       "reminders": {
         "m15Sent": true,
@@ -664,7 +664,7 @@
         "graceEndSent": true
       },
       "createdAt": "2026-11-27T15:54:55.217Z",
-      "lastCheckedAt": "2026-11-28T08:58:11.668Z",
+      "lastCheckedAt": "2026-11-28T09:39:36.775Z",
       "linkedAlertId": "ALR-2026-006"
     },
     {
@@ -689,7 +689,7 @@
       "status": "OVERSTAY",
       "presenceStatus": "confirmed_present",
       "telemetrySource": "confirmed_sensor",
-      "overstayMinutes": 945,
+      "overstayMinutes": 986,
       "overstayCharge": 20,
       "reminders": {
         "m15Sent": true,
@@ -698,7 +698,7 @@
         "graceEndSent": true
       },
       "createdAt": "2026-11-27T15:54:57.494Z",
-      "lastCheckedAt": "2026-11-28T08:58:11.668Z",
+      "lastCheckedAt": "2026-11-28T09:39:36.775Z",
       "linkedAlertId": "ALR-2026-007"
     },
     {
@@ -723,7 +723,7 @@
       "status": "OVERSTAY",
       "presenceStatus": "confirmed_present",
       "telemetrySource": "confirmed_sensor",
-      "overstayMinutes": 941,
+      "overstayMinutes": 982,
       "overstayCharge": 30,
       "reminders": {
         "m15Sent": true,
@@ -732,7 +732,7 @@
         "graceEndSent": true
       },
       "createdAt": "2026-11-27T15:54:57.497Z",
-      "lastCheckedAt": "2026-11-28T08:58:11.668Z",
+      "lastCheckedAt": "2026-11-28T09:39:36.775Z",
       "linkedAlertId": "ALR-2026-008"
     }
   ]

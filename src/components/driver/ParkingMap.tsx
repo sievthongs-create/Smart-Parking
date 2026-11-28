@@ -14,6 +14,10 @@ import {
 } from '../../data/landmarksData';
 import { calculateTripRoute } from '../../utils/routeCalculator';
 import {
+  LeafletPhnomPenhMap,
+  LeafletMapController
+} from './LeafletPhnomPenhMap';
+import {
   Layers,
   Map as MapIcon,
   Globe,
@@ -432,8 +436,15 @@ export const ParkingMap: React.FC<ParkingMapProps> = ({
 
   const [panPos, setPanPos] = useState<{ lat: number; lng: number; zoom?: number } | null>(null);
   const [currentZoom, setCurrentZoom] = useState<number>(13);
-  const [mapInstance, setMapInstance] = useState<google.maps.Map | null>(null);
+  const [mapInstance, setMapInstance] = useState<google.maps.Map | LeafletMapController | null>(null);
   const [isUserLocationInfoOpen, setIsUserLocationInfoOpen] = useState<boolean>(false);
+  const [mapsAuthFailed, setMapsAuthFailed] = useState<boolean>(false);
+
+  useEffect(() => {
+    const handleMapsFailure = () => setMapsAuthFailed(true);
+    window.addEventListener('gmp-quota-exceeded', handleMapsFailure);
+    return () => window.removeEventListener('gmp-quota-exceeded', handleMapsFailure);
+  }, []);
 
   // When map opens, ensure no lingering purple destination route is shown unless actively navigating
   useEffect(() => {
@@ -515,21 +526,20 @@ export const ParkingMap: React.FC<ParkingMapProps> = ({
 
   const activeLayersCount = Object.values(mapDetails).filter(Boolean).length;
 
-  const handleMapClick = (e: any) => {
+  const handleCoordinatePickOrClear = (lat?: number, lng?: number) => {
     if (isLayersMenuOpen) {
       setIsLayersMenuOpen(false);
     }
     if (mapPickingMode) {
-      const latLng = e.detail?.latLng;
-      if (!latLng) return;
+      if (typeof lat !== 'number' || typeof lng !== 'number') return;
 
       if (mapPickingMode === 'user_location') {
         const newLoc = {
-          lat: Number(latLng.lat.toFixed(6)),
-          lng: Number(latLng.lng.toFixed(6)),
+          lat: Number(lat.toFixed(6)),
+          lng: Number(lng.toFixed(6)),
           isAutoDetected: false,
-          name: `Map Location (${latLng.lat.toFixed(4)}, ${latLng.lng.toFixed(4)})`,
-          nameKh: `ទីតាំងលើផែនទី (${latLng.lat.toFixed(4)}, ${latLng.lng.toFixed(4)})`
+          name: `Map Location (${lat.toFixed(4)}, ${lng.toFixed(4)})`,
+          nameKh: `ទីតាំងលើផែនទី (${lat.toFixed(4)}, ${lng.toFixed(4)})`
         };
         setUserLocation(newLoc);
         setPanPos({ lat: newLoc.lat, lng: newLoc.lng });
@@ -539,11 +549,11 @@ export const ParkingMap: React.FC<ParkingMapProps> = ({
 
       const customPoint: DestinationPoint = {
         id: `map-pt-${Date.now()}`,
-        name: `${mapPickingMode === 'origin' ? 'Origin' : 'Destination'} (${latLng.lat.toFixed(4)}, ${latLng.lng.toFixed(4)})`,
-        lat: latLng.lat,
-        lng: latLng.lng,
+        name: `${mapPickingMode === 'origin' ? 'Origin' : 'Destination'} (${lat.toFixed(4)}, ${lng.toFixed(4)})`,
+        lat,
+        lng,
         type: 'custom_map_point',
-        address: 'Custom point selected on Google Map',
+        address: 'Custom point selected on map',
         emoji: '📍'
       };
 
@@ -578,7 +588,13 @@ export const ParkingMap: React.FC<ParkingMapProps> = ({
     }
     setActiveInfoWindowLot(null);
     setActiveSelectedLandmark(null);
+    setIsUserLocationInfoOpen(false);
     setTripRoute(null);
+  };
+
+  const handleMapClick = (e: any) => {
+    const latLng = e.detail?.latLng;
+    handleCoordinatePickOrClear(latLng?.lat, latLng?.lng);
   };
 
   const handleSetLandmarkAsOrigin = (lm: DestinationPoint) => {
@@ -601,7 +617,7 @@ export const ParkingMap: React.FC<ParkingMapProps> = ({
     setIsRoutePlannerOpen(true);
   };
 
-  const hasMapsKey = Boolean(import.meta.env.VITE_GOOGLE_MAPS_API_KEY);
+  const hasMapsKey = Boolean(import.meta.env.VITE_GOOGLE_MAPS_API_KEY) && !mapsAuthFailed;
 
   return (
     <div className={`relative ${className} select-none overflow-hidden h-full w-full`}>
@@ -1136,12 +1152,145 @@ export const ParkingMap: React.FC<ParkingMapProps> = ({
         )}
       </Map>
       ) : (
-        <div className="flex h-full w-full flex-col items-center justify-center bg-slate-100 p-6 text-center text-slate-600">
-          <MapPin className="mb-2 h-8 w-8 text-slate-400" />
-          <p className="text-sm font-semibold text-slate-800">Interactive Map Unavailable</p>
-          <p className="mt-1 max-w-xs text-xs text-slate-500">
-            Configure a Google Maps Platform API key in project secrets to enable the live map view.
+        <LeafletPhnomPenhMap
+          lots={lots}
+          selectedLot={selectedLot}
+          onSelectLot={(lot) => {
+            setActiveSelectedLandmark(null);
+            setIsUserLocationInfoOpen(false);
+            setTripRoute(null);
+            onSelectLot(lot);
+          }}
+          userLocation={userLocation}
+          center={panPos ? { lat: panPos.lat, lng: panPos.lng } : null}
+          zoom={panPos?.zoom}
+          onZoomChange={setCurrentZoom}
+          onMapReady={setMapInstance}
+          mapType={mapType}
+          navigatingLot={navigatingLot || null}
+          tripRoute={tripRoute}
+          multiRouteTrip={multiRouteTrip}
+          onSelectAlternativeIndex={setSelectedAlternativeIndex}
+          landmarks={POPULAR_MAP_DESTINATIONS}
+          showLandmarks={mapDetails.landmarks}
+          onSelectLandmark={(lm) => {
+            setActiveInfoWindowLot(null);
+            setIsUserLocationInfoOpen(false);
+            setActiveSelectedLandmark(lm);
+          }}
+          evStations={EV_STATIONS}
+          showEvStations={mapDetails.evChargers}
+          onUserLocationClick={() => {
+            setActiveInfoWindowLot(null);
+            setActiveSelectedLandmark(null);
+            setIsUserLocationInfoOpen((prev) => !prev);
+          }}
+          onMapClick={(lat, lng) => handleCoordinatePickOrClear(lat, lng)}
+          variant="full"
+          hideUnselectedOnSelect={true}
+          lang={lang}
+          className="w-full h-full"
+        />
+      )}
+
+      {/* Fallback Floating Landmark Card when running in Leaflet mode */}
+      {!hasMapsKey && activeSelectedLandmark && (
+        <div className="absolute bottom-24 left-3 sm:bottom-8 sm:left-6 z-30 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-slate-200 p-3 w-64 text-slate-900">
+          <div className="flex items-start justify-between gap-2 mb-1">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="text-xl shrink-0">{activeSelectedLandmark.emoji}</span>
+              <h4 className="font-extrabold text-xs text-slate-900 leading-snug truncate">
+                {lang === 'kh' && activeSelectedLandmark.nameKh
+                  ? activeSelectedLandmark.nameKh
+                  : activeSelectedLandmark.name}
+              </h4>
+            </div>
+            <button
+              type="button"
+              onClick={() => setActiveSelectedLandmark(null)}
+              className="p-0.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer shrink-0"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+          <p className="text-[10px] text-slate-500 mb-2.5 line-clamp-2">
+            {activeSelectedLandmark.address}
           </p>
+          <div className="flex flex-col gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                handleSetLandmarkAsOrigin(activeSelectedLandmark);
+                setActiveSelectedLandmark(null);
+              }}
+              className="py-1.5 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] flex items-center justify-center gap-1 cursor-pointer"
+            >
+              <MapPin className="w-3 h-3" />
+              <span>Set as Start Point (A)</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                handleSetLandmarkAsDestination(activeSelectedLandmark);
+                setActiveSelectedLandmark(null);
+              }}
+              className="py-1.5 px-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px] flex items-center justify-center gap-1 cursor-pointer"
+            >
+              <Navigation className="w-3 h-3" />
+              <span>Set as Destination (B)</span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Fallback Floating User Location Card when running in Leaflet mode */}
+      {!hasMapsKey && isUserLocationInfoOpen && (
+        <div className="absolute bottom-24 left-3 sm:bottom-8 sm:left-6 z-30 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-slate-200 p-3 w-64 text-slate-900">
+          <div className="flex items-start justify-between gap-2 mb-1.5">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <div className="w-6 h-6 rounded-full bg-blue-600 flex items-center justify-center text-white shrink-0">
+                <Crosshair className="w-3.5 h-3.5" />
+              </div>
+              <div className="min-w-0">
+                <h4 className="font-extrabold text-xs text-slate-900 leading-snug truncate">
+                  {lang === 'kh' ? 'ទីតាំងជាក់ស្តែងរបស់អ្នក' : 'Your Current Location'}
+                </h4>
+                <span className="inline-block text-[9px] font-black uppercase tracking-wider px-1.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                  {userLocation.detectionMethod === 'gps' ? 'Live GPS' : 'Network IP'}
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsUserLocationInfoOpen(false)}
+              className="p-0.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer shrink-0"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+          <p className="text-[11px] text-slate-700 font-medium line-clamp-2 mb-2">
+            {userLocation.name || `${userLocation.lat.toFixed(5)}, ${userLocation.lng.toFixed(5)}`}
+          </p>
+          {nearestLot && (
+            <button
+              type="button"
+              onClick={() => {
+                setIsUserLocationInfoOpen(false);
+                onSelectLot(nearestLot.lot);
+              }}
+              className="w-full py-1.5 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] flex items-center justify-between cursor-pointer shadow-xs transition"
+            >
+              <span className="flex items-center gap-1">
+                <Car className="w-3 h-3" />
+                <span>Nearest Parking</span>
+              </span>
+              <span className="font-mono text-[10px] bg-white/20 px-1.5 py-0.5 rounded">
+                {nearestLot.distanceMeters >= 1000
+                  ? `${(nearestLot.distanceMeters / 1000).toFixed(1)} km`
+                  : `${Math.round(nearestLot.distanceMeters)} m`}
+              </span>
+            </button>
+          )}
         </div>
       )}
 
