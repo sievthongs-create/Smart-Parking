@@ -87,6 +87,28 @@ export function getGoogleStreetViewUrl(
 }
 
 /**
+ * Returns a real Phnom Penh satellite map image centered on (lat, lng) using Esri World Imagery
+ * when a Google Maps Static API key is not configured or unavailable on Netlify.
+ */
+export function getPhnomPenhSatelliteUrl(
+  lat = 11.5564,
+  lng = 104.9282,
+  width = 480,
+  height = 260,
+  zoom = 18
+): string {
+  const safeLat = typeof lat === 'number' && !Number.isNaN(lat) ? lat : 11.5564;
+  const safeLng = typeof lng === 'number' && !Number.isNaN(lng) ? lng : 104.9282;
+  const metersPerPixel =
+    (156543.03392 * Math.cos((safeLat * Math.PI) / 180)) / Math.pow(2, zoom);
+  const dLat = (height * metersPerPixel) / 2 / 111320;
+  const dLng =
+    (width * metersPerPixel) / 2 / (111320 * Math.cos((safeLat * Math.PI) / 180));
+  const bbox = `${(safeLng - dLng).toFixed(6)},${(safeLat - dLat).toFixed(6)},${(safeLng + dLng).toFixed(6)},${(safeLat + dLat).toFixed(6)}`;
+  return `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=${bbox}&bboxSR=4326&imageSR=3857&size=${width},${height}&format=jpg&f=image`;
+}
+
+/**
  * Returns the fallback architectural image asset for a given facility.
  */
 export function getFallbackBuildingImage(name = ''): string {

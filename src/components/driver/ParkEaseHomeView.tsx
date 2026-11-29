@@ -50,6 +50,7 @@ import {
   getGoogleSatelliteMapUrl,
   getGoogleRoadmapParkingUrl,
   getGoogleStreetViewUrl,
+  getPhnomPenhSatelliteUrl,
   getFallbackBuildingImage
 } from '../../utils/googleMapsLocationImages';
 import {
@@ -572,13 +573,32 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                               18,
                               'hybrid'
                             )) ||
-                          heroLot?.imageUrl ||
-                          '/assets/images/city_center_garage_1793253328222.jpg'
+                          getPhnomPenhSatelliteUrl(
+                            heroLot?.lat || 11.5695,
+                            heroLot?.lng || 104.9218,
+                            240,
+                            240,
+                            18
+                          )
                         }
-                        alt={heroLot?.name || 'Parking'}
+                        alt={heroLot?.name ? `${heroLot.name} Phnom Penh satellite map` : 'Phnom Penh satellite map'}
+                        referrerPolicy="no-referrer"
                         className="w-full h-full object-cover"
                         onError={(e) => {
-                          (e.target as HTMLImageElement).src = '/assets/images/city_center_garage_1793253328222.jpg';
+                          const img = e.currentTarget;
+                          const satUrl = getPhnomPenhSatelliteUrl(
+                            heroLot?.lat || 11.5695,
+                            heroLot?.lng || 104.9218,
+                            240,
+                            240,
+                            18
+                          );
+                          if (!img.dataset.satTried && img.src !== satUrl) {
+                            img.dataset.satTried = '1';
+                            img.src = satUrl;
+                          } else {
+                            img.src = '/assets/images/city_center_garage_1793253328222.jpg';
+                          }
                         }}
                       />
                       <div className="absolute top-1 left-1 bg-slate-950/85 text-[8px] font-black text-white px-1.5 py-0.5 rounded-full flex items-center gap-1 border border-white/20">
@@ -914,11 +934,23 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                       {/* Image Thumbnail with Google Maps Parking Area imagery */}
                       <div className="relative w-full h-32 bg-slate-950 overflow-hidden">
                         <img
-                          src={getGoogleMapParkingAreaUrl(lot.lat, lot.lng, 480, 260, 18, 'hybrid') || lot.imageUrl}
-                          alt={lot.name}
+                          src={
+                            (hasGoogleMapsApiKey &&
+                              getGoogleMapParkingAreaUrl(lot.lat, lot.lng, 480, 260, 18, 'hybrid')) ||
+                            getPhnomPenhSatelliteUrl(lot.lat, lot.lng, 480, 260, 18)
+                          }
+                          alt={`${lot.name} Phnom Penh satellite map`}
+                          referrerPolicy="no-referrer"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           onError={(e) => {
-                            (e.target as HTMLImageElement).src = getFallbackBuildingImage(lot.name);
+                            const img = e.currentTarget;
+                            const satUrl = getPhnomPenhSatelliteUrl(lot.lat, lot.lng, 480, 260, 18);
+                            if (!img.dataset.satTried && img.src !== satUrl) {
+                              img.dataset.satTried = '1';
+                              img.src = satUrl;
+                            } else {
+                              img.src = getFallbackBuildingImage(lot.name);
+                            }
                           }}
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
@@ -926,7 +958,7 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                         {/* Maps indicator tag */}
                         <div className="absolute top-2 left-2 bg-slate-950/85 backdrop-blur-xs text-white text-[9px] font-black px-2 py-0.5 rounded-full flex items-center gap-1 border border-white/20 max-w-[55%] truncate z-10 shadow-xs">
                           <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse shrink-0" />
-                          <span className="truncate">Google Maps</span>
+                          <span className="truncate">{hasGoogleMapsApiKey ? 'Google Maps' : 'Satellite Map'}</span>
                         </div>
 
                         {/* Price tag */}
