@@ -155,6 +155,50 @@ function GoogleTransitLayer({ visible = false }: { visible?: boolean }) {
   return null;
 }
 
+// Helper Component: Google Maps User Location Accuracy Circle
+function GoogleUserAccuracyCircle({
+  center,
+  radiusMeters = 120
+}: {
+  center: { lat: number; lng: number };
+  radiusMeters?: number;
+}) {
+  const map = useMap();
+  const circleRef = useRef<google.maps.Circle | null>(null);
+
+  useEffect(() => {
+    if (!map) return;
+    const clampedRadius = Math.min(Math.max(radiusMeters || 120, 40), 500);
+
+    if (!circleRef.current) {
+      circleRef.current = new google.maps.Circle({
+        map,
+        center,
+        radius: clampedRadius,
+        strokeColor: '#2563EB',
+        strokeOpacity: 0.45,
+        strokeWeight: 1.5,
+        fillColor: '#3B82F6',
+        fillOpacity: 0.14,
+        clickable: false,
+        zIndex: 5
+      });
+    } else {
+      circleRef.current.setCenter(center);
+      circleRef.current.setRadius(clampedRadius);
+      circleRef.current.setMap(map);
+    }
+
+    return () => {
+      if (circleRef.current) {
+        circleRef.current.setMap(null);
+      }
+    };
+  }, [map, center.lat, center.lng, radiusMeters]);
+
+  return null;
+}
+
 // Helper Component: Captures map instance and tracks zoom level dynamically for responsive marker scaling
 function MapStateController({
   onMapReady,
@@ -441,6 +485,7 @@ export const ParkingMap: React.FC<ParkingMapProps> = ({
   const [mapsAuthFailed, setMapsAuthFailed] = useState<boolean>(
     Boolean((window as any).__gmpMapsFailed)
   );
+  const [isOsmNoticeDismissed, setIsOsmNoticeDismissed] = useState<boolean>(false);
 
   useEffect(() => {
     const handleMapsFailure = () => setMapsAuthFailed(true);
@@ -619,7 +664,14 @@ export const ParkingMap: React.FC<ParkingMapProps> = ({
     setIsRoutePlannerOpen(true);
   };
 
-  const hasMapsKey = Boolean(import.meta.env.VITE_GOOGLE_MAPS_API_KEY) && !mapsAuthFailed;
+  const rawMapsKey = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined)?.trim() || '';
+  const configuredMapsKey =
+    rawMapsKey &&
+    rawMapsKey !== 'your_key_here' &&
+    rawMapsKey !== 'your_google_maps_api_key_here'
+      ? rawMapsKey
+      : '';
+  const hasMapsKey = Boolean(configuredMapsKey) && !mapsAuthFailed;
 
   return (
     <div className={`relative ${className} select-none overflow-hidden h-full w-full`}>
@@ -663,6 +715,12 @@ export const ParkingMap: React.FC<ParkingMapProps> = ({
 
         {/* Google Maps Public Transit Layer */}
         <GoogleTransitLayer visible={mapDetails.transit} />
+
+        {/* Blue User Location Accuracy Circle */}
+        <GoogleUserAccuracyCircle
+          center={{ lat: userLocation.lat, lng: userLocation.lng }}
+          radiusMeters={userLocation.accuracy}
+        />
 
         {/* Live Navigation Route Polyline with 2-3 Alternative Routes */}
         <LiveNavigationRoute
@@ -759,8 +817,8 @@ export const ParkingMap: React.FC<ParkingMapProps> = ({
           const badgeText = isFull ? 'FULL' : `${lot.availableSpaces} Free`;
 
           // Responsive zoom scaling tiers
-          const isCloseUpZoom = currentZoom >= 15;
-          const isMidZoom = currentZoom >= 13.5 && currentZoom < 15;
+          const isCloseUpZoom = currentZoom >= 14.5;
+          const isMidZoom = currentZoom >= 13 && currentZoom < 14.5;
 
           return (
             <AdvancedMarker
@@ -1060,8 +1118,8 @@ export const ParkingMap: React.FC<ParkingMapProps> = ({
               <div className="w-2 h-2 rounded-full bg-white shadow-xs" />
             </div>
 
-            {/* Contextual "You Are Here" Label when Zoom >= 13.5 */}
-            {currentZoom >= 13.5 && (
+            {/* Contextual "You Are Here" Label */}
+            {currentZoom >= 12 && (
               <div className="mt-1 px-2 py-0.5 rounded-full bg-slate-900/90 backdrop-blur-xs text-white text-[10px] font-bold shadow-lg border border-white/30 flex items-center gap-1.5 whitespace-nowrap">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
                 <span>{lang === 'kh' ? 'ទីតាំងរបស់អ្នក' : 'You are here'}</span>
@@ -1193,6 +1251,41 @@ export const ParkingMap: React.FC<ParkingMapProps> = ({
           lang={lang}
           className="w-full h-full"
         />
+      )}
+
+      {/* Friendly OpenStreetMap Fallback Notice when Google Maps API Key is Missing or Blocked */}
+      {!hasMapsKey && !isOsmNoticeDismissed && (
+        <div className="absolute bottom-[78px] left-3 sm:bottom-8 sm:left-4 z-20 max-w-xs sm:max-w-sm bg-white/95 backdrop-blur-md border border-slate-200 shadow-lg rounded-2xl px-3 py-2 text-[11px] text-slate-700 flex items-start gap-2">
+          <MapIcon className="w-4 h-4 text-[#0D6B4E] shrink-0 mt-0.5" />
+          <div className="min-w-0 flex-1 leading-snug">
+            <p className="font-bold text-slate-900">
+              {!configuredMapsKey
+                ? (lang === 'kh'
+                    ? 'កំពុងបង្ហាញផែនទី OpenStreetMap'
+                    : 'Google Maps key not set — showing OpenStreetMap')
+                : (lang === 'kh'
+                    ? 'កំពុងបង្ហាញផែនទី OpenStreetMap'
+                    : 'Google Maps unavailable — showing OpenStreetMap')}
+            </p>
+            <p className="text-[10px] text-slate-500 mt-0.5">
+              {!configuredMapsKey
+                ? (lang === 'kh'
+                    ? 'បន្ថែម VITE_GOOGLE_MAPS_API_KEY នៅក្នុង Netlify Environment Variables ដើម្បីប្រើផែនទី Google។'
+                    : 'Set VITE_GOOGLE_MAPS_API_KEY in Netlify Environment variables to enable Google Maps.')
+                : (lang === 'kh'
+                    ? 'ពិនិត្យការកំណត់ API key ឬ domain referrer។'
+                    : 'Check your API key billing and HTTP referrer restrictions.')}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setIsOsmNoticeDismissed(true)}
+            className="p-0.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer shrink-0"
+            aria-label="Dismiss map notice"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
       )}
 
       {/* Fallback Floating Landmark Card when running in Leaflet mode */}

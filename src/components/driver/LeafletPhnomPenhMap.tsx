@@ -32,6 +32,7 @@ interface LeafletPhnomPenhMapProps {
   userLocation: {
     lat: number;
     lng: number;
+    accuracy?: number;
     name?: string;
     nameKh?: string;
     isAutoDetected?: boolean;
@@ -88,8 +89,8 @@ function getTileCandidates(mapType: LeafletMapType): TileCandidate[] {
         maxZoom: 19
       },
       {
-        url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+        url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        attribution: '&copy; OpenStreetMap contributors',
         maxZoom: 19
       }
     ];
@@ -102,20 +103,15 @@ function getTileCandidates(mapType: LeafletMapType): TileCandidate[] {
         maxZoom: 17
       },
       {
-        url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+        url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        attribution: '&copy; OpenStreetMap contributors',
         maxZoom: 19
       }
     ];
   }
   return [
     {
-      url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-      attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-      maxZoom: 19
-    },
-    {
-      url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+      url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
       attribution: '&copy; OpenStreetMap contributors',
       maxZoom: 19
     },
@@ -596,7 +592,7 @@ export const LeafletPhnomPenhMap: React.FC<LeafletPhnomPenhMapProps> = ({
                   </div>
                   <div class="w-3.5 h-3.5 rotate-45 -mt-1.5 shadow-md border-r border-b border-white" style="background-color:${bgColor};"></div>
                 </div>`;
-      } else if (internalZoom >= 15) {
+      } else if (internalZoom >= 14.5) {
         html = `<div style="transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;cursor:pointer;">
                   <div class="px-2.5 py-1.5 rounded-2xl text-xs font-black text-white shadow-xl flex items-center gap-1.5 border-2 border-white" style="background-color:${bgColor};">
                     <div class="w-4 h-4 rounded bg-white/20 flex items-center justify-center font-mono font-black text-[10px]">P</div>
@@ -604,7 +600,7 @@ export const LeafletPhnomPenhMap: React.FC<LeafletPhnomPenhMapProps> = ({
                   </div>
                   <div class="w-3 h-3 rotate-45 -mt-1.5 shadow border-r border-b border-white" style="background-color:${bgColor};"></div>
                 </div>`;
-      } else if (internalZoom >= 13.5) {
+      } else if (internalZoom >= 13) {
         html = `<div style="transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;cursor:pointer;">
                   <div class="px-2 py-1 rounded-xl text-[11px] font-black text-white shadow-md flex items-center gap-1 border-2 border-white" style="background-color:${bgColor};">
                     <span class="font-mono text-[10px] opacity-90">P</span>
@@ -642,15 +638,26 @@ export const LeafletPhnomPenhMap: React.FC<LeafletPhnomPenhMapProps> = ({
     });
   }, [lots, selectedLot, internalZoom, variant, hideUnselectedOnSelect]);
 
-  // 7. Sync User Location Pulsing Blue Dot
+  // 7. Sync User Location Pulsing Blue Dot & Accuracy Circle
   useEffect(() => {
     const layer = userLayerRef.current;
     if (!layer) return;
 
     layer.clearLayers();
 
+    const accuracyMeters = Math.min(Math.max(userLocation.accuracy || 120, 40), 500);
+    L.circle([userLocation.lat, userLocation.lng], {
+      radius: accuracyMeters,
+      color: '#2563EB',
+      weight: 1.5,
+      opacity: 0.45,
+      fillColor: '#3B82F6',
+      fillOpacity: 0.14,
+      interactive: false
+    }).addTo(layer);
+
     const labelHtml =
-      variant === 'full' && internalZoom >= 13.5
+      variant === 'full' && internalZoom >= 12
         ? `<div class="mt-1 px-2 py-0.5 rounded-full bg-slate-900/90 text-white text-[10px] font-bold shadow-lg border border-white/30 flex items-center gap-1.5 whitespace-nowrap">
              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
              <span>${lang === 'kh' ? 'ទីតាំងរបស់អ្នក' : 'You are here'}</span>
@@ -682,7 +689,7 @@ export const LeafletPhnomPenhMap: React.FC<LeafletPhnomPenhMapProps> = ({
         onUserClickRef.current();
       }
     });
-  }, [userLocation.lat, userLocation.lng, internalZoom, variant, lang]);
+  }, [userLocation.lat, userLocation.lng, userLocation.accuracy, internalZoom, variant, lang]);
 
   return (
     <div className={`relative min-h-[220px] bg-slate-100 ${className}`}>

@@ -394,8 +394,14 @@ function AppContent() {
   );
 }
 
+const RAW_GOOGLE_MAPS_API_KEY =
+  (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined)?.trim() || '';
 const GOOGLE_MAPS_API_KEY =
-  (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string) || '';
+  RAW_GOOGLE_MAPS_API_KEY &&
+  RAW_GOOGLE_MAPS_API_KEY !== 'your_key_here' &&
+  RAW_GOOGLE_MAPS_API_KEY !== 'your_google_maps_api_key_here'
+    ? RAW_GOOGLE_MAPS_API_KEY
+    : '';
 
 export default function App() {
   const [gmpQuotaExceeded, setGmpQuotaExceeded] = useState(
@@ -435,7 +441,7 @@ export default function App() {
       {GOOGLE_MAPS_API_KEY ? (
         <APIProvider
           apiKey={GOOGLE_MAPS_API_KEY}
-          libraries={['routes', 'marker']}
+          libraries={['places', 'marker']}
           language="en"
           region="KH"
           onError={() => {

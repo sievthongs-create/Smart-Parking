@@ -116,8 +116,13 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
     return () => window.removeEventListener('gmp-quota-exceeded', handleMapsFailure);
   }, []);
 
+  const rawGoogleMapsKey =
+    (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined)?.trim() || '';
   const hasGoogleMapsApiKey =
-    Boolean(import.meta.env.VITE_GOOGLE_MAPS_API_KEY) && !mapsAuthFailed;
+    Boolean(rawGoogleMapsKey) &&
+    rawGoogleMapsKey !== 'your_key_here' &&
+    rawGoogleMapsKey !== 'your_google_maps_api_key_here' &&
+    !mapsAuthFailed;
 
   // Overstay Enforcement & Unsettled Charge Banner
   const [driverUnpaidOverstay, setDriverUnpaidOverstay] = useState<any | null>(null);

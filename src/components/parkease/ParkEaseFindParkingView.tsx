@@ -135,7 +135,13 @@ export const ParkEaseFindParkingView: React.FC<ParkEaseFindParkingViewProps> = (
     return () => window.removeEventListener('gmp-quota-exceeded', handleMapsFailure);
   }, []);
 
-  const useGoogleMap = Boolean(import.meta.env.VITE_GOOGLE_MAPS_API_KEY) && !mapsAuthFailed;
+  const rawGoogleMapsKey =
+    (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined)?.trim() || '';
+  const useGoogleMap =
+    Boolean(rawGoogleMapsKey) &&
+    rawGoogleMapsKey !== 'your_key_here' &&
+    rawGoogleMapsKey !== 'your_google_maps_api_key_here' &&
+    !mapsAuthFailed;
 
   // Filter lots based on query and quick filters
   const filteredLots = useMemo(() => {

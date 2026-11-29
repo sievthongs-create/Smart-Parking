@@ -70,6 +70,18 @@ npm run build
 
 ---
 
+## 🚀 Deploy to Netlify
+
+1. Push this repository to GitHub and connect it in **Netlify** (`Build command: npm run build`, `Publish directory: dist`).
+2. `netlify.toml` already configures the SPA redirect (`/* -> /index.html`, status `200`) so `/parking` and all routes work on page refresh.
+3. In Netlify, go to **Site configuration > Environment variables** and add:
+   - Key: `VITE_GOOGLE_MAPS_API_KEY`
+   - Value: your Google Maps JavaScript API key (with **Maps JavaScript API** and **Places API** enabled, and HTTP referrer restricted to your Netlify domain).
+4. Go to **Deploys > Trigger deploy > Clear cache and deploy site** so Vite bundles `VITE_GOOGLE_MAPS_API_KEY` into the `dist` build.
+   - If `VITE_GOOGLE_MAPS_API_KEY` is not set, the app displays a friendly notice and automatically falls back to OpenStreetMap tiles without any watermarks.
+
+---
+
 ## 📍 Phnom Penh Seed Locations
 - **AEON Mall Phnom Penh (AEON 1)** - Chamkarmon
 - **AEON Mall Sen Sok City (AEON 2)** - Sen Sok
