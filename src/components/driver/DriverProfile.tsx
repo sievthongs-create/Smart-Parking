@@ -20,7 +20,11 @@ import {
   MessageSquare,
   Send,
   ExternalLink,
-  AlertTriangle
+  AlertTriangle,
+  Accessibility,
+  Type,
+  Database,
+  Crown
 } from 'lucide-react';
 import { authClient } from '../../services/authClient';
 import { TelegramLinkModal } from '../common/TelegramLinkModal';
@@ -48,7 +52,13 @@ export const DriverProfile: React.FC<DriverProfileProps> = ({
     testTelegramConnection,
     unlinkTelegram,
     updateTelegramSettings,
-    setIsNotificationsOpen
+    setIsNotificationsOpen,
+    accessibilityPriority,
+    setAccessibilityPriority,
+    largeTextMode,
+    setLargeTextMode,
+    backendSyncMode,
+    setDriverTab
   } = useParking();
 
   const [isTelegramModalOpen, setIsTelegramModalOpen] = useState(false);
@@ -102,8 +112,8 @@ export const DriverProfile: React.FC<DriverProfileProps> = ({
               <div className="min-w-0">
                 <h3 className="font-black text-slate-900 text-base truncate">{displayName}</h3>
                 <p className="text-xs text-slate-500 font-medium truncate">{displayEmail}</p>
-                <div className="flex items-center gap-1.5 text-xs text-[#0D6B4E] font-bold mt-1">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#0D6B4E] shrink-0" />
+                <div className="flex items-center gap-1.5 text-xs text-[#0284C7] font-bold mt-1">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
                   <span>Verified Identity · Cambodia</span>
                 </div>
               </div>
@@ -126,7 +136,7 @@ export const DriverProfile: React.FC<DriverProfileProps> = ({
                   onClick={() => {
                     window.dispatchEvent(new CustomEvent('spc-request-auth', { detail: { targetRole: 'driver' } }));
                   }}
-                  className="px-3 py-2 rounded-xl bg-[#0D6B4E] hover:bg-[#0A5C43] text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  className="px-3 py-2 rounded-xl bg-[#0F2A4A] hover:bg-[#173A63] text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs"
                 >
                   <LogIn className="w-3.5 h-3.5" />
                   <span>Sign In</span>
@@ -361,11 +371,80 @@ export const DriverProfile: React.FC<DriverProfileProps> = ({
         </div>
       </div>
 
+      {/* Accessibility & Mobility Settings */}
+      <div className="space-y-3">
+        <h3 className="text-xs font-black uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+          <Accessibility className="w-3.5 h-3.5 text-[#0284C7]" />
+          {lang === 'kh' ? 'ភាពងាយស្រួលប្រើប្រាស់' : 'Accessibility & Mobility'}
+        </h3>
+
+        <div className="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm space-y-3">
+          {/* Mobility / Step-Free Priority Toggle */}
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-xs font-bold text-slate-900">
+                {t.accessibilityPriorityLabel || 'Prioritize Accessible Parking & Step-Free Walking Routes'}
+              </p>
+              <p className="text-[11px] text-slate-500 mt-0.5">
+                {lang === 'kh'
+                  ? 'ផ្តល់អាទិភាពដល់ចំណតជិតច្រកចូល និងផ្លូវដើររាបស្មើ'
+                  : 'Highlights step-free entrances, handicap bays, and gentle walking speeds'}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setAccessibilityPriority(!accessibilityPriority)}
+              className={`w-12 h-7 rounded-full transition-colors relative cursor-pointer p-0.5 shrink-0 ${
+                accessibilityPriority ? 'bg-[#0284C7]' : 'bg-slate-300'
+              }`}
+              aria-label="Toggle accessible route priority"
+            >
+              <div
+                className={`w-6 h-6 rounded-full bg-white shadow transition-transform ${
+                  accessibilityPriority ? 'translate-x-5' : 'translate-x-0'
+                }`}
+              />
+            </button>
+          </div>
+
+          {/* Large Readable Text Toggle */}
+          <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-3">
+            <div className="min-w-0 flex items-start gap-2">
+              <Type className="w-4 h-4 text-[#0F2A4A] mt-0.5 shrink-0" />
+              <div>
+                <p className="text-xs font-bold text-slate-900">
+                  {t.largeTextLabel || 'Large Readable Text Mode'}
+                </p>
+                <p className="text-[11px] text-slate-500 mt-0.5">
+                  {lang === 'kh'
+                    ? 'ពង្រីកទំហំអក្សរ និងប៊ូតុងឱ្យងាយស្រួលអានសម្រាប់គ្រប់វ័យ'
+                    : 'Increases interface font size for clear readability across all ages'}
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setLargeTextMode(!largeTextMode)}
+              className={`w-12 h-7 rounded-full transition-colors relative cursor-pointer p-0.5 shrink-0 ${
+                largeTextMode ? 'bg-[#0F2A4A]' : 'bg-slate-300'
+              }`}
+              aria-label="Toggle large text mode"
+            >
+              <div
+                className={`w-6 h-6 rounded-full bg-white shadow transition-transform ${
+                  largeTextMode ? 'translate-x-5' : 'translate-x-0'
+                }`}
+              />
+            </button>
+          </div>
+        </div>
+      </div>
+
       {/* Preferences & Settings */}
       <div className="space-y-3">
         <h3 className="text-xs font-black uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-          <Globe className="w-3.5 h-3.5 text-[#0D6B4E]" />
-          Regional & Language
+          <Globe className="w-3.5 h-3.5 text-[#0284C7]" />
+          Regional &amp; Language
         </h3>
 
         <div className="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm space-y-3">
@@ -376,7 +455,7 @@ export const DriverProfile: React.FC<DriverProfileProps> = ({
               <button
                 onClick={() => setLang('en')}
                 className={`px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer ${
-                  lang === 'en' ? 'bg-[#0D6B4E] text-white shadow-xs' : 'text-slate-600'
+                  lang === 'en' ? 'bg-[#0F2A4A] text-white shadow-xs' : 'text-slate-600'
                 }`}
               >
                 English
@@ -384,7 +463,7 @@ export const DriverProfile: React.FC<DriverProfileProps> = ({
               <button
                 onClick={() => setLang('kh')}
                 className={`px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer ${
-                  lang === 'kh' ? 'bg-[#0D6B4E] text-white shadow-xs' : 'text-slate-600'
+                  lang === 'kh' ? 'bg-[#0F2A4A] text-white shadow-xs' : 'text-slate-600'
                 }`}
               >
                 ភាសាខ្មែរ
@@ -399,7 +478,7 @@ export const DriverProfile: React.FC<DriverProfileProps> = ({
               <button
                 onClick={() => setCurrency('USD')}
                 className={`px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer ${
-                  currency === 'USD' ? 'bg-[#0D6B4E] text-white shadow-xs' : 'text-slate-600'
+                  currency === 'USD' ? 'bg-[#0F2A4A] text-white shadow-xs' : 'text-slate-600'
                 }`}
               >
                 USD ($)
@@ -407,25 +486,42 @@ export const DriverProfile: React.FC<DriverProfileProps> = ({
               <button
                 onClick={() => setCurrency('KHR')}
                 className={`px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer ${
-                  currency === 'KHR' ? 'bg-[#0D6B4E] text-white shadow-xs' : 'text-slate-600'
+                  currency === 'KHR' ? 'bg-[#0F2A4A] text-white shadow-xs' : 'text-slate-600'
                 }`}
               >
                 KHR (៛)
               </button>
             </div>
           </div>
+
+          {/* Parking Pass Quick Access & Sync Status */}
+          <div className="flex items-center justify-between border-t border-slate-100 pt-3">
+            <button
+              type="button"
+              onClick={() => setDriverTab('subscriptions')}
+              className="flex items-center gap-1.5 text-xs font-bold text-[#0F2A4A] hover:text-[#0284C7] cursor-pointer"
+            >
+              <Crown className="w-3.5 h-3.5 text-amber-500" />
+              <span>Monthly Parking Pass</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+            <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-[#0F2A4A] border border-sky-200">
+              <Database className="w-3 h-3 text-[#0284C7]" />
+              <span>{backendSyncMode === 'connected' ? 'Backend Synced' : 'Local Demo'}</span>
+            </span>
+          </div>
         </div>
       </div>
 
       {/* Eco Impact Card */}
-      <div className="bg-emerald-50/60 rounded-3xl p-4 border border-emerald-200 flex items-start gap-3 shadow-xs">
-        <div className="p-2 rounded-xl bg-[#0D6B4E] text-white shrink-0">
-          <Leaf className="w-5 h-5" />
+      <div className="bg-sky-50/70 rounded-3xl p-4 border border-sky-200 flex items-start gap-3 shadow-xs">
+        <div className="p-2 rounded-xl bg-[#0F2A4A] text-white shrink-0">
+          <Leaf className="w-5 h-5 text-sky-300" />
         </div>
         <div>
           <h4 className="font-black text-slate-900 text-sm">ParkEase Smart City Eco Savings</h4>
           <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
-            By reserving guaranteed spots in advance with ParkEase, you eliminated 145 minutes of circling traffic and reduced 4.2 kg of urban CO2.
+            By finding available spaces directly in Phnom Penh, you save time, reduce cruising traffic, and lower urban emissions.
           </p>
         </div>
       </div>

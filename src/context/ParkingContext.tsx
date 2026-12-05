@@ -39,7 +39,9 @@ import {
   PremiumReminderPreferences,
   FavoriteParkingLocation,
   PartnerParkingDiscount,
-  SavedSearchPreference
+  SavedSearchPreference,
+  SelectedSpaceSelection,
+  TravelModeType
 } from '../types';
 import { INITIAL_PARTNER_DISCOUNTS } from '../data/partnerDiscountsData';
 import {
@@ -137,6 +139,7 @@ function generateDefaultSpacesForLot(lot: ParkingLot): ParkingSpace[] {
       size: sc.type === 'ev' ? '3.0 m x 5.5 m' : '2.5 m x 5.0 m',
       type: sc.type,
       pricePerHour: sc.rate,
+      isFree: lot.hourlyRate === 0 || Boolean(lot.isFreeParking),
       imageUrl: lot.imageUrl,
       currentVehiclePlate: sc.plate,
       aiConfidence: 0.96 + (idx % 4) * 0.01,
@@ -209,10 +212,22 @@ interface ParkingContextType {
   isRouteComparisonOpen: boolean;
   setIsRouteComparisonOpen: (open: boolean) => void;
   isRoutingLoading: boolean;
-  calculateAndShowAlternativesForLot: (lot: ParkingLot) => Promise<MultiRouteTrip>;
+  calculateAndShowAlternativesForLot: (lot: ParkingLot, modeOverride?: TravelModeType, options?: { openComparison?: boolean; targetTab?: DriverTab | null }) => Promise<MultiRouteTrip>;
   refreshAlternativeRoutes: () => Promise<void>;
   locationPermissionState: 'granted' | 'prompt' | 'denied' | 'unknown';
   requestUserGeolocation: () => Promise<boolean>;
+
+  // Smart Parking Workflow: Selected Space, Transport Mode & Accessibility
+  selectedSpace: SelectedSpaceSelection | null;
+  confirmSpaceSelection: (lot: ParkingLot, space: ParkingSpace) => Promise<void>;
+  clearSelectedSpace: () => void;
+  selectedTransportMode: TravelModeType;
+  setSelectedTransportMode: (mode: TravelModeType) => Promise<void>;
+  accessibilityPriority: boolean;
+  setAccessibilityPriority: (val: boolean) => void;
+  largeTextMode: boolean;
+  setLargeTextMode: (val: boolean) => void;
+  backendSyncMode: 'connected' | 'local_demo';
 
   // Real-time GPS & Auto-detected User Location
   userLocation: UserCurrentLocation;
@@ -776,6 +791,104 @@ export const ParkingProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [locationPermissionState, setLocationPermissionState] = useState<'granted' | 'prompt' | 'denied' | 'unknown'>('unknown');
   const routeRequestIdRef = useRef<number>(0);
 
+  const [selectedTransportMode, setSelectedTransportModeState] = useState<TravelModeType>(() => {
+    const saved = localStorage.getItem('spc_transport_mode');
+    if (saved === 'WALKING' || saved === 'TWO_WHEELER' || saved === 'DRIVING' || saved === 'BICYCLING' || saved === 'TRANSIT') {
+      return saved;
+    }
+    return 'DRIVING';
+  });
+
+  const [accessibilityPriority, setAccessibilityPriorityState] = useState<boolean>(() => {
+    return localStorage.getItem('spc_accessibility_priority') === 'true';
+  });
+
+  const [largeTextMode, setLargeTextModeState] = useState<boolean>(() => {
+    return localStorage.getItem('spc_large_text_mode') === 'true';
+  });
+
+  const [selectedSpace, setSelectedSpace] = useState<SelectedSpaceSelection | null>(() => {
+    try {
+      const saved = localStorage.getItem('spc_selected_space_v1');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
+
+  const [backendSyncMode, setBackendSyncMode] = useState<'connected' | 'local_demo'>('local_demo');
+
+  const setAccessibilityPriority = useCallback((val: boolean) => {
+    setAccessibilityPriorityState(val);
+    try {
+      localStorage.setItem('spc_accessibility_priority', String(val));
+    } catch {}
+  }, []);
+
+  const setLargeTextMode = useCallback((val: boolean) => {
+    setLargeTextModeState(val);
+    try {
+      localStorage.setItem('spc_large_text_mode', String(val));
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    try {
+      if (largeTextMode) {
+        document.documentElement.classList.add('large-text-mode');
+      } else {
+        document.documentElement.classList.remove('large-text-mode');
+      }
+    } catch {}
+  }, [largeTextMode]);
+
+  useEffect(() => {
+    try {
+      if (selectedSpace) {
+        localStorage.setItem('spc_selected_space_v1', JSON.stringify(selectedSpace));
+      } else {
+        localStorage.removeItem('spc_selected_space_v1');
+      }
+    } catch {}
+  }, [selectedSpace]);
+
+  // Hydrate persistent parking lots & spaces from backend when available
+  useEffect(() => {
+    let active = true;
+    fetch('/api/parking/state')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data || !Array.isArray(data.lots)) return;
+        setBackendSyncMode('connected');
+        if (data.lots.length > 0) {
+          setLots((prevLots) => {
+            const serverById = new Map<string, ParkingLot>(data.lots.map((l: ParkingLot) => [l.id, l]));
+            const merged = prevLots.map((l) => serverById.get(l.id) ? { ...l, ...serverById.get(l.id)! } : l);
+            data.lots.forEach((l: ParkingLot) => {
+              if (!merged.some((m) => m.id === l.id)) merged.push(l);
+            });
+            return merged;
+          });
+        }
+        if (Array.isArray(data.spaces) && data.spaces.length > 0) {
+          setSpaces((prevSpaces) => {
+            const serverSpById = new Map<string, ParkingSpace>(data.spaces.map((s: ParkingSpace) => [s.id, s]));
+            const merged = prevSpaces.map((s) => serverSpById.get(s.id) ? { ...s, ...serverSpById.get(s.id)! } : s);
+            data.spaces.forEach((s: ParkingSpace) => {
+              if (!merged.some((m) => m.id === s.id)) merged.push(s);
+            });
+            return merged;
+          });
+        }
+      })
+      .catch(() => {
+        if (active) setBackendSyncMode('local_demo');
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const setSelectedAlternativeIndex = useCallback((index: number | null) => {
     setSelectedAlternativeIndexState(index);
     setMultiRouteTrip((prev) => {
@@ -794,7 +907,7 @@ export const ParkingProvider: React.FC<{ children: React.ReactNode }> = ({ child
           const singleRoute: TripRoute = {
             origin: current.origin,
             destination: current.destination,
-            travelMode: 'DRIVING',
+            travelMode: current.travelMode || 'DRIVING',
             distanceKm: selected.distanceKm,
             durationMins: selected.durationInTrafficMins || selected.durationMins,
             trafficStatus: selected.trafficStatus,
@@ -984,11 +1097,20 @@ export const ParkingProvider: React.FC<{ children: React.ReactNode }> = ({ child
     setRouteSelectionNotice(null);
   };
 
-  const calculateAndShowAlternativesForLot = useCallback(async (lot: ParkingLot): Promise<MultiRouteTrip> => {
+  const calculateAndShowAlternativesForLot = useCallback(async (
+    lot: ParkingLot,
+    modeOverride?: TravelModeType,
+    options?: { openComparison?: boolean; targetTab?: DriverTab | null }
+  ): Promise<MultiRouteTrip> => {
+    const activeMode = modeOverride || selectedTransportMode || 'DRIVING';
     setIsRoutingLoading(true);
     setSelectedLot(lot);
-    setDriverTab('map');
-    setIsRouteComparisonOpen(true);
+    if (options?.targetTab !== null) {
+      setDriverTab(options?.targetTab || 'map');
+    }
+    if (options?.openComparison !== false) {
+      setIsRouteComparisonOpen(true);
+    }
 
     // Track request ID to prevent stale responses from overwriting newer user selections
     const requestId = ++routeRequestIdRef.current;
@@ -1025,7 +1147,7 @@ export const ParkingProvider: React.FC<{ children: React.ReactNode }> = ({ child
     const destPoint: DestinationPoint = parkingLotToDestinationPoint(lot);
 
     try {
-      const multi = await calculateAlternativeRoutes(originPoint, destPoint, 'DRIVING');
+      const multi = await calculateAlternativeRoutes(originPoint, destPoint, activeMode);
 
       // Stale API response check: If a newer route calculation was initiated, discard this response
       if (requestId !== routeRequestIdRef.current) {
@@ -1047,8 +1169,6 @@ export const ParkingProvider: React.FC<{ children: React.ReactNode }> = ({ child
       let preservedIndex: number | null = null;
 
       if (!originChanged && !destinationChanged && selectedAlternativeIndex !== null && multiRouteTrip) {
-        // This is a route refresh for the exact same origin and destination:
-        // Try to preserve the previously chosen route by ID or name
         const prevRoute = multiRouteTrip.routes[selectedAlternativeIndex];
         if (prevRoute) {
           const matchIdx = multi.routes.findIndex(
@@ -1057,14 +1177,16 @@ export const ParkingProvider: React.FC<{ children: React.ReactNode }> = ({ child
           if (matchIdx !== -1) {
             preservedIndex = matchIdx;
           } else {
-            // Selected route disappeared in new response: clear selection and alert driver
             setRouteSelectionNotice(
               `The previously selected route (${prevRoute.name}) is no longer available. Please choose another route.`
             );
           }
         }
+      } else if (multi.routes.length === 1 || (options?.openComparison === false && multi.routes.length > 0)) {
+        // Single route or silent map-selection preview: make primary route ready on map
+        preservedIndex = 0;
+        setRouteSelectionNotice(null);
       } else {
-        // Fresh journey or changed origin/destination: strictly reset selection and notice
         setRouteSelectionNotice(null);
       }
 
@@ -1078,7 +1200,7 @@ export const ParkingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         const singleRoute: TripRoute = {
           origin: originPoint,
           destination: destPoint,
-          travelMode: 'DRIVING',
+          travelMode: activeMode,
           distanceKm: selected.distanceKm,
           durationMins: selected.durationInTrafficMins || selected.durationMins,
           trafficStatus: selected.trafficStatus,
@@ -1088,7 +1210,6 @@ export const ParkingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         };
         setTripRoute(singleRoute);
       } else {
-        // Crucial: No route selected automatically!
         setTripRoute(null);
       }
       return multi;
@@ -1100,19 +1221,35 @@ export const ParkingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         setIsRoutingLoading(false);
       }
     }
-  }, [userLocation, locationPermissionState, requestUserGeolocation, multiRouteTrip, selectedLot, selectedAlternativeIndex, setSelectedAlternativeIndex]);
+  }, [userLocation, locationPermissionState, requestUserGeolocation, multiRouteTrip, selectedLot, selectedAlternativeIndex, setSelectedAlternativeIndex, selectedTransportMode]);
+
+  const setSelectedTransportMode = useCallback(async (mode: TravelModeType) => {
+    setSelectedTransportModeState(mode);
+    try {
+      localStorage.setItem('spc_transport_mode', mode);
+    } catch {}
+    if (selectedLot) {
+      await calculateAndShowAlternativesForLot(selectedLot, mode, {
+        openComparison: isRouteComparisonOpen,
+        targetTab: null
+      });
+    }
+  }, [selectedLot, isRouteComparisonOpen, calculateAndShowAlternativesForLot]);
 
   const refreshAlternativeRoutes = useCallback(async () => {
     if (selectedLot) {
-      await calculateAndShowAlternativesForLot(selectedLot);
+      await calculateAndShowAlternativesForLot(selectedLot, selectedTransportMode);
     }
-  }, [selectedLot, calculateAndShowAlternativesForLot]);
+  }, [selectedLot, selectedTransportMode, calculateAndShowAlternativesForLot]);
 
   const startNavigationToLot = useCallback(async (lot: ParkingLot) => {
     setSelectedLot(lot);
-    setDriverTab('map');
-    await calculateAndShowAlternativesForLot(lot);
-  }, [calculateAndShowAlternativesForLot]);
+    setDriverTab('navigation');
+    await calculateAndShowAlternativesForLot(lot, selectedTransportMode, {
+      openComparison: false,
+      targetTab: 'navigation'
+    });
+  }, [calculateAndShowAlternativesForLot, selectedTransportMode]);
 
   const stopNavigation = useCallback(() => {
     setActiveNavigationLot(null);
@@ -2461,6 +2598,7 @@ export const ParkingProvider: React.FC<{ children: React.ReactNode }> = ({ child
     status: 'available' | 'occupied' | 'reserved',
     plate?: string
   ) => {
+    const targetSpace = spaces.find((s) => s.id === spaceId);
     setSpaces((prev) =>
       prev.map((s) => {
         if (s.id === spaceId) {
@@ -2475,13 +2613,13 @@ export const ParkingProvider: React.FC<{ children: React.ReactNode }> = ({ child
       })
     );
 
-    // Update lot count
-    const targetSpace = spaces.find((s) => s.id === spaceId);
-    if (targetSpace) {
+    if (targetSpace && targetSpace.status !== status) {
       setLots((prevLots) =>
         prevLots.map((lot) => {
           if (lot.id === targetSpace.lotId) {
-            const delta = status === 'available' ? 1 : -1;
+            let delta = 0;
+            if (targetSpace.status !== 'available' && status === 'available') delta = 1;
+            else if (targetSpace.status === 'available' && status !== 'available') delta = -1;
             const newAvail = Math.max(0, Math.min(lot.totalSpaces, lot.availableSpaces + delta));
             return { ...lot, availableSpaces: newAvail };
           }
@@ -2489,6 +2627,56 @@ export const ParkingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         })
       );
     }
+
+    // Best-effort sync to backend persistence store
+    fetch(`/api/parking/spaces/${encodeURIComponent(spaceId)}/status`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status, vehiclePlate: plate, fallbackSpace: targetSpace }),
+    }).catch(() => {});
+  };
+
+  const confirmSpaceSelection = async (lot: ParkingLot, space: ParkingSpace) => {
+    const isFreeSpace = Boolean(lot.isFreeParking) || lot.hourlyRate === 0 || Boolean(space.isFree) || space.pricePerHour === 0;
+    const selection: SelectedSpaceSelection = {
+      lotId: lot.id,
+      lotName: lot.name,
+      lotNameKh: lot.nameKh,
+      address: lot.address,
+      addressKh: lot.addressKh,
+      spaceId: space.id,
+      spaceNumber: space.spaceNumber,
+      level: space.level,
+      spaceType: space.type,
+      isFree: isFreeSpace,
+      pricePerHour: isFreeSpace ? 0 : space.pricePerHour,
+      lat: lot.lat,
+      lng: lot.lng,
+      selectedAt: new Date().toISOString(),
+    };
+
+    setSelectedLot(lot);
+    setSelectedSpace(selection);
+    updateSpaceStatus(space.id, 'reserved', 'SELECTED');
+
+    fetch('/api/parking/select-space', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ spaceId: space.id, vehiclePlate: 'SELECTED', fallbackSpace: space }),
+    }).catch(() => {});
+
+    // Auto-calculate route to selected parking lot using chosen transport mode
+    await calculateAndShowAlternativesForLot(lot, selectedTransportMode, {
+      openComparison: false,
+      targetTab: null,
+    });
+  };
+
+  const clearSelectedSpace = () => {
+    if (selectedSpace) {
+      updateSpaceStatus(selectedSpace.spaceId, 'available');
+    }
+    setSelectedSpace(null);
   };
 
   // Create Booking with real-time space availability check, facility capacity check, and multi-duration options
@@ -3798,6 +3986,16 @@ export const ParkingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         refreshAlternativeRoutes,
         locationPermissionState,
         requestUserGeolocation,
+        selectedSpace,
+        confirmSpaceSelection,
+        clearSelectedSpace,
+        selectedTransportMode,
+        setSelectedTransportMode,
+        accessibilityPriority,
+        setAccessibilityPriority,
+        largeTextMode,
+        setLargeTextMode,
+        backendSyncMode,
         userLocation,
         setUserLocation,
         setUserLocationCustom,

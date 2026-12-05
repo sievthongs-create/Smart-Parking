@@ -72,9 +72,9 @@ export const Header: React.FC = () => {
 
   const navLinks: { id: DriverTab; label: string; icon: React.ReactNode }[] = [
     { id: 'home', label: t.navHome || 'Home', icon: <Home className="w-4 h-4" /> },
-    { id: 'map', label: t.navMap || 'Map & Search', icon: <MapIcon className="w-4 h-4" /> },
-    { id: 'bookings', label: t.navBookings || 'My Bookings', icon: <Ticket className="w-4 h-4" /> },
-    { id: 'subscriptions', label: lang === 'kh' ? 'កាតសមាជិក' : (t.navPass || 'Pass'), icon: <IdCard className="w-4 h-4" /> },
+    { id: 'map', label: t.navFindParking || 'Find Parking', icon: <MapIcon className="w-4 h-4" /> },
+    { id: 'bookings', label: t.navMyBookings || 'My Bookings', icon: <Ticket className="w-4 h-4" /> },
+    { id: 'subscriptions', label: t.navPass || 'Pass', icon: <IdCard className="w-4 h-4" /> },
     { id: 'profile', label: t.navProfile || 'Profile', icon: <User className="w-4 h-4" /> },
   ];
 
@@ -85,6 +85,8 @@ export const Header: React.FC = () => {
     setIsMobileMenuOpen(false);
     if (tabId === 'map') {
       navigateTo('/parking');
+    } else if (tabId === 'navigation') {
+      navigateTo('/navigation');
     } else if (tabId === 'bookings') {
       navigateTo('/bookings');
     } else if (tabId === 'subscriptions') {
@@ -121,7 +123,7 @@ export const Header: React.FC = () => {
                 <span className="text-base sm:text-lg font-black tracking-tight text-slate-900 block">
                   ParkEase
                 </span>
-                <span className="hidden sm:block text-[9px] font-bold text-[#0D6B4E] uppercase tracking-wider">
+                <span className="hidden sm:block text-[9px] font-bold text-[#0F2A4A] uppercase tracking-wider">
                   {lang === 'kh' ? 'ចំណតរថយន្តឆ្លាតវៃ' : 'Smart Parking Cambodia'}
                 </span>
               </div>
@@ -141,17 +143,17 @@ export const Header: React.FC = () => {
                     aria-current={isActive ? 'page' : undefined}
                     className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer relative min-h-[36px] ${
                       isActive
-                        ? 'text-[#0D6B4E] bg-emerald-50 font-black'
+                        ? 'text-[#0F2A4A] bg-sky-50 font-black'
                         : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
                     }`}
                   >
                     {item.icon}
                     <span>{item.label}</span>
                     {item.id === 'bookings' && activeBooking && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#0D6B4E] animate-pulse" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#0F2A4A] animate-pulse" />
                     )}
                     {item.id === 'subscriptions' && userSubscription?.status === 'active' && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-sky-500" />
                     )}
                   </button>
                 );
@@ -159,7 +161,7 @@ export const Header: React.FC = () => {
             </nav>
           ) : (
             <div className="hidden md:flex items-center gap-2">
-              <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-[#0D6B4E] border border-emerald-200">
+              <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-sky-50 text-[#0F2A4A] border border-emerald-200">
                 {role === 'operator'
                   ? (lang === 'kh' ? 'ច្រកគ្រប់គ្រងចំណត' : 'Facility Operator Portal')
                   : role === 'admin'
@@ -170,7 +172,7 @@ export const Header: React.FC = () => {
               </span>
               <button
                 onClick={() => setRole('driver')}
-                className="flex items-center gap-1.5 text-xs font-bold text-[#0D6B4E] hover:text-[#0A5C43] px-3 py-1.5 rounded-lg hover:bg-emerald-50 transition cursor-pointer"
+                className="flex items-center gap-1.5 text-xs font-bold text-[#0F2A4A] hover:text-[#0A5C43] px-3 py-1.5 rounded-lg hover:bg-sky-50 transition cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>{lang === 'kh' ? 'ត្រឡប់ទៅកម្មវិធីអ្នកបើកបរ' : 'Return to Driver App'}</span>
@@ -187,7 +189,7 @@ export const Header: React.FC = () => {
               className="hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-slate-700 transition cursor-pointer max-w-[150px] min-h-[34px]"
               title="Set or auto-detect current location"
             >
-              <MapPin className={`w-3.5 h-3.5 shrink-0 ${userLocation?.isAutoDetected ? 'text-[#0D6B4E]' : 'text-slate-500'}`} />
+              <MapPin className={`w-3.5 h-3.5 shrink-0 ${userLocation?.isAutoDetected ? 'text-[#0F2A4A]' : 'text-slate-500'}`} />
               <span className="truncate text-[11px]">
                 {lang === 'kh' && userLocation?.nameKh ? userLocation.nameKh : (userLocation?.name || 'Phnom Penh')}
               </span>
@@ -270,7 +272,7 @@ export const Header: React.FC = () => {
               </span>
               <span
                 className={`w-2 h-2 rounded-full ${
-                  telegramSettings?.enabled && telegramSettings?.chatId ? 'bg-emerald-500' : 'bg-amber-400'
+                  telegramSettings?.enabled && telegramSettings?.chatId ? 'bg-sky-500' : 'bg-amber-400'
                 }`}
               />
             </button>
@@ -279,7 +281,7 @@ export const Header: React.FC = () => {
             {!currentUser ? (
               <button
                 onClick={() => navigateTo('/login')}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0D6B4E] hover:bg-[#0A5C43] text-white shadow-xs transition cursor-pointer min-h-[34px]"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0F2A4A] hover:bg-[#0A5C43] text-white shadow-xs transition cursor-pointer min-h-[34px]"
                 title="Sign In or Register"
               >
                 <Lock className="w-3.5 h-3.5" />
@@ -297,7 +299,7 @@ export const Header: React.FC = () => {
                   className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition cursor-pointer min-h-[34px]"
                   title={`Signed in as ${currentUser.name}`}
                 >
-                  <div className="w-5 h-5 rounded-full bg-[#0D6B4E] text-white flex items-center justify-center text-[10px] font-black uppercase">
+                  <div className="w-5 h-5 rounded-full bg-[#0F2A4A] text-white flex items-center justify-center text-[10px] font-black uppercase">
                     {currentUser.name ? currentUser.name.charAt(0) : 'U'}
                   </div>
                   <span className="truncate max-w-[80px]">{currentUser.name.split(' ')[0]}</span>
@@ -311,7 +313,7 @@ export const Header: React.FC = () => {
                 onClick={() => setIsAdminDropdownOpen(!isAdminDropdownOpen)}
                 className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer min-h-[34px] ${
                   isOperatorMode
-                    ? 'bg-[#0D6B4E] text-white border-emerald-700 shadow-xs'
+                    ? 'bg-[#0F2A4A] text-white border-emerald-700 shadow-xs'
                     : 'bg-slate-100 hover:bg-slate-200/80 text-slate-700 border-slate-200'
                 }`}
                 title="Management Portals & Workspaces"
@@ -344,9 +346,9 @@ export const Header: React.FC = () => {
                       }
                       setIsAdminDropdownOpen(false);
                     }}
-                    className="w-full px-3 py-2 text-left font-bold text-slate-700 hover:bg-emerald-50 hover:text-[#0D6B4E] flex items-center gap-2 cursor-pointer"
+                    className="w-full px-3 py-2 text-left font-bold text-slate-700 hover:bg-sky-50 hover:text-[#0F2A4A] flex items-center gap-2 cursor-pointer"
                   >
-                    <LayoutDashboard className="w-4 h-4 text-[#0D6B4E]" />
+                    <LayoutDashboard className="w-4 h-4 text-[#0F2A4A]" />
                     <div>
                       <span className="block font-bold">Operator Workspace</span>
                       <span className="block text-[10px] font-normal text-slate-400">Manage bays, capacity & staff</span>
@@ -366,10 +368,10 @@ export const Header: React.FC = () => {
                       }
                       setIsAdminDropdownOpen(false);
                     }}
-                    className="w-full px-3 py-2 text-left font-bold text-slate-700 hover:bg-emerald-50 hover:text-[#0D6B4E] flex items-center justify-between cursor-pointer"
+                    className="w-full px-3 py-2 text-left font-bold text-slate-700 hover:bg-sky-50 hover:text-[#0F2A4A] flex items-center justify-between cursor-pointer"
                   >
                     <div className="flex items-center gap-2">
-                      <Shield className="w-4 h-4 text-[#0D6B4E]" />
+                      <Shield className="w-4 h-4 text-[#0F2A4A]" />
                       <div>
                         <span className="block font-bold">Marketplace Admin</span>
                         <span className="block text-[10px] font-normal text-slate-400">Users, disputes, revenue & reports</span>
@@ -469,7 +471,7 @@ export const Header: React.FC = () => {
                           setRole('driver');
                           setIsAdminDropdownOpen(false);
                         }}
-                        className="w-full px-3 py-2 text-left font-bold text-[#0D6B4E] hover:bg-emerald-50 flex items-center gap-2 cursor-pointer"
+                        className="w-full px-3 py-2 text-left font-bold text-[#0F2A4A] hover:bg-sky-50 flex items-center gap-2 cursor-pointer"
                       >
                         <ArrowLeft className="w-4 h-4" />
                         <span>{t.returnToDriverView || 'Return to Driver View'}</span>
@@ -504,7 +506,7 @@ export const Header: React.FC = () => {
                   aria-current={isActive ? 'page' : undefined}
                   className={`w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-xs font-bold transition cursor-pointer min-h-[44px] ${
                     isActive
-                      ? 'text-[#0D6B4E] bg-emerald-50 font-black'
+                      ? 'text-[#0F2A4A] bg-sky-50 font-black'
                       : 'text-slate-600 hover:bg-slate-50'
                   }`}
                 >
@@ -513,10 +515,10 @@ export const Header: React.FC = () => {
                     <span>{item.label}</span>
                   </div>
                   {item.id === 'bookings' && activeBooking && (
-                    <span className="w-2 h-2 rounded-full bg-[#0D6B4E] animate-pulse" />
+                    <span className="w-2 h-2 rounded-full bg-[#0F2A4A] animate-pulse" />
                   )}
                   {item.id === 'subscriptions' && userSubscription?.status === 'active' && (
-                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                    <span className="w-2 h-2 rounded-full bg-sky-500" />
                   )}
                 </button>
               );
@@ -557,7 +559,7 @@ export const Header: React.FC = () => {
                 }}
                 className="text-xs font-bold text-slate-700 flex items-center gap-1.5 py-2 min-h-[44px]"
               >
-                <MapPin className="w-3.5 h-3.5 text-[#0D6B4E]" />
+                <MapPin className="w-3.5 h-3.5 text-[#0F2A4A]" />
                 <span className="truncate max-w-[180px]">
                   {lang === 'kh' && userLocation?.nameKh ? userLocation.nameKh : (userLocation?.name || 'Phnom Penh')}
                 </span>
@@ -574,7 +576,7 @@ export const Header: React.FC = () => {
                   }
                   setIsMobileMenuOpen(false);
                 }}
-                className="text-xs font-bold text-[#0D6B4E] px-3 py-2 rounded-xl bg-emerald-50 min-h-[44px] flex items-center"
+                className="text-xs font-bold text-[#0F2A4A] px-3 py-2 rounded-xl bg-sky-50 min-h-[44px] flex items-center"
               >
                 {t.facilityAdmin || 'Operator Portal'}
               </button>
@@ -587,7 +589,7 @@ export const Header: React.FC = () => {
                     setIsMobileMenuOpen(false);
                     navigateTo('/login');
                   }}
-                  className="w-full py-2.5 px-3 rounded-xl bg-[#0D6B4E] text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                  className="w-full py-2.5 px-3 rounded-xl bg-[#0F2A4A] text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-xs"
                 >
                   <Lock className="w-4 h-4" />
                   <span>Log In or Register</span>
@@ -596,7 +598,7 @@ export const Header: React.FC = () => {
             ) : (
               <div className="pt-2 px-3 border-t border-slate-100 flex items-center justify-between">
                 <div className="flex items-center gap-2 min-w-0">
-                  <div className="w-7 h-7 rounded-full bg-[#0D6B4E] text-white flex items-center justify-center text-xs font-bold uppercase">
+                  <div className="w-7 h-7 rounded-full bg-[#0F2A4A] text-white flex items-center justify-center text-xs font-bold uppercase">
                     {currentUser.name ? currentUser.name.charAt(0) : 'U'}
                   </div>
                   <div className="min-w-0">

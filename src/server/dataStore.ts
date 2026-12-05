@@ -11,6 +11,8 @@
 
 import fs from 'fs';
 import path from 'path';
+import { INITIAL_PARKING_LOTS, INITIAL_PARKING_SPACES } from '../data/seedData';
+import type { ParkingLot, ParkingSpace } from '../types';
 
 export interface TelegramBindingRecord {
   userId: string;
@@ -150,6 +152,8 @@ export interface PersistentStoreData {
   drivers?: PersistentDriverData[];
   vehicles?: PersistentVehicleData[];
   parkingSessions?: any[];
+  parkingLots?: ParkingLot[];
+  parkingSpaces?: ParkingSpace[];
 }
 
 export interface PersistentUserData {
@@ -215,6 +219,8 @@ const persistentUsersById = new Map<string, PersistentUserData>();
 const persistentDriversById = new Map<string, PersistentDriverData>();
 const persistentVehiclesById = new Map<string, PersistentVehicleData>();
 const persistentParkingSessionsById = new Map<string, any>();
+const persistentLotsById = new Map<string, ParkingLot>();
+const persistentSpacesById = new Map<string, ParkingSpace>();
 
 // Subscription in-memory indices
 const subscriptionsById = new Map<string, ServerSubscriptionRecord>();
@@ -403,6 +409,38 @@ export function initPersistentStore() {
         }
       }
 
+      // Load Persistent Parking Lots & Spaces (or seed defaults if absent)
+      if (Array.isArray(data.parkingLots) && data.parkingLots.length > 0) {
+        for (const lot of data.parkingLots) {
+          if (lot && lot.id) persistentLotsById.set(lot.id, lot);
+        }
+        // Ensure newly added seed lots (like FREE public parking zones) are merged in
+        for (const seedLot of INITIAL_PARKING_LOTS) {
+          if (!persistentLotsById.has(seedLot.id)) {
+            persistentLotsById.set(seedLot.id, { ...seedLot });
+          }
+        }
+      } else {
+        for (const seedLot of INITIAL_PARKING_LOTS) {
+          persistentLotsById.set(seedLot.id, { ...seedLot });
+        }
+      }
+
+      if (Array.isArray(data.parkingSpaces) && data.parkingSpaces.length > 0) {
+        for (const sp of data.parkingSpaces) {
+          if (sp && sp.id) persistentSpacesById.set(sp.id, sp);
+        }
+        for (const seedSp of INITIAL_PARKING_SPACES) {
+          if (!persistentSpacesById.has(seedSp.id)) {
+            persistentSpacesById.set(seedSp.id, { ...seedSp });
+          }
+        }
+      } else {
+        for (const seedSp of INITIAL_PARKING_SPACES) {
+          persistentSpacesById.set(seedSp.id, { ...seedSp });
+        }
+      }
+
       // Load Subscriptions
       if (Array.isArray(data.subscriptions)) {
         const now = new Date();
@@ -566,6 +604,8 @@ export function flushStoreToDiskSync() {
       drivers: Array.from(persistentDriversById.values()),
       vehicles: Array.from(persistentVehiclesById.values()),
       parkingSessions: Array.from(persistentParkingSessionsById.values()),
+      parkingLots: Array.from(persistentLotsById.values()),
+      parkingSpaces: Array.from(persistentSpacesById.values()),
     };
 
     const tmpFile = `${storeFile}.tmp`;
@@ -941,6 +981,95 @@ export function markAlertAsDispatched(alertKey: string) {
 
 export function clearDispatchedAlertsForTesting() {
   dispatchedAlertsSet.clear();
+}
+
+// ==========================================
+// PERSISTENT PARKING LOTS & SPACES INVENTORY
+// ==========================================
+
+function ensureParkingInventorySeeded() {
+  if (persistentLotsById.size === 0) {
+    for (const lot of INITIAL_PARKING_LOTS) {
+      persistentLotsById.set(lot.id, { ...lot });
+    }
+  }
+  if (persistentSpacesById.size === 0) {
+    for (const sp of INITIAL_PARKING_SPACES) {
+      persistentSpacesById.set(sp.id, { ...sp });
+    }
+  }
+}
+
+export function getPersistentParkingState(): {
+  lots: ParkingLot[];
+  spaces: ParkingSpace[];
+  lastUpdated: string;
+} {
+  ensureParkingInventorySeeded();
+  return {
+    lots: Array.from(persistentLotsById.values()),
+    spaces: Array.from(persistentSpacesById.values()),
+    lastUpdated: new Date().toISOString(),
+  };
+}
+
+export function updatePersistentSpaceStatus(
+  spaceId: string,
+  status: 'available' | 'occupied' | 'reserved',
+  vehiclePlate?: string,
+  fallbackSpace?: ParkingSpace
+): { lot?: ParkingLot; space?: ParkingSpace } {
+  ensureParkingInventorySeeded();
+  let target = persistentSpacesById.get(spaceId);
+  if (!target && fallbackSpace) {
+    target = { ...fallbackSpace };
+  }
+  if (!target) {
+    return {};
+  }
+
+  const prevStatus = target.status;
+  const updatedSpace: ParkingSpace = {
+    ...target,
+    status,
+    currentVehiclePlate: status === 'available' ? undefined : (vehiclePlate || target.currentVehiclePlate),
+    occupiedSince: status === 'occupied' ? 'Just now' : undefined,
+    lastVerifiedAt: new Date().toISOString(),
+  };
+  persistentSpacesById.set(updatedSpace.id, updatedSpace);
+
+  let updatedLot = persistentLotsById.get(updatedSpace.lotId);
+  if (updatedLot && prevStatus !== status) {
+    let delta = 0;
+    if (prevStatus !== 'available' && status === 'available') delta = 1;
+    else if (prevStatus === 'available' && status !== 'available') delta = -1;
+    updatedLot = {
+      ...updatedLot,
+      availableSpaces: Math.max(0, Math.min(updatedLot.totalSpaces, updatedLot.availableSpaces + delta)),
+      lastUpdated: new Date().toISOString(),
+    };
+    persistentLotsById.set(updatedLot.id, updatedLot);
+  }
+
+  scheduleStoreFlush();
+  return { lot: updatedLot, space: updatedSpace };
+}
+
+export function resetPersistentParkingDemoState(): {
+  lots: ParkingLot[];
+  spaces: ParkingSpace[];
+  lastUpdated: string;
+} {
+  persistentLotsById.clear();
+  persistentSpacesById.clear();
+  for (const lot of INITIAL_PARKING_LOTS) {
+    persistentLotsById.set(lot.id, { ...lot });
+  }
+  for (const sp of INITIAL_PARKING_SPACES) {
+    persistentSpacesById.set(sp.id, { ...sp });
+  }
+  scheduleStoreFlush();
+  return getPersistentParkingState();
 }
 
 // Initialize on module load

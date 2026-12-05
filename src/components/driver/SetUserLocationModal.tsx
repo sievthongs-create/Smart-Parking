@@ -325,28 +325,28 @@ export const SetUserLocationModal: React.FC = () => {
         )}
 
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-slate-100 bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-900 text-white flex items-center justify-between">
+        <div className="p-4 sm:p-5 border-b border-slate-100 bg-gradient-to-r from-[#0F2A4A] via-[#133863] to-[#0284C7] text-white flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-500/30 border border-indigo-400/40 flex items-center justify-center text-emerald-300 shadow-md">
-              <Crosshair className="w-5 h-5 text-emerald-400" />
+            <div className="w-10 h-10 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-sky-200 shadow-md">
+              <Crosshair className="w-5 h-5 text-sky-300" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="font-extrabold text-base sm:text-lg text-white">
-                  {lang === 'kh' ? 'កំណត់ទីតាំងអ្នកប្រើប្រាស់ជាក់ស្តែង' : 'Set Current User Live Location'}
+                  {lang === 'kh' ? 'កំណត់ទីតាំងរបស់អ្នក' : 'Set Your Origin Location'}
                 </h3>
                 <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
                   userLocation.isAutoDetected
-                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'
-                    : 'bg-blue-500/20 text-blue-200 border border-blue-400/30'
+                    ? 'bg-green-500/20 text-green-200 border border-green-400/40'
+                    : 'bg-sky-400/20 text-sky-100 border border-sky-300/40'
                 }`}>
-                  {userLocation.isAutoDetected ? 'Live GPS' : 'Set'}
+                  {userLocation.isAutoDetected ? 'Live GPS' : 'Manual / Demo Pin'}
                 </span>
               </div>
-              <p className="text-xs text-indigo-200/80">
+              <p className="text-xs text-sky-100/85">
                 {lang === 'kh'
-                  ? 'កំណត់ទីតាំងរបស់អ្នកដើម្បីគណនាចម្ងាយចំណត និងផ្លូវធ្វើដំណើរ'
-                  : 'Update your current GPS point to recalculate parking distances'}
+                  ? 'ប្រើ GPS ជាក់ស្តែង ឬជ្រើសទីតាំងសាកល្បងនៅភ្នំពេញ'
+                  : 'Use browser GPS or choose a pinned Phnom Penh location'}
               </p>
             </div>
           </div>
@@ -668,7 +668,7 @@ export const SetUserLocationModal: React.FC = () => {
                   type="button"
                   onClick={handleTriggerGpsAuto}
                   disabled={isLocatingUser}
-                  className="w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-md shadow-emerald-700/25 transition flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3 px-4 rounded-2xl bg-[#0F2A4A] hover:bg-[#173A63] text-white font-black text-xs shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {isLocatingUser ? (
                     <>
@@ -677,8 +677,8 @@ export const SetUserLocationModal: React.FC = () => {
                     </>
                   ) : (
                     <>
-                      <Crosshair className="w-4 h-4" />
-                      <span>Detect Real Location of User Now</span>
+                      <Crosshair className="w-4 h-4 text-sky-300" />
+                      <span>Use Browser GPS Location</span>
                     </>
                   )}
                 </button>

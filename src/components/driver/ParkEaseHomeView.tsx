@@ -333,12 +333,12 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
 
       {/* 2. ACTIVE RESERVATION & LIVE OVERSTAY COUNTDOWN BOARDING PASS */}
       {activeBooking && (
-        <div className="bg-[#0D6B4E] text-white px-3 sm:px-4 py-2.5 sm:py-3 shadow-xs border-b border-emerald-900 shrink-0">
+        <div className="bg-[#0F2A4A] text-white px-3 sm:px-4 py-2.5 sm:py-3 shadow-xs border-b border-sky-900 shrink-0">
           <div className="max-w-7xl mx-auto space-y-2.5">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs sm:text-sm">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse shrink-0" />
-                <span className="font-bold uppercase tracking-wider text-emerald-100 text-[11px]">
+                <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse shrink-0" />
+                <span className="font-bold uppercase tracking-wider text-sky-200 text-[11px]">
                   {lang === 'kh' ? 'ការកក់សកម្ម៖' : 'Active Booking:'}
                 </span>
                 <span className="font-semibold text-white truncate max-w-[200px] sm:max-w-none">
@@ -351,17 +351,30 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
               <div className="flex items-center gap-2 self-end sm:self-auto">
                 <button
                   type="button"
-                  onClick={() => setShowFullActiveCard(!showFullActiveCard)}
-                  className="px-2.5 py-1.5 rounded-md bg-emerald-900/90 hover:bg-emerald-900 text-white font-medium transition flex items-center gap-1 cursor-pointer text-xs border border-emerald-600/50"
+                  onClick={() => {
+                    const matched = lots.find((l) => l.id === activeBooking.lotId || l.name === activeBooking.lotName);
+                    if (matched) setSelectedLot(matched);
+                    setDriverTab('navigation');
+                    navigateTo('/navigation');
+                  }}
+                  className="px-2.5 py-1.5 rounded-md bg-sky-600 hover:bg-sky-500 text-white font-semibold transition flex items-center gap-1 cursor-pointer text-xs shadow-2xs"
                 >
-                  <Clock className="w-3.5 h-3.5 text-emerald-200" />
+                  <Navigation className="w-3.5 h-3.5" />
+                  <span>{lang === 'kh' ? 'នាំផ្លូវ' : 'Navigate'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowFullActiveCard(!showFullActiveCard)}
+                  className="px-2.5 py-1.5 rounded-md bg-[#173A63] hover:bg-sky-900 text-white font-medium transition flex items-center gap-1 cursor-pointer text-xs border border-sky-500/40"
+                >
+                  <Clock className="w-3.5 h-3.5 text-sky-200" />
                   <span>{showFullActiveCard ? 'Collapse' : 'Show Pass'}</span>
                   {showFullActiveCard ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                 </button>
                 <button
                   type="button"
                   onClick={onOpenBookings}
-                  className="px-3 py-1.5 rounded-md bg-white text-[#0D6B4E] hover:bg-emerald-50 font-semibold transition flex items-center gap-1 cursor-pointer text-xs shadow-2xs"
+                  className="px-3 py-1.5 rounded-md bg-white text-[#0F2A4A] hover:bg-sky-50 font-semibold transition flex items-center gap-1 cursor-pointer text-xs shadow-2xs"
                 >
                   <span>{lang === 'kh' ? 'សំបុត្រឌីជីថល' : 'Pass'}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -416,14 +429,14 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsLocationModalOpen(true)}
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-neutral-200 bg-neutral-50 hover:bg-neutral-100 text-xs font-medium text-neutral-700 shadow-2xs cursor-pointer shrink-0 transition"
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-sky-200 bg-sky-50/70 hover:bg-sky-100 text-xs font-medium text-[#0F2A4A] shadow-2xs cursor-pointer shrink-0 transition"
                   title="Change Location"
                 >
-                  <MapPin className="w-3.5 h-3.5 text-[#0D6B4E]" />
-                  <span className="max-w-[100px] sm:max-w-[130px] truncate font-semibold text-neutral-900">
+                  <MapPin className="w-3.5 h-3.5 text-[#0284C7]" />
+                  <span className="max-w-[100px] sm:max-w-[130px] truncate font-semibold text-[#0F2A4A]">
                     {lang === 'kh' && userLocation?.nameKh ? userLocation.nameKh : (userLocation?.name || 'Phnom Penh')}
                   </span>
-                  <span className="text-[11px] text-[#0D6B4E] font-bold">· {lang === 'kh' ? 'ប្តូរ' : 'Change'}</span>
+                  <span className="text-[11px] text-[#0284C7] font-bold">· {lang === 'kh' ? 'ប្តូរ' : 'Change'}</span>
                 </button>
               </div>
 
@@ -442,7 +455,7 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                         ? 'ស្វែងរកផ្សារ អគារ ឬខណ្ឌ (AEON, Vattanac, Daun Penh)...'
                         : 'Search landmark, mall, or district (e.g. AEON, Vattanac)...'
                     }
-                    className="w-full bg-neutral-50/80 border border-neutral-300 focus:bg-white focus:border-[#0D6B4E] focus:ring-1 focus:ring-[#0D6B4E] rounded-xl pl-10 pr-24 py-2.5 text-xs sm:text-sm text-neutral-900 placeholder:text-neutral-400 font-medium focus:outline-none transition-colors shadow-2xs"
+                    className="w-full bg-neutral-50/80 border border-neutral-300 focus:bg-white focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7] rounded-xl pl-10 pr-24 py-2.5 text-xs sm:text-sm text-neutral-900 placeholder:text-neutral-400 font-medium focus:outline-none transition-colors shadow-2xs"
                   />
                   {searchQuery && (
                     <button
@@ -458,28 +471,46 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                     type="button"
                     onClick={handleRequestLocation}
                     disabled={isLocatingUser}
-                    className="absolute right-1.5 top-1/2 -translate-y-1/2 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[#0D6B4E] border border-emerald-200/70 font-bold text-xs flex items-center gap-1 cursor-pointer transition min-h-[34px] disabled:opacity-50"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-[#0F2A4A] border border-sky-200 font-bold text-xs flex items-center gap-1 cursor-pointer transition min-h-[34px] disabled:opacity-50"
                   >
-                    <Crosshair className={`w-3.5 h-3.5 ${isLocatingUser ? 'animate-spin' : ''}`} />
+                    <Crosshair className={`w-3.5 h-3.5 text-[#0284C7] ${isLocatingUser ? 'animate-spin' : ''}`} />
                     <span className="text-[11px] font-semibold">{isLocatingUser ? 'Locating...' : 'Near Me'}</span>
                   </button>
                 </div>
 
-                {/* Timing & Vehicle Controls (Collapsible on mobile to save vertical space) */}
-                <div className="flex items-center justify-between text-xs">
+                {/* Timing & Vehicle Controls + Quick Map/Navigation CTAs */}
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <button
                     type="button"
                     onClick={() => setShowSearchOptions(!showSearchOptions)}
-                    className="flex items-center gap-1 text-neutral-600 hover:text-neutral-900 font-medium cursor-pointer"
+                    className="flex items-center gap-1 text-neutral-600 hover:text-[#0F2A4A] font-medium cursor-pointer"
                   >
-                    <SlidersHorizontal className="w-3 h-3 text-[#0D6B4E]" />
+                    <SlidersHorizontal className="w-3 h-3 text-[#0284C7]" />
                     <span>{showSearchOptions ? 'Hide Timing & Vehicle' : 'Timing & Vehicle Options'}</span>
                     {showSearchOptions ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
                   </button>
 
-                  <span className="text-[11px] text-neutral-500 font-mono tabular-nums">
-                    {lots.length} {lang === 'kh' ? 'ចំណតទំនេរ' : 'hubs found'}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={onOpenMap}
+                      className="px-2.5 py-1 rounded-lg bg-[#0F2A4A] hover:bg-[#173A63] text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer transition"
+                    >
+                      <MapIcon className="w-3 h-3 text-sky-300" />
+                      <span>{lang === 'kh' ? 'បើកផែនទី' : 'Find Parking Map'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDriverTab('navigation');
+                        navigateTo('/navigation');
+                      }}
+                      className="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-[#0F2A4A] border border-sky-200 text-[11px] font-bold flex items-center gap-1 cursor-pointer transition"
+                    >
+                      <Navigation className="w-3 h-3 text-[#0284C7]" />
+                      <span>{lang === 'kh' ? 'នាំផ្លូវ' : 'Navigation'}</span>
+                    </button>
+                  </div>
                 </div>
 
                 {showSearchOptions && (
@@ -491,7 +522,7 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                       <select
                         value={arrivalSlot}
                         onChange={(e) => setArrivalSlot(e.target.value as any)}
-                        className="w-full bg-white border border-neutral-300 rounded-lg px-2 py-1.5 text-xs text-neutral-900 font-medium focus:border-[#0D6B4E] focus:outline-none"
+                        className="w-full bg-white border border-neutral-300 rounded-lg px-2 py-1.5 text-xs text-neutral-900 font-medium focus:border-[#0284C7] focus:outline-none"
                       >
                         <option value="now">{lang === 'kh' ? 'ឥឡូវនេះ (ភ្លាមៗ)' : 'Arrive Now'}</option>
                         <option value="plus30">{lang === 'kh' ? 'ក្នុង ៣០ នាទី' : 'In 30 Minutes'}</option>
@@ -508,7 +539,7 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                       <select
                         value={durationHours}
                         onChange={(e) => setDurationHours(Number(e.target.value))}
-                        className="w-full bg-white border border-neutral-300 rounded-lg px-2 py-1.5 text-xs text-neutral-900 font-medium focus:border-[#0D6B4E] focus:outline-none"
+                        className="w-full bg-white border border-neutral-300 rounded-lg px-2 py-1.5 text-xs text-neutral-900 font-medium focus:border-[#0284C7] focus:outline-none"
                       >
                         <option value={1}>1 {lang === 'kh' ? 'ម៉ោង' : 'Hour'}</option>
                         <option value={2}>2 {lang === 'kh' ? 'ម៉ោង' : 'Hours'}</option>
@@ -526,7 +557,7 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                       <select
                         value={vehicleFilter}
                         onChange={(e) => setVehicleFilter(e.target.value as any)}
-                        className="w-full bg-white border border-neutral-300 rounded-lg px-2 py-1.5 text-xs text-neutral-900 font-medium focus:border-[#0D6B4E] focus:outline-none"
+                        className="w-full bg-white border border-neutral-300 rounded-lg px-2 py-1.5 text-xs text-neutral-900 font-medium focus:border-[#0284C7] focus:outline-none"
                       >
                         <option value="all">{lang === 'kh' ? 'គ្រប់ប្រភេទយានយន្ត' : 'All Vehicles'}</option>
                         <option value="car">{lang === 'kh' ? 'រថយន្ត (Sedan/SUV)' : 'Car / Sedan / SUV'}</option>
@@ -551,8 +582,8 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                       onClick={() => handleSelectQuickDestination(dest.query)}
                       className={`px-2.5 py-1 rounded-full border text-xs font-medium shrink-0 transition-colors cursor-pointer shadow-2xs flex items-center gap-1 ${
                         searchQuery.toLowerCase() === dest.query.toLowerCase()
-                          ? 'bg-[#0D6B4E] text-white border-[#0D6B4E]'
-                          : 'bg-neutral-50 hover:bg-neutral-100 border-neutral-200 text-neutral-700'
+                          ? 'bg-[#0F2A4A] text-white border-[#0F2A4A]'
+                          : 'bg-neutral-50 hover:bg-sky-50 border-neutral-200 text-neutral-700'
                       }`}
                     >
                       <span>{lang === 'kh' ? dest.nameKh : dest.name.split(' (')[0]}</span>
@@ -612,11 +643,17 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                       </div>
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-1.5 text-[10px] text-emerald-700 font-bold">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                        <span>{heroLot?.availableSpaces} free bays</span>
+                      <div className="flex items-center gap-1.5 text-[10px] text-green-700 font-bold">
+                        <span className="w-1.5 h-1.5 rounded-full bg-green-600" />
+                        <span>{heroLot?.availableSpaces} {lang === 'kh' ? 'កន្លែងទំនេរ' : 'available'}</span>
                         <span className="text-neutral-300">·</span>
-                        <span className="text-neutral-700 font-mono">${heroLot?.hourlyRate.toFixed(2)}/hr</span>
+                        {heroLot && (heroLot.isFreeParking || heroLot.hourlyRate === 0) ? (
+                          <span className="px-1.5 py-0.5 rounded bg-green-100 text-green-800 font-black uppercase">
+                            FREE ($0.00)
+                          </span>
+                        ) : (
+                          <span className="text-[#0F2A4A] font-mono">${heroLot?.hourlyRate.toFixed(2)}/hr</span>
+                        )}
                       </div>
                       <h4 className="text-sm font-bold text-neutral-900 truncate mt-0.5">
                         {lang === 'kh' ? (heroLot?.nameKh || heroLot?.name) : heroLot?.name}
@@ -635,18 +672,20 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                           onSelectLot(heroLot);
                         }
                       }}
-                      className="flex-1 py-1.5 px-2 rounded-lg bg-white border border-neutral-200 hover:bg-neutral-100 text-neutral-800 text-xs font-bold transition text-center cursor-pointer"
+                      className="flex-1 py-1.5 px-2 rounded-lg bg-white border border-neutral-200 hover:bg-neutral-100 text-[#0F2A4A] text-xs font-bold transition text-center cursor-pointer"
                     >
-                      View Map Details
+                      {lang === 'kh' ? 'ព័ត៌មានលម្អិត' : 'View Map Details'}
                     </button>
                     <button
                       type="button"
                       onClick={() => {
                         if (heroLot) onReserveLot(heroLot);
                       }}
-                      className="flex-1 py-1.5 px-2 rounded-lg bg-[#0D6B4E] hover:bg-[#0A5C43] text-white text-xs font-bold transition text-center shadow-2xs cursor-pointer"
+                      className="flex-1 py-1.5 px-2 rounded-lg bg-[#0F2A4A] hover:bg-[#173A63] text-white text-xs font-bold transition text-center shadow-2xs cursor-pointer"
                     >
-                      Book Bay
+                      {heroLot && (heroLot.isFreeParking || heroLot.hourlyRate === 0)
+                        ? (lang === 'kh' ? 'ជ្រើសរើសឥតគិតថ្លៃ' : 'Select Free Bay')
+                        : (lang === 'kh' ? 'កក់កន្លែង' : 'Book Bay')}
                     </button>
                   </div>
                 </div>
@@ -783,13 +822,26 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                       </div>
 
                       {/* Pricing Tag */}
-                      <div className="text-right shrink-0 bg-white/10 backdrop-blur-md px-2.5 py-1 rounded-xl border border-white/20">
-                        <span className="text-xs font-mono font-black text-amber-300 block">
-                          ${heroLot.hourlyRate.toFixed(2)}/hr
-                        </span>
-                        <span className="text-[10px] font-mono text-neutral-300 block">
-                          {heroLot.hourlyRateKhr?.toLocaleString() || (heroLot.hourlyRate * 4000).toLocaleString()} ៛
-                        </span>
+                      <div className="text-right shrink-0 bg-white/15 backdrop-blur-md px-2.5 py-1 rounded-xl border border-white/25">
+                        {heroLot.isFreeParking || heroLot.hourlyRate === 0 ? (
+                          <>
+                            <span className="text-xs font-black text-green-300 block uppercase">
+                              FREE ($0.00)
+                            </span>
+                            <span className="text-[10px] font-mono text-white/80 block">
+                              {lang === 'kh' ? 'ឥតគិតថ្លៃ' : 'Public Lot'}
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            <span className="text-xs font-mono font-black text-amber-300 block">
+                              ${heroLot.hourlyRate.toFixed(2)}/hr
+                            </span>
+                            <span className="text-[10px] font-mono text-neutral-300 block">
+                              {heroLot.hourlyRateKhr?.toLocaleString() || (heroLot.hourlyRate * 4000).toLocaleString()} ៛
+                            </span>
+                          </>
+                        )}
                       </div>
                     </div>
 
@@ -802,13 +854,13 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                         }}
                         className="py-1.5 px-3 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition cursor-pointer backdrop-blur-md border border-white/20 flex items-center gap-1.5"
                       >
-                        <Compass className="w-3.5 h-3.5 text-blue-300" />
+                        <Compass className="w-3.5 h-3.5 text-sky-300" />
                         <span>View Details</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => startNavigationToLot(heroLot)}
-                        className="py-1.5 px-3 rounded-lg bg-emerald-600/90 hover:bg-emerald-600 text-white text-xs font-bold transition cursor-pointer backdrop-blur-md flex items-center gap-1.5"
+                        className="py-1.5 px-3 rounded-lg bg-[#0284C7] hover:bg-sky-500 text-white text-xs font-bold transition cursor-pointer backdrop-blur-md flex items-center gap-1.5"
                       >
                         <Navigation className="w-3.5 h-3.5" />
                         <span>Navigate</span>
@@ -816,10 +868,10 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                       <button
                         type="button"
                         onClick={() => onReserveLot(heroLot)}
-                        className="ml-auto py-1.5 px-4 rounded-lg bg-white text-slate-900 hover:bg-slate-100 text-xs font-black transition cursor-pointer shadow-md flex items-center gap-1.5"
+                        className="ml-auto py-1.5 px-4 rounded-lg bg-white text-[#0F2A4A] hover:bg-sky-50 text-xs font-black transition cursor-pointer shadow-md flex items-center gap-1.5"
                       >
-                        <Lock className="w-3.5 h-3.5 text-[#0D6B4E]" />
-                        <span>Reserve Bay</span>
+                        <Lock className="w-3.5 h-3.5 text-[#0284C7]" />
+                        <span>{heroLot.isFreeParking || heroLot.hourlyRate === 0 ? 'Select Free' : 'Reserve Bay'}</span>
                       </button>
                     </div>
                   </div>
@@ -831,12 +883,12 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
 
           {/* Key Platform Highlights Bar (Cleanly placed below Hero interactive controls) */}
           <div className="pt-3 border-t border-neutral-100 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-            <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-neutral-50/80 border border-neutral-100">
-              <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
-                <MapPin className="w-4 h-4 text-[#0D6B4E]" />
+            <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-sky-50/50 border border-sky-100">
+              <div className="w-8 h-8 rounded-lg bg-white text-[#0F2A4A] border border-sky-100 flex items-center justify-center shrink-0">
+                <MapPin className="w-4 h-4 text-[#0284C7]" />
               </div>
               <div className="min-w-0">
-                <div className="text-[11px] font-bold text-neutral-900 truncate">
+                <div className="text-[11px] font-bold text-[#0F2A4A] truncate">
                   {lang === 'kh' ? 'ទីតាំងបានផ្ទៀងផ្ទាត់' : 'Verified Hubs'}
                 </div>
                 <div className="text-[10px] text-neutral-500 truncate">
@@ -845,44 +897,44 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-neutral-50/80 border border-neutral-100">
-              <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
-                <Sparkles className="w-4 h-4 text-[#0D6B4E]" />
+            <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-green-50/50 border border-green-100">
+              <div className="w-8 h-8 rounded-lg bg-white text-green-700 border border-green-100 flex items-center justify-center shrink-0">
+                <Sparkles className="w-4 h-4 text-green-600" />
               </div>
               <div className="min-w-0">
-                <div className="text-[11px] font-bold text-neutral-900 truncate">
-                  {lang === 'kh' ? 'កន្លែងទំនេរផ្ទាល់' : 'Live Free Bays'}
+                <div className="text-[11px] font-bold text-[#0F2A4A] truncate">
+                  {lang === 'kh' ? 'ចំណតសាធារណៈឥតគិតថ្លៃ' : 'FREE Public Parking'}
                 </div>
                 <div className="text-[10px] text-neutral-500 truncate">
-                  {lang === 'kh' ? 'ឧបករណ៍ចាប់សញ្ញា CCTV' : 'Ultrasonic & CCTV count'}
+                  {lang === 'kh' ? 'កន្លែងទំនេរផ្ទាល់ $0.00' : 'Live green spaces · $0.00'}
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-neutral-50/80 border border-neutral-100">
-              <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
-                <Zap className="w-4 h-4 text-amber-600" />
+            <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-sky-50/50 border border-sky-100">
+              <div className="w-8 h-8 rounded-lg bg-white text-[#0F2A4A] border border-sky-100 flex items-center justify-center shrink-0">
+                <Navigation className="w-4 h-4 text-[#0284C7]" />
               </div>
               <div className="min-w-0">
-                <div className="text-[11px] font-bold text-neutral-900 truncate">
-                  {lang === 'kh' ? 'សាកភ្លើង EV ល្បឿនលឿន' : 'EV Fast Charging'}
+                <div className="text-[11px] font-bold text-[#0F2A4A] truncate">
+                  {lang === 'kh' ? 'មធ្យោបាយធ្វើដំណើរ ៤ ប្រភេទ' : '4-Mode Navigation'}
                 </div>
                 <div className="text-[10px] text-neutral-500 truncate">
-                  {lang === 'kh' ? 'ស្ថានភាពដោតភ្លើងភ្លាមៗ' : 'Live connector status'}
+                  {lang === 'kh' ? 'ដើរ · ម៉ូតូ · រថយន្ត · កង់' : 'Walk · Moto · Car · Bicycle'}
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-neutral-50/80 border border-neutral-100">
-              <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
-                <ShieldCheck className="w-4 h-4 text-[#0D6B4E]" />
+            <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-sky-50/50 border border-sky-100">
+              <div className="w-8 h-8 rounded-lg bg-white text-[#0F2A4A] border border-sky-100 flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-4 h-4 text-[#0284C7]" />
               </div>
               <div className="min-w-0">
-                <div className="text-[11px] font-bold text-neutral-900 truncate">
-                  {lang === 'kh' ? 'ច្រកស្វ័យប្រវត្តិ' : 'Barrier Access'}
+                <div className="text-[11px] font-bold text-[#0F2A4A] truncate">
+                  {lang === 'kh' ? 'ងាយស្រួលសម្រាប់អ្នកពិការ' : 'Accessible Routes'}
                 </div>
                 <div className="text-[10px] text-neutral-500 truncate">
-                  {lang === 'kh' ? 'ស្កេនស្លាកលេខ & QR' : 'License Plate & QR pass'}
+                  {lang === 'kh' ? 'អក្សរធំ & ច្រកជម្រាលគ្មានកាំជណ្តើរ' : 'Step-free & large-text support'}
                 </div>
               </div>
             </div>
@@ -890,20 +942,103 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
         </div>
       </section>
 
-      {/* 3.5. FEATURED GOOGLE MAPS FLAGSHIP HUBS */}
+      {/* 3.5. FREE PUBLIC PARKING & FEATURED PHNOM PENH HUBS */}
       <section className="bg-white border-b border-neutral-200 py-6 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto space-y-6">
+          {/* FREE Public Parking Strip */}
+          {lots.some((l) => l.isFreeParking || l.hourlyRate === 0) && (
+            <div className="rounded-2xl border border-green-200 bg-green-50/50 p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <div className="flex items-center gap-1.5 text-xs font-extrabold text-green-700">
+                    <span className="w-2 h-2 rounded-full bg-green-600" />
+                    <span>{lang === 'kh' ? 'ចំណតសាធារណៈឥតគិតថ្លៃ ($0.00)' : 'FREE Public Parking ($0.00) in Phnom Penh'}</span>
+                  </div>
+                  <p className="text-xs text-neutral-600 mt-0.5">
+                    {lang === 'kh'
+                      ? 'ជ្រើសរើសកន្លែងទំនេរពណ៌បៃតង និងចាប់ផ្តើមនាំផ្លូវដោយឥតគិតថ្លៃ'
+                      : 'Select any green available bay and start guided navigation with zero parking fee'}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={onOpenMap}
+                  className="text-xs font-bold text-[#0F2A4A] hover:text-[#0284C7] flex items-center gap-1 cursor-pointer shrink-0"
+                >
+                  <span>{lang === 'kh' ? 'មើលទាំងអស់' : 'Open Map'}</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {lots
+                  .filter((l) => l.isFreeParking || l.hourlyRate === 0)
+                  .slice(0, 4)
+                  .map((freeLot) => (
+                    <div
+                      key={freeLot.id}
+                      onClick={() => {
+                        setActiveHeroLotId(freeLot.id);
+                        setSelectedLot(freeLot);
+                        onSelectLot(freeLot);
+                      }}
+                      className="rounded-xl bg-white border border-green-200 hover:border-green-400 p-3 shadow-2xs transition cursor-pointer flex flex-col justify-between gap-2"
+                    >
+                      <div className="space-y-1">
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="px-2 py-0.5 rounded-full bg-green-600 text-white text-[10px] font-black uppercase">
+                            FREE · $0.00
+                          </span>
+                          <span className="text-[11px] font-bold text-green-700">
+                            {freeLot.availableSpaces} {lang === 'kh' ? 'ទំនេរ' : 'free'}
+                          </span>
+                        </div>
+                        <h4 className="text-xs sm:text-sm font-bold text-[#0F2A4A] truncate">
+                          {lang === 'kh' ? (freeLot.nameKh || freeLot.name) : freeLot.name}
+                        </h4>
+                        <p className="text-[11px] text-neutral-500 truncate">{freeLot.district}</p>
+                      </div>
+                      <div className="flex items-center gap-1.5 pt-1 border-t border-neutral-100">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onReserveLot(freeLot);
+                          }}
+                          className="flex-1 py-1.5 px-2 rounded-lg bg-[#0F2A4A] hover:bg-[#173A63] text-white text-[11px] font-bold cursor-pointer transition"
+                        >
+                          {lang === 'kh' ? 'ជ្រើសរើសកន្លែង' : 'Select Free Bay'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSelectedLot(freeLot);
+                            startNavigationToLot(freeLot);
+                          }}
+                          className="py-1.5 px-2.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-[#0284C7] border border-sky-200 text-[11px] font-bold cursor-pointer transition flex items-center gap-1"
+                          title="Navigate"
+                        >
+                          <Navigation className="w-3 h-3" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            </div>
+          )}
+
           {/* Featured Flagship Hubs (Google Maps Verified) */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <div>
-                <div className="flex items-center gap-1.5 text-xs font-bold text-[#0D6B4E]">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[#0284C7]">
                   <Award className="w-4 h-4" />
                   <span>Flagship Parking Hubs</span>
                   <span className="text-neutral-300">·</span>
-                  <span className="text-neutral-500 font-normal">Google Maps Verified</span>
+                  <span className="text-neutral-500 font-normal">Phnom Penh Network</span>
                 </div>
-                <h3 className="text-lg font-bold text-neutral-900 mt-0.5">
+                <h3 className="text-lg font-bold text-[#0F2A4A] mt-0.5">
                   {lang === 'kh' ? 'ចំណតរថយន្តលំដាប់ខ្ពស់ប្រចាំរាជធានី' : 'Premier City Parking Facilities'}
                 </h3>
               </div>
@@ -911,7 +1046,7 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
               <button
                 type="button"
                 onClick={onOpenMap}
-                className="text-xs font-bold text-[#0D6B4E] hover:underline flex items-center gap-1 cursor-pointer"
+                className="text-xs font-bold text-[#0284C7] hover:underline flex items-center gap-1 cursor-pointer"
               >
                 <span>View All on Map</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -922,6 +1057,7 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {lots.slice(0, 4).map((lot) => {
                 const isSelected = heroLot?.id === lot.id;
+                const isFree = Boolean(lot.isFreeParking || lot.hourlyRate === 0);
                 return (
                   <div
                     key={lot.id}
@@ -931,8 +1067,8 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                     }}
                     className={`rounded-2xl border bg-white overflow-hidden transition-all duration-200 cursor-pointer flex flex-col justify-between group shadow-2xs hover:shadow-md ${
                       isSelected
-                        ? 'border-[#0D6B4E] ring-2 ring-[#0D6B4E]/15'
-                        : 'border-neutral-200 hover:border-neutral-300'
+                        ? 'border-[#0284C7] ring-2 ring-[#0284C7]/20'
+                        : 'border-neutral-200 hover:border-sky-300'
                     }`}
                   >
                     <div>
@@ -962,19 +1098,29 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                         
                         {/* Maps indicator tag */}
                         <div className="absolute top-2 left-2 bg-slate-950/85 backdrop-blur-xs text-white text-[9px] font-black px-2 py-0.5 rounded-full flex items-center gap-1 border border-white/20 max-w-[55%] truncate z-10 shadow-xs">
-                          <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse shrink-0" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse shrink-0" />
                           <span className="truncate">{hasGoogleMapsApiKey ? 'Google Maps' : 'Satellite Map'}</span>
                         </div>
 
                         {/* Price tag */}
-                        <div className="absolute top-2 right-2 bg-white/95 backdrop-blur-xs text-neutral-900 text-[11px] font-black px-2 py-0.5 rounded-md font-mono shadow-2xs shrink-0 z-10">
-                          ${lot.hourlyRate.toFixed(2)}/hr
+                        <div className={`absolute top-2 right-2 text-[11px] font-black px-2 py-0.5 rounded-md font-mono shadow-2xs shrink-0 z-10 ${
+                          isFree
+                            ? 'bg-green-600 text-white'
+                            : 'bg-white/95 backdrop-blur-xs text-[#0F2A4A]'
+                        }`}>
+                          {isFree ? 'FREE ($0.00)' : `$${lot.hourlyRate.toFixed(2)}/hr`}
                         </div>
 
                         {/* Available spots indicator */}
-                        <div className="absolute bottom-2 left-2 flex items-center gap-1.5 bg-black/60 backdrop-blur-xs text-white text-[10px] font-bold px-2 py-0.5 rounded-md">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                          <span>{lot.availableSpaces} spots free</span>
+                        <div className="absolute bottom-2 left-2 flex items-center gap-1.5 bg-black/65 backdrop-blur-xs text-white text-[10px] font-bold px-2 py-0.5 rounded-md">
+                          <span className={`w-1.5 h-1.5 rounded-full ${
+                            lot.availableSpaces === 0
+                              ? 'bg-red-500'
+                              : lot.availableSpaces <= 5
+                              ? 'bg-orange-400'
+                              : 'bg-green-400'
+                          }`} />
+                          <span>{lot.availableSpaces} {lang === 'kh' ? 'ទំនេរ' : 'spots free'}</span>
                         </div>
                       </div>
 
@@ -983,7 +1129,7 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                         <div className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider">
                           {lot.district} · {lot.levels[0] || 'Covered'}
                         </div>
-                        <h4 className="text-sm font-bold text-neutral-900 truncate group-hover:text-[#0D6B4E] transition-colors">
+                        <h4 className="text-sm font-bold text-[#0F2A4A] truncate group-hover:text-[#0284C7] transition-colors">
                           {lang === 'kh' ? (lot.nameKh || lot.name) : lot.name}
                         </h4>
                         <p className="text-[11px] text-neutral-500 truncate">
@@ -1000,7 +1146,7 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                           setSelectedLot(lot);
                           onSelectLot(lot);
                         }}
-                        className="py-1.5 px-2.5 rounded-lg border border-neutral-200 hover:bg-neutral-50 text-neutral-800 text-xs font-bold transition text-center flex-1 cursor-pointer"
+                        className="py-1.5 px-2.5 rounded-lg border border-neutral-200 hover:bg-neutral-50 text-[#0F2A4A] text-xs font-bold transition text-center flex-1 cursor-pointer"
                       >
                         Details
                       </button>
@@ -1010,10 +1156,10 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                           e.stopPropagation();
                           onReserveLot(lot);
                         }}
-                        className="py-1.5 px-3 rounded-lg bg-[#0D6B4E] hover:bg-[#0A5C43] text-white text-xs font-bold transition text-center flex-1 shadow-2xs flex items-center justify-center gap-1 cursor-pointer"
+                        className="py-1.5 px-3 rounded-lg bg-[#0F2A4A] hover:bg-[#173A63] text-white text-xs font-bold transition text-center flex-1 shadow-2xs flex items-center justify-center gap-1 cursor-pointer"
                       >
-                        <Lock className="w-3 h-3 text-emerald-200" />
-                        <span>Reserve</span>
+                        <Lock className="w-3 h-3 text-sky-300" />
+                        <span>{isFree ? 'Select Free' : 'Reserve'}</span>
                       </button>
                     </div>
                   </div>
@@ -1044,53 +1190,53 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
             
             {/* Step 1: Find */}
             <div className="p-6 rounded-xl border border-neutral-200 bg-neutral-50/50 space-y-3">
-              <div className="text-xs font-mono font-bold text-[#0D6B4E]">01. FIND</div>
-              <h3 className="text-base font-bold text-neutral-900">
+              <div className="text-xs font-mono font-bold text-[#0284C7]">01. FIND</div>
+              <h3 className="text-base font-bold text-[#0F2A4A]">
                 {lang === 'kh' ? 'ស្វែងរកទីតាំង' : 'Discover Facilities'}
               </h3>
               <p className="text-xs text-neutral-600 leading-relaxed">
                 {lang === 'kh'
                   ? 'ស្វែងរកតាមឈ្មោះផ្សារ អគារ ឬគោលដៅពេញនិយមក្នុងរាជធានីភ្នំពេញ។'
-                  : 'Search by landmark, mall, or district to view verified parking facilities near your destination.'}
+                  : 'Search by landmark, mall, or district to view verified paid and FREE parking near your destination.'}
               </p>
             </div>
 
             {/* Step 2: Select */}
             <div className="p-6 rounded-xl border border-neutral-200 bg-neutral-50/50 space-y-3">
-              <div className="text-xs font-mono font-bold text-[#0D6B4E]">02. SELECT</div>
-              <h3 className="text-base font-bold text-neutral-900">
+              <div className="text-xs font-mono font-bold text-[#0284C7]">02. SELECT</div>
+              <h3 className="text-base font-bold text-[#0F2A4A]">
                 {lang === 'kh' ? 'ជ្រើសរើសចំណត' : 'Compare Rates & Amenities'}
               </h3>
               <p className="text-xs text-neutral-600 leading-relaxed">
                 {lang === 'kh'
                   ? 'ប្រៀបធៀបតម្លៃតាមម៉ោង កន្លែងទំនេរជាក់ស្តែង និងសេវាបន្ថែមដូចជា ដំបូល ឬកន្លែងសាក EV។'
-                  : 'Check transparent hourly pricing, live space availability, covered floors, and EV charging points.'}
+                  : 'Check transparent hourly pricing, green free spaces, covered floors, and wheelchair-accessible bays.'}
               </p>
             </div>
 
             {/* Step 3: Book */}
             <div className="p-6 rounded-xl border border-neutral-200 bg-neutral-50/50 space-y-3">
-              <div className="text-xs font-mono font-bold text-[#0D6B4E]">03. BOOK</div>
-              <h3 className="text-base font-bold text-neutral-900">
-                {lang === 'kh' ? 'កក់កន្លែងទុកមុន' : 'Reserve & Pay Seamlessly'}
+              <div className="text-xs font-mono font-bold text-[#0284C7]">03. BOOK</div>
+              <h3 className="text-base font-bold text-[#0F2A4A]">
+                {lang === 'kh' ? 'កក់កន្លែងទុកមុន' : 'Confirm & Calculate Route'}
               </h3>
               <p className="text-xs text-neutral-600 leading-relaxed">
                 {lang === 'kh'
-                  ? 'កក់កន្លែងចតភ្លាមៗជាមួយ ABA KHQR ឬបង់ជាសាច់ប្រាក់នៅច្រកទ្វារ។'
-                  : 'Lock in your parking bay in seconds using ABA KHQR, Bakong, card, or cash payment on arrival.'}
+                  ? 'កក់កន្លែងចតភ្លាមៗជាមួយ ABA KHQR ឬជ្រើសរើសចំណតសាធារណៈឥតគិតថ្លៃ។'
+                  : 'Confirm FREE or paid bays and auto-calculate distance and ETA for Walking, Motorcycle, Car, or Bicycle.'}
               </p>
             </div>
 
             {/* Step 4: Park */}
             <div className="p-6 rounded-xl border border-neutral-200 bg-neutral-50/50 space-y-3">
-              <div className="text-xs font-mono font-bold text-[#0D6B4E]">04. PARK</div>
-              <h3 className="text-base font-bold text-neutral-900">
-                {lang === 'kh' ? 'ចូលចតដោយរលូន' : 'Automated Gate Entry'}
+              <div className="text-xs font-mono font-bold text-[#0284C7]">04. PARK</div>
+              <h3 className="text-base font-bold text-[#0F2A4A]">
+                {lang === 'kh' ? 'ចូលចតដោយរលូន' : 'Turn-by-Turn Navigation'}
               </h3>
               <p className="text-xs text-neutral-600 leading-relaxed">
                 {lang === 'kh'
-                  ? 'របាំងបើកស្វ័យប្រវត្តិតាមរយៈការស្កេនស្លាកលេខ ឬបង្ហាញសំបុត្រ QR នៅច្រកចូល។'
-                  : 'Drive in effortlessly with smart license plate recognition (LPR) or digital QR gate pass.'}
+                  ? 'ប្រើការនាំផ្លូវផ្ទាល់ ឬបើក Google Maps ទៅកាន់ច្រកចូលចំណតរថយន្តដោយរលូន។'
+                  : 'Follow step-by-step directions or launch Google Maps straight to the parking entrance.'}
               </p>
             </div>
 
@@ -1102,7 +1248,7 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
       <section className="bg-neutral-50 border-b border-neutral-200 py-14 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto space-y-10">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F2A4A]">
               {lang === 'kh' ? 'ការធានាសុវត្ថិភាព និងភាពងាយស្រួល' : 'Transparent, Safe & Reliable'}
             </h2>
             <p className="text-xs sm:text-sm text-neutral-500 font-normal">
@@ -1116,10 +1262,10 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
             
             {/* Free Cancellation */}
             <div className="p-6 rounded-xl bg-white border border-neutral-200 shadow-2xs space-y-3">
-              <div className="w-9 h-9 rounded-lg bg-neutral-100 text-neutral-800 flex items-center justify-center">
-                <RotateCcw className="w-4 h-4 text-[#0D6B4E]" />
+              <div className="w-9 h-9 rounded-lg bg-sky-50 text-[#0284C7] flex items-center justify-center">
+                <RotateCcw className="w-4 h-4 text-[#0284C7]" />
               </div>
-              <h3 className="text-sm font-bold text-neutral-900">
+              <h3 className="text-sm font-bold text-[#0F2A4A]">
                 {lang === 'kh' ? 'ការលុបការកក់ដោយឥតគិតថ្លៃ' : 'Free Cancellation'}
               </h3>
               <p className="text-xs text-neutral-600 leading-relaxed">
@@ -1131,25 +1277,25 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
 
             {/* Local Payments */}
             <div className="p-6 rounded-xl bg-white border border-neutral-200 shadow-2xs space-y-3">
-              <div className="w-9 h-9 rounded-lg bg-neutral-100 text-neutral-800 flex items-center justify-center">
-                <CreditCard className="w-4 h-4 text-[#0D6B4E]" />
+              <div className="w-9 h-9 rounded-lg bg-sky-50 text-[#0284C7] flex items-center justify-center">
+                <CreditCard className="w-4 h-4 text-[#0284C7]" />
               </div>
-              <h3 className="text-sm font-bold text-neutral-900">
+              <h3 className="text-sm font-bold text-[#0F2A4A]">
                 {lang === 'kh' ? 'ការទូទាត់ ABA KHQR & Bakong' : 'ABA KHQR & Bakong'}
               </h3>
               <p className="text-xs text-neutral-600 leading-relaxed">
                 {lang === 'kh'
                   ? 'គាំទ្រការស្កេន KHQR ពីគ្រប់ធនាគារក្នុងស្រុក (ABA, Acleda, Wing) ឬទូទាត់សាច់ប្រាក់នៅច្រកទ្វារ។'
-                  : 'Pay seamlessly with KHQR, ABA Mobile, Wing, Acleda, or pay cash at the facility entrance.'}
+                  : 'Pay seamlessly with KHQR, ABA Mobile, Wing, Acleda, or choose FREE $0.00 public parking.'}
               </p>
             </div>
 
             {/* Smart Digital Pass */}
             <div className="p-6 rounded-xl bg-white border border-neutral-200 shadow-2xs space-y-3">
-              <div className="w-9 h-9 rounded-lg bg-neutral-100 text-neutral-800 flex items-center justify-center">
-                <QrCode className="w-4 h-4 text-[#0D6B4E]" />
+              <div className="w-9 h-9 rounded-lg bg-sky-50 text-[#0284C7] flex items-center justify-center">
+                <QrCode className="w-4 h-4 text-[#0284C7]" />
               </div>
-              <h3 className="text-sm font-bold text-neutral-900">
+              <h3 className="text-sm font-bold text-[#0F2A4A]">
                 {lang === 'kh' ? 'សំបុត្រឌីជីថលឆ្លាតវៃ' : 'LPR & Digital QR Pass'}
               </h3>
               <p className="text-xs text-neutral-600 leading-relaxed">
@@ -1161,10 +1307,10 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
 
             {/* Telegram Alerts & Support */}
             <div className="p-6 rounded-xl bg-white border border-neutral-200 shadow-2xs space-y-3">
-              <div className="w-9 h-9 rounded-lg bg-neutral-100 text-neutral-800 flex items-center justify-center">
-                <MessageSquare className="w-4 h-4 text-[#0D6B4E]" />
+              <div className="w-9 h-9 rounded-lg bg-sky-50 text-[#0284C7] flex items-center justify-center">
+                <MessageSquare className="w-4 h-4 text-[#0284C7]" />
               </div>
-              <h3 className="text-sm font-bold text-neutral-900">
+              <h3 className="text-sm font-bold text-[#0F2A4A]">
                 {lang === 'kh' ? 'ការដាស់តឿនតាម Telegram' : 'Telegram Bot Reminders'}
               </h3>
               <p className="text-xs text-neutral-600 leading-relaxed">
@@ -1230,6 +1376,17 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                   </button>
                 </li>
                 <li>
+                  <button
+                    onClick={() => {
+                      setDriverTab('navigation');
+                      navigateTo('/navigation');
+                    }}
+                    className="hover:text-white transition-colors cursor-pointer"
+                  >
+                    {lang === 'kh' ? 'នាំផ្លូវទៅកាន់ចំណត' : 'Smart Navigation'}
+                  </button>
+                </li>
+                <li>
                   <button onClick={() => setRole('docs')} className="hover:text-white transition-colors cursor-pointer">
                     {lang === 'kh' ? 'ឯកសារបច្ចេកទេស' : 'System Architecture & API'}
                   </button>
@@ -1249,7 +1406,7 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
               </p>
               <button
                 onClick={() => setRole('operator')}
-                className="rounded-md bg-[#0D6B4E] hover:bg-[#0A5C43] text-white px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                className="rounded-md bg-[#0284C7] hover:bg-sky-500 text-white px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5"
               >
                 <span>{lang === 'kh' ? 'ចូលទៅកាន់ Operator Portal' : 'Open Operator Portal'}</span>
                 <ArrowRight className="w-3.5 h-3.5" />

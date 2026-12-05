@@ -244,9 +244,13 @@ export function calculateMultiDurationFee(
   let rateErrorMessage: string | undefined;
   let rateUnit: 'hourly' | 'daily' | 'weekly' | 'monthly' = durationType;
 
+  const isFreeLot = Boolean(lot.isFreeParking) || (typeof lot.hourlyRate === 'number' && lot.hourlyRate === 0);
+
   switch (durationType) {
     case 'hourly':
-      if (typeof lot.hourlyRate === 'number' && lot.hourlyRate > 0) {
+      if (isFreeLot) {
+        rateApplied = 0;
+      } else if (typeof lot.hourlyRate === 'number' && lot.hourlyRate > 0) {
         rateApplied = lot.hourlyRate;
       } else {
         hasConfiguredRate = false;
@@ -255,7 +259,9 @@ export function calculateMultiDurationFee(
       break;
 
     case 'daily':
-      if (typeof lot.dailyRate === 'number' && lot.dailyRate > 0) {
+      if (isFreeLot) {
+        rateApplied = 0;
+      } else if (typeof lot.dailyRate === 'number' && lot.dailyRate > 0) {
         rateApplied = lot.dailyRate;
       } else {
         hasConfiguredRate = false;
@@ -293,9 +299,9 @@ export function calculateMultiDurationFee(
     ? lot.premiumDiscountPercent
     : 8; // Default 8% (within 5-10% range)
 
-  const discountPercent = (isSubscriber && isFacilityEligible) ? facilityDiscountPercent : 0;
+  const discountPercent = (!isFreeLot && isSubscriber && isFacilityEligible) ? facilityDiscountPercent : 0;
   const discountAmount = discountPercent > 0 ? Math.round(subtotal * (discountPercent / 100) * 100) / 100 : 0;
-  const serviceFee = isSubscriber ? 0 : 0.20;
+  const serviceFee = (isFreeLot || isSubscriber) ? 0 : 0.20;
   const totalAmount = hasConfiguredRate
     ? Math.max(0, Math.round((subtotal - discountAmount + serviceFee) * 100) / 100)
     : 0;
@@ -400,9 +406,10 @@ export function calculateParkingFee(
   const standardHourlyOnlyCost = totalHours * hourlyRate;
   const savingsVsHourlyOnly = Math.max(0, standardHourlyOnlyCost - subtotal);
 
-  const serviceFee = isSubscriber ? 0 : 0.20;
-  const discountAmount = isSubscriber ? Math.round(subtotal * 0.15 * 100) / 100 : 0;
-  const totalAmount = Math.max(0, Math.round((subtotal - discountAmount + serviceFee) * 100) / 100);
+  const isFreeLot = Boolean(lot.isFreeParking) || (typeof lot.hourlyRate === 'number' && lot.hourlyRate === 0);
+  const serviceFee = (isFreeLot || isSubscriber) ? 0 : 0.20;
+  const discountAmount = (!isFreeLot && isSubscriber) ? Math.round(subtotal * 0.15 * 100) / 100 : 0;
+  const totalAmount = isFreeLot ? 0 : Math.max(0, Math.round((subtotal - discountAmount + serviceFee) * 100) / 100);
 
   return {
     days: safeDays,

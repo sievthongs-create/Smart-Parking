@@ -1,6 +1,6 @@
 {
   "version": "1.2.0",
-  "lastSavedAt": "2026-11-29T12:18:36.354Z",
+  "lastSavedAt": "2026-12-04T08:28:27.470Z",
   "telegramBindings": [
     {
       "userId": "usr-drv-01",
@@ -20,7 +20,7 @@
       "email": "dara.free@example.com",
       "chatId": "90001001",
       "preferredLang": "bilingual",
-      "linkedAt": "2026-11-27T16:54:52.187Z"
+      "linkedAt": "2026-12-02T10:01:03.016Z"
     },
     {
       "userId": "usr-test-premium-driver",
@@ -29,7 +29,7 @@
       "email": "vip.driver@example.kh",
       "chatId": "90002002",
       "preferredLang": "bilingual",
-      "linkedAt": "2026-11-27T16:54:53.492Z"
+      "linkedAt": "2026-12-02T10:01:04.327Z"
     },
     {
       "userId": "usr-test-expired-driver",
@@ -38,7 +38,7 @@
       "email": "expired.driver@example.kh",
       "chatId": "90003003",
       "preferredLang": "bilingual",
-      "linkedAt": "2026-11-27T16:54:56.730Z"
+      "linkedAt": "2026-12-02T10:01:07.338Z"
     }
   ],
   "operatorChatConfigs": [
@@ -71,26 +71,24 @@
   "dispatchedAlertKeys": [
     "booking_confirm:BK-FREE-CONF-01",
     "booking_confirm:BK-PREM-CONF-01",
-    "reminder_15m:BK-PREM-REM-01:2026-11-27T17:06:55.217Z",
-    "reminder_5m:BK-PREM-REM-01:2026-11-27T16:57:55.217Z",
+    "reminder_15m:BK-PREM-REM-01:2026-12-02T10:13:05.606Z",
+    "reminder_5m:BK-PREM-REM-01:2026-12-02T10:04:05.606Z",
     "booking_confirm:BK-EXP-CONF-01",
-    "reminder_15m:BK-EXP-REM-01:2026-11-27T17:04:57.494Z",
-    "reminder_5m:BK-EXP-REM-01:2026-11-27T16:57:57.494Z",
-    "reminder_15m:BK-EXT-RECALC-01:2026-11-27T17:04:57.497Z",
-    "reminder_15m:BK-EXT-RECALC-01:2026-11-27T17:06:57.497Z",
+    "reminder_15m:BK-EXP-REM-01:2026-12-02T10:11:08.158Z",
+    "reminder_5m:BK-EXP-REM-01:2026-12-02T10:04:08.158Z",
+    "reminder_15m:BK-EXT-RECALC-01:2026-12-02T10:11:08.161Z",
+    "reminder_15m:BK-EXT-RECALC-01:2026-12-02T10:13:08.161Z",
     "reminder_15m:BK-DEDUP-TEST-99:2026-10-28T18:00:00.000Z",
-    "reminder_5m:BK-DEDUP-TEST-99:2026-10-28T18:00:00.000Z",
-    "operator_overstay:ALR-2026-005:op-aeon",
-    "operator_overstay:ALR-2026-008:op-aeon",
+    "operator_overstay:ALR-2026-007:op-aeon",
     "operator_overstay:ALR-2026-006:op-aeon",
-    "driver_overstay:BK-TEST-CB"
+    "operator_overstay:ALR-2026-009:op-aeon"
   ],
   "telegramBotConfig": {
     "token": "9038708862:AAEWc1Xt7uB3UCN6ug11jEk3AQLPaausPZY",
     "username": "ParkEaseKHbot",
     "botName": "ParkEase KH",
     "botId": 9038708862,
-    "lastVerifiedAt": "2026-11-29T12:15:32.497Z"
+    "lastVerifiedAt": "2026-12-04T08:26:04.192Z"
   },
   "subscriptions": [
     {
@@ -103,8 +101,8 @@
       "price": 7.99,
       "currency": "USD",
       "durationDays": 30,
-      "startDate": "2026-11-22T16:54:53.491Z",
-      "expirationDate": "2026-12-22T16:54:53.491Z",
+      "startDate": "2026-11-27T10:01:04.327Z",
+      "expirationDate": "2026-12-27T10:01:04.327Z",
       "status": "active",
       "paymentStatus": "paid",
       "autoRenew": true,
@@ -113,8 +111,8 @@
         "priorityBooking",
         "parkingDiscounts"
       ],
-      "createdAt": "2026-11-27T16:54:53.491Z",
-      "updatedAt": "2026-11-27T16:54:53.492Z"
+      "createdAt": "2026-12-02T10:01:04.327Z",
+      "updatedAt": "2026-12-02T10:01:04.327Z"
     },
     {
       "id": "sub-test-expired-driver",
@@ -126,16 +124,16 @@
       "price": 2.49,
       "currency": "USD",
       "durationDays": 7,
-      "startDate": "2026-11-18T16:54:56.730Z",
-      "expirationDate": "2026-11-25T16:54:56.730Z",
+      "startDate": "2026-11-23T10:01:07.338Z",
+      "expirationDate": "2026-11-30T10:01:07.338Z",
       "status": "expired",
       "paymentStatus": "paid",
       "autoRenew": false,
       "features": [
         "smartReminders"
       ],
-      "createdAt": "2026-11-27T16:54:56.730Z",
-      "updatedAt": "2026-11-27T16:54:56.730Z"
+      "createdAt": "2026-12-02T10:01:07.338Z",
+      "updatedAt": "2026-12-02T10:01:07.338Z"
     }
   ],
   "subscriptionPayments": [],
@@ -247,10 +245,10 @@
       "email": "owner@smartparking.kh",
       "name": "Sovann (System Owner)",
       "role": "developer",
-      "passwordHash": "$argon2id$v=19$m=32768,p=2,t=2$Yz7A9Jfvx7bhNDLeyvymwA$6QF3k5kv69l0NxsAHhDL2msPlYSAtgYTVl7pOS9SJx4",
+      "passwordHash": "$argon2id$v=19$m=32768,p=2,t=2$1vjkuERTiPJeei4W5DVZNQ$haFsqhFrBP4pmehv5brySmze8NjsIsPWM/vzniOWjYk",
       "alternatePasswordHashes": [
-        "$argon2id$v=19$m=32768,p=2,t=2$ikYLNH/C5ErW9eLg5BTHqg$ao3GDHFxAh3S52DGR/ao9BgrSTvZcuJbGkF8Jb1amQ8",
-        "$argon2id$v=19$m=32768,p=2,t=2$0jGgC41nwhaBIcDyMwLKMQ$f0V1ZOPoih6pmIUntfaQtzyHYW27BQ7K6BWYVzH9a/g"
+        "$argon2id$v=19$m=32768,p=2,t=2$idgU5cUP3iUqvPEFcYOleQ$YYobbRNgCsx7w8ULq452Ar7GdZLtofAzJVDyx+4o4+U",
+        "$argon2id$v=19$m=32768,p=2,t=2$/bSc/3ZFmLdT9VgIJUaqnA$0KVMvwKMIR9yCF0qTEMC6r48GfwqH3C710FNkHFjMhg"
       ],
       "aliases": [
         "owner@smartparking.kh",
@@ -266,10 +264,10 @@
       "email": "admin@smartparking.gov.kh",
       "name": "Sophea (Marketplace Director)",
       "role": "admin",
-      "passwordHash": "$argon2id$v=19$m=32768,p=2,t=2$1UtQA927rg40d3FDxIQ/aA$ZhsLH30GjdE2PAgOvqgLLh5PyVQYeb+DlJNg9ys/nJU",
+      "passwordHash": "$argon2id$v=19$m=32768,p=2,t=2$xO5CFwKCA3k9B8gFWP0LyA$QBbhnRGvALvrEwZx1ubiAsa1o1GLsVu5FQPQWQRGUlA",
       "alternatePasswordHashes": [
-        "$argon2id$v=19$m=32768,p=2,t=2$F3uG1qiBcIN/MSEgIVlx/Q$hzN46h8eoUKaCqPHJYB/thLcIBg5MNvNDwBghKgjvIg",
-        "$argon2id$v=19$m=32768,p=2,t=2$+3N4Uy+mAfotNRIE+CfLRA$MD0Fzzh+97EMNgKY1h8swepF+SKaK554BtiWO0QqtrU"
+        "$argon2id$v=19$m=32768,p=2,t=2$mZqm4jH51UvdChgu9Ix0/g$IqblezD5JWKZdvqY7CcCHSZTVHXCXCxCYRtit3XqJdY",
+        "$argon2id$v=19$m=32768,p=2,t=2$mWwjE/tzZ388NgoY/UPPGQ$NZJPuzYNeuyy9cFZ9/tiHwr2bNuFTeoV3cn3TZNSYio"
       ],
       "aliases": [
         "admin@smartparking.gov.kh",
@@ -285,10 +283,10 @@
       "name": "Chanthy (AEON Parking Manager)",
       "role": "operator",
       "operatorId": "op-aeon",
-      "passwordHash": "$argon2id$v=19$m=32768,p=2,t=2$JeV2O8alZJpA36tQTfqP1A$4vCPhObG2tNNXCe2AjJgBrXld94+uWEJkOhB6m6g8vE",
+      "passwordHash": "$argon2id$v=19$m=32768,p=2,t=2$XOj/lfyKGVYg1P9kGkpU7g$CPS1NcpUIPJozCFv5Lo6ufGKY9p9xae4VsrMVZAgVBE",
       "alternatePasswordHashes": [
-        "$argon2id$v=19$m=32768,p=2,t=2$pOj20fiZuCmG1zXhCIEquw$QjQOte+XxVwWuVSLOXCkJxcreSUlCKel/3zkXYLeVJc",
-        "$argon2id$v=19$m=32768,p=2,t=2$f44pUdNLpyoqHq6DcWYHFQ$lFz0Iw0wF+CsPsfpyCwLlt912izOVMbWC9pPxm5KqqI"
+        "$argon2id$v=19$m=32768,p=2,t=2$6wY/qjIWgVseyJGBtOF75g$GMAVFCWrGCXRYmXBmOoz3r3HZCsL6ARCImWuFdxoTM4",
+        "$argon2id$v=19$m=32768,p=2,t=2$5BpliccYfkfrR8f4Zn0IHw$OgqDR3EwgLz9dI1txOkG7Dgf9a1fbsd7gpmwyLnutYY"
       ],
       "aliases": [
         "operator@aeonmall.com.kh",
@@ -304,7 +302,7 @@
       "name": "Bona (Olympic Stadium Admin)",
       "role": "operator",
       "operatorId": "op-olympia",
-      "passwordHash": "$argon2id$v=19$m=32768,p=2,t=2$VrkMqXz7NzKPmIVCUEjN4A$NVxXvIAliLkVIftY8EYSnuXQKmK664wW3+n1MeNL9Rk",
+      "passwordHash": "$argon2id$v=19$m=32768,p=2,t=2$goTzRn08F/Z6H+v1HwqkBw$WrYqZm0XP0TVvVYz3pCnVQZzicIwaipBKEj5oxrw2UM",
       "alternatePasswordHashes": [],
       "aliases": [
         "manager@olympicstadium.kh",
@@ -318,10 +316,10 @@
       "email": "driver@smartparking.kh",
       "name": "Vireak Dara (Verified Driver)",
       "role": "driver",
-      "passwordHash": "$argon2id$v=19$m=32768,p=2,t=2$6w2NTimKW86Zp39fGSYd4A$ZuNhViOg/qy+Kexk9UYpQcYxwEnWuVkQ1KZs094V3j0",
+      "passwordHash": "$argon2id$v=19$m=32768,p=2,t=2$n3Czr85mynFFmvcXmBnwJQ$zCdcX7svenU/jKx1ybJ36CLlqMZ0kPTaVS+AyWKZpCE",
       "alternatePasswordHashes": [
-        "$argon2id$v=19$m=32768,p=2,t=2$OxHM0cMHx6UZMJeeht5F6A$YuAgwScmeQqbFGdejNh07cK8IJGfYTB9zZaGs+kArU8",
-        "$argon2id$v=19$m=32768,p=2,t=2$XaCQO34ld7bOEm3z3VQGRQ$oVhJambjcByNO4Im7Vrhcpsk5TS8NOAHgzgmL8Qj2lE"
+        "$argon2id$v=19$m=32768,p=2,t=2$GhpfkNAx4cMqp+01VtLWQg$oj9I+SyuK6vNOFDEFyJRKMXUXGGHXj17BgfI9G61uqo",
+        "$argon2id$v=19$m=32768,p=2,t=2$9kiRDdxBpr30sXdYsSr8Zg$8osvpH7lgA9XonrtfqK2i54AlCy4CXNX9pdWDbG9c80"
       ],
       "aliases": [
         "driver@smartparking.kh",
@@ -350,8 +348,8 @@
       "spaceId": "lot-aeon-1-sp-1",
       "spaceNumber": "A-01",
       "vehiclePlate": "2BC-9812",
-      "startTime": "2026-11-29T10:15:30.332Z",
-      "paidEndTime": "2026-11-29T13:15:30.336Z",
+      "startTime": "2026-12-04T06:26:01.413Z",
+      "paidEndTime": "2026-12-04T09:26:01.416Z",
       "durationHours": 4,
       "totalPaid": 4,
       "status": "ACTIVE",
@@ -365,8 +363,8 @@
         "expirySent": false,
         "graceEndSent": false
       },
-      "createdAt": "2026-11-29T10:15:30.332Z",
-      "lastCheckedAt": "2026-11-29T12:18:35.353Z"
+      "createdAt": "2026-12-04T06:26:01.413Z",
+      "lastCheckedAt": "2026-12-04T08:28:26.468Z"
     },
     {
       "id": "SES-KH-2026-9902",
@@ -382,8 +380,8 @@
       "spaceId": "lot-aeon-1-sp-3",
       "spaceNumber": "A-03",
       "vehiclePlate": "2AC-4419",
-      "startTime": "2026-11-29T11:15:30.332Z",
-      "paidEndTime": "2026-11-29T12:23:30.332Z",
+      "startTime": "2026-12-04T07:26:01.413Z",
+      "paidEndTime": "2026-12-04T08:34:01.413Z",
       "durationHours": 1,
       "totalPaid": 1,
       "status": "EXPIRING_SOON",
@@ -393,12 +391,12 @@
       "overstayCharge": 0,
       "reminders": {
         "m15Sent": true,
-        "m5Sent": true,
+        "m5Sent": false,
         "expirySent": false,
         "graceEndSent": false
       },
-      "createdAt": "2026-11-29T11:15:30.332Z",
-      "lastCheckedAt": "2026-11-29T12:18:35.353Z"
+      "createdAt": "2026-12-04T07:26:01.413Z",
+      "lastCheckedAt": "2026-12-04T08:28:26.468Z"
     },
     {
       "id": "SES-KH-2026-9903",
@@ -414,8 +412,8 @@
       "spaceId": "lot-olympic-stadium-sp-2",
       "spaceNumber": "VIP-02",
       "vehiclePlate": "2AD-9012",
-      "startTime": "2026-11-29T10:15:30.332Z",
-      "paidEndTime": "2026-11-29T12:11:30.332Z",
+      "startTime": "2026-12-04T06:26:01.413Z",
+      "paidEndTime": "2026-12-04T08:22:01.413Z",
       "durationHours": 2,
       "totalPaid": 1.5,
       "status": "GRACE_PERIOD",
@@ -429,8 +427,8 @@
         "expirySent": true,
         "graceEndSent": false
       },
-      "createdAt": "2026-11-29T10:15:30.332Z",
-      "lastCheckedAt": "2026-11-29T12:18:35.353Z"
+      "createdAt": "2026-12-04T06:26:01.413Z",
+      "lastCheckedAt": "2026-12-04T08:28:26.468Z"
     },
     {
       "id": "SES-KH-2026-7744",
@@ -446,14 +444,14 @@
       "spaceId": "lot-aeon-1-sp-2",
       "spaceNumber": "A-02",
       "vehiclePlate": "2AX-1234",
-      "startTime": "2026-11-29T09:15:30.332Z",
-      "paidEndTime": "2026-11-29T11:51:30.332Z",
+      "startTime": "2026-12-04T05:26:01.413Z",
+      "paidEndTime": "2026-12-04T08:02:01.413Z",
       "durationHours": 3,
       "totalPaid": 3,
       "status": "OVERSTAY",
       "presenceStatus": "confirmed_present",
       "telemetrySource": "alpr_camera",
-      "overstayMinutes": 17,
+      "overstayMinutes": 16,
       "overstayCharge": 2.5,
       "reminders": {
         "m15Sent": true,
@@ -462,8 +460,8 @@
         "graceEndSent": true
       },
       "linkedAlertId": "ALR-2026-001",
-      "createdAt": "2026-11-29T09:15:30.332Z",
-      "lastCheckedAt": "2026-11-29T12:18:35.353Z"
+      "createdAt": "2026-12-04T05:26:01.413Z",
+      "lastCheckedAt": "2026-12-04T08:28:26.468Z"
     },
     {
       "id": "SES-KH-2026-7755",
@@ -479,14 +477,14 @@
       "spaceId": "lot-olympic-stadium-sp-1",
       "spaceNumber": "VIP-01",
       "vehiclePlate": "2AF-5501",
-      "startTime": "2026-11-29T10:15:30.332Z",
-      "paidEndTime": "2026-11-29T11:52:30.332Z",
+      "startTime": "2026-12-04T06:26:01.413Z",
+      "paidEndTime": "2026-12-04T08:03:01.413Z",
       "durationHours": 2,
       "totalPaid": 1.5,
       "status": "EXIT_UNCONFIRMED",
       "presenceStatus": "unconfirmed",
       "telemetrySource": "unverified",
-      "overstayMinutes": 11,
+      "overstayMinutes": 10,
       "overstayCharge": 1.38,
       "reminders": {
         "m15Sent": true,
@@ -495,8 +493,8 @@
         "graceEndSent": true
       },
       "linkedAlertId": "ALR-2026-002",
-      "createdAt": "2026-11-29T10:15:30.332Z",
-      "lastCheckedAt": "2026-11-29T12:18:35.353Z"
+      "createdAt": "2026-12-04T06:26:01.413Z",
+      "lastCheckedAt": "2026-12-04T08:28:26.468Z"
     },
     {
       "id": "SES-KH-2026-6601",
@@ -512,14 +510,14 @@
       "spaceId": "lot-aeon-1-sp-4",
       "spaceNumber": "A-04",
       "vehiclePlate": "2BB-9999",
-      "startTime": "2026-11-29T08:15:30.332Z",
-      "paidEndTime": "2026-11-29T11:17:30.332Z",
+      "startTime": "2026-12-04T04:26:01.413Z",
+      "paidEndTime": "2026-12-04T07:28:01.413Z",
       "durationHours": 4,
       "totalPaid": 4,
       "status": "OVERSTAY",
       "presenceStatus": "confirmed_present",
       "telemetrySource": "manual_attendant",
-      "overstayMinutes": 51,
+      "overstayMinutes": 50,
       "overstayCharge": 3.5,
       "reminders": {
         "m15Sent": true,
@@ -528,8 +526,8 @@
         "graceEndSent": true
       },
       "linkedAlertId": "ALR-2026-003",
-      "createdAt": "2026-11-29T08:15:30.332Z",
-      "lastCheckedAt": "2026-11-29T12:18:35.353Z"
+      "createdAt": "2026-12-04T04:26:01.413Z",
+      "lastCheckedAt": "2026-12-04T08:28:26.468Z"
     },
     {
       "id": "SES-CYCLE-TEST-88",
@@ -553,7 +551,7 @@
       "status": "OVERSTAY",
       "presenceStatus": "confirmed_present",
       "telemetrySource": "alpr_camera",
-      "overstayMinutes": 2597,
+      "overstayMinutes": 9567,
       "overstayCharge": 30,
       "reminders": {
         "m15Sent": true,
@@ -562,7 +560,7 @@
         "graceEndSent": true
       },
       "createdAt": "2026-11-27T15:39:26.456Z",
-      "lastCheckedAt": "2026-11-29T12:18:35.353Z",
+      "lastCheckedAt": "2026-12-04T08:28:26.468Z",
       "linkedAlertId": "ALR-2026-004"
     },
     {
@@ -587,7 +585,7 @@
       "status": "OVERSTAY",
       "presenceStatus": "confirmed_present",
       "telemetrySource": "alpr_camera",
-      "overstayMinutes": 2539,
+      "overstayMinutes": 9508,
       "overstayCharge": 30,
       "reminders": {
         "m15Sent": true,
@@ -596,7 +594,7 @@
         "graceEndSent": true
       },
       "createdAt": "2026-11-27T16:39:33.025Z",
-      "lastCheckedAt": "2026-11-29T12:18:35.354Z",
+      "lastCheckedAt": "2026-12-04T08:28:26.468Z",
       "linkedAlertId": "ALR-2026-005"
     },
     {
@@ -614,14 +612,14 @@
       "spaceId": "sp-free-01",
       "spaceNumber": "A-01",
       "vehiclePlate": "2BC-1111",
-      "startTime": "2026-11-27T15:54:53.491Z",
-      "paidEndTime": "2026-11-27T16:57:53.491Z",
+      "startTime": "2026-12-02T09:01:04.326Z",
+      "paidEndTime": "2026-12-02T10:04:04.326Z",
       "durationHours": 1,
       "totalPaid": 1,
       "status": "OVERSTAY",
       "presenceStatus": "confirmed_present",
       "telemetrySource": "confirmed_sensor",
-      "overstayMinutes": 2590,
+      "overstayMinutes": 2774,
       "overstayCharge": 30,
       "reminders": {
         "m15Sent": true,
@@ -629,9 +627,9 @@
         "expirySent": false,
         "graceEndSent": true
       },
-      "createdAt": "2026-11-27T15:54:53.491Z",
-      "lastCheckedAt": "2026-11-29T12:18:35.354Z",
-      "linkedAlertId": "ALR-2026-005"
+      "createdAt": "2026-12-02T09:01:04.326Z",
+      "lastCheckedAt": "2026-12-04T08:28:26.468Z",
+      "linkedAlertId": "ALR-2026-006"
     },
     {
       "id": "SES-PREM-01",
@@ -648,14 +646,14 @@
       "spaceId": "sp-prem-01",
       "spaceNumber": "VIP-05",
       "vehiclePlate": "2AC-8899",
-      "startTime": "2026-11-27T15:54:55.217Z",
-      "paidEndTime": "2026-11-27T16:57:55.217Z",
+      "startTime": "2026-12-02T09:01:05.606Z",
+      "paidEndTime": "2026-12-02T10:04:05.606Z",
       "durationHours": 1,
       "totalPaid": 1,
       "status": "OVERSTAY",
       "presenceStatus": "confirmed_present",
       "telemetrySource": "confirmed_sensor",
-      "overstayMinutes": 2590,
+      "overstayMinutes": 2774,
       "overstayCharge": 30,
       "reminders": {
         "m15Sent": true,
@@ -663,9 +661,9 @@
         "expirySent": false,
         "graceEndSent": true
       },
-      "createdAt": "2026-11-27T15:54:55.217Z",
-      "lastCheckedAt": "2026-11-29T12:18:35.354Z",
-      "linkedAlertId": "ALR-2026-006"
+      "createdAt": "2026-12-02T09:01:05.606Z",
+      "lastCheckedAt": "2026-12-04T08:28:26.468Z",
+      "linkedAlertId": "ALR-2026-007"
     },
     {
       "id": "SES-EXP-01",
@@ -682,14 +680,14 @@
       "spaceId": "sp-exp-01",
       "spaceNumber": "B-02",
       "vehiclePlate": "2AF-9988",
-      "startTime": "2026-11-27T15:54:57.494Z",
-      "paidEndTime": "2026-11-27T16:57:57.494Z",
+      "startTime": "2026-12-02T09:01:08.158Z",
+      "paidEndTime": "2026-12-02T10:04:08.158Z",
       "durationHours": 1,
       "totalPaid": 1.5,
       "status": "OVERSTAY",
       "presenceStatus": "confirmed_present",
       "telemetrySource": "confirmed_sensor",
-      "overstayMinutes": 2585,
+      "overstayMinutes": 2769,
       "overstayCharge": 20,
       "reminders": {
         "m15Sent": true,
@@ -697,9 +695,9 @@
         "expirySent": false,
         "graceEndSent": true
       },
-      "createdAt": "2026-11-27T15:54:57.494Z",
-      "lastCheckedAt": "2026-11-29T12:18:35.354Z",
-      "linkedAlertId": "ALR-2026-007"
+      "createdAt": "2026-12-02T09:01:08.158Z",
+      "lastCheckedAt": "2026-12-04T08:28:26.468Z",
+      "linkedAlertId": "ALR-2026-008"
     },
     {
       "id": "SES-EXT-RECALC-01",
@@ -716,14 +714,14 @@
       "spaceId": "sp-ext-01",
       "spaceNumber": "VIP-05",
       "vehiclePlate": "2AC-8899",
-      "startTime": "2026-11-27T15:54:57.497Z",
-      "paidEndTime": "2026-11-27T17:06:57.497Z",
+      "startTime": "2026-12-02T09:01:08.161Z",
+      "paidEndTime": "2026-12-02T10:13:08.161Z",
       "durationHours": 1,
       "totalPaid": 1,
       "status": "OVERSTAY",
       "presenceStatus": "confirmed_present",
       "telemetrySource": "confirmed_sensor",
-      "overstayMinutes": 2581,
+      "overstayMinutes": 2765,
       "overstayCharge": 30,
       "reminders": {
         "m15Sent": true,
@@ -731,9 +729,1261 @@
         "expirySent": false,
         "graceEndSent": true
       },
-      "createdAt": "2026-11-27T15:54:57.497Z",
-      "lastCheckedAt": "2026-11-29T12:18:35.354Z",
-      "linkedAlertId": "ALR-2026-008"
+      "createdAt": "2026-12-02T09:01:08.161Z",
+      "lastCheckedAt": "2026-12-04T08:28:26.468Z",
+      "linkedAlertId": "ALR-2026-009"
+    }
+  ],
+  "parkingLots": [
+    {
+      "id": "lot-city-center",
+      "name": "Central Market Parking Plaza (Phsar Thmey)",
+      "nameKh": "ចំណតរថយន្ត ផ្សារធំថ្មី (Central Market)",
+      "category": "office",
+      "address": "Street 130 & Calmette St (St 53), Sangkat Phsar Thmey I, Khan Daun Penh, Phnom Penh",
+      "addressKh": "ផ្លូវ ១៣០ កែងផ្លូវកាល់ម៉ែត (៥៣) សង្កាត់ផ្សារថ្មី១ ខណ្ឌដូនពេញ រាជធានីភ្នំពេញ",
+      "district": "Daun Penh",
+      "lat": 11.56945,
+      "lng": 104.92111,
+      "totalSpaces": 320,
+      "availableSpaces": 94,
+      "hourlyRate": 1,
+      "hourlyRateKhr": 4000,
+      "dailyRate": 8,
+      "dailyRateKhr": 32000,
+      "weeklyRate": 45,
+      "weeklyRateKhr": 180000,
+      "monthlyRate": 140,
+      "monthlyRateKhr": 560000,
+      "imageUrl": "/assets/images/city_center_garage_1793253328222.jpg",
+      "levels": [
+        "Level B1",
+        "Level B2",
+        "Level 1 Podium"
+      ],
+      "features": [
+        "ev_charging",
+        "covered",
+        "security_24_7",
+        "cctv_ai"
+      ],
+      "operatorId": "op-city-center",
+      "operatingHours": "24/7 Access",
+      "contactPhone": "+855 23 724 999",
+      "rating": 4.6,
+      "walkTime": "2 min walk",
+      "distanceMiles": "0.1 mi",
+      "accessType": "24/7 Access",
+      "supportsEarlyAccess": true,
+      "earlyAccessMinutes": 15,
+      "premiumDiscountEligible": true,
+      "premiumDiscountPercent": 8,
+      "cancellationPolicy": {
+        "freeCancellationDeadlineMinutes": 60,
+        "cancellationFeePercent": 0,
+        "refundPercent": 100,
+        "allowCancellationAfterStart": false,
+        "refundMethod": "original_payment"
+      }
+    },
+    {
+      "id": "lot-riverfront",
+      "name": "Riverside Walkway Parking (Sisowath Quay)",
+      "nameKh": "ចំណតរថយន្តមាត់ទន្លេ (វិថីព្រះស៊ីសុវត្ថិ)",
+      "category": "market",
+      "address": "Preah Sisowath Quay, Sangkat Phsar Kandal I, Khan Daun Penh, Phnom Penh",
+      "addressKh": "វិថីព្រះស៊ីសុវត្ថិ សង្កាត់ផ្សារកណ្តាល១ ខណ្ឌដូនពេញ រាជធានីភ្នំពេញ",
+      "district": "Daun Penh",
+      "lat": 11.5715,
+      "lng": 104.9284,
+      "totalSpaces": 240,
+      "availableSpaces": 65,
+      "hourlyRate": 0.5,
+      "hourlyRateKhr": 2000,
+      "dailyRate": 5,
+      "dailyRateKhr": 20000,
+      "weeklyRate": 28,
+      "weeklyRateKhr": 112000,
+      "monthlyRate": 90,
+      "monthlyRateKhr": 360000,
+      "imageUrl": "/assets/images/riverfront_plaza_parking_1793253327443.jpg",
+      "levels": [
+        "Deck 1",
+        "Deck 2",
+        "Deck 3 Rooftop"
+      ],
+      "features": [
+        "covered",
+        "security_24_7",
+        "handicap"
+      ],
+      "operatorId": "op-riverfront",
+      "operatingHours": "24/7 Access",
+      "contactPhone": "+855 23 881 777",
+      "rating": 4.4,
+      "walkTime": "5 min walk",
+      "distanceMiles": "0.3 mi",
+      "accessType": "24/7 Access",
+      "supportsEarlyAccess": false,
+      "earlyAccessMinutes": 0,
+      "premiumDiscountEligible": false,
+      "premiumDiscountPercent": 0,
+      "cancellationPolicy": {
+        "freeCancellationDeadlineMinutes": 60,
+        "cancellationFeePercent": 0,
+        "refundPercent": 100,
+        "allowCancellationAfterStart": false,
+        "refundMethod": "original_payment"
+      }
+    },
+    {
+      "id": "lot-metro-mall",
+      "name": "Sorya Center Point Parking",
+      "nameKh": "ចំណតរថយន្តផ្សារទំនើប សូរិយា សេនធ័រ ភ័ញ",
+      "category": "mall",
+      "address": "No. 13-61 Preah Trasak Paem St (63), Sangkat Phsar Thmey I, Khan Daun Penh, Phnom Penh",
+      "addressKh": "លេខ ១៣-៦១ ផ្លូវត្រសក់ផ្អែម (៦៣) សង្កាត់ផ្សារថ្មី១ ខណ្ឌដូនពេញ រាជធានីភ្នំពេញ",
+      "district": "Daun Penh",
+      "lat": 11.56763,
+      "lng": 104.92089,
+      "totalSpaces": 500,
+      "availableSpaces": 180,
+      "hourlyRate": 0.75,
+      "hourlyRateKhr": 3000,
+      "dailyRate": 6,
+      "dailyRateKhr": 24000,
+      "weeklyRate": 35,
+      "weeklyRateKhr": 140000,
+      "imageUrl": "/assets/images/shopping_mall_parking_1793253327173.jpg",
+      "levels": [
+        "Basement 1",
+        "Basement 2",
+        "Level 3 Express"
+      ],
+      "features": [
+        "ev_charging",
+        "covered",
+        "security_24_7",
+        "cctv_ai",
+        "valet"
+      ],
+      "operatorId": "op-metro-mall",
+      "operatingHours": "24/7 Access",
+      "contactPhone": "+855 23 218 800",
+      "rating": 4.5,
+      "walkTime": "7 min walk",
+      "distanceMiles": "0.5 mi",
+      "accessType": "24/7 Access",
+      "supportsEarlyAccess": true,
+      "earlyAccessMinutes": 15,
+      "premiumDiscountEligible": true,
+      "premiumDiscountPercent": 5,
+      "cancellationPolicy": {
+        "freeCancellationDeadlineMinutes": 60,
+        "cancellationFeePercent": 0,
+        "refundPercent": 100,
+        "allowCancellationAfterStart": false,
+        "refundMethod": "original_payment"
+      }
+    },
+    {
+      "id": "lot-aeon-1",
+      "name": "AEON Mall Phnom Penh (AEON 1)",
+      "nameKh": "ផ្សារទំនើប អ៊ីអន ម៉ល ភ្នំពេញ (អ៊ីអន ១)",
+      "category": "mall",
+      "address": "No. 132 Samdach Sothearos Blvd, Sangkat Tonle Bassac, Khan Chamkarmon",
+      "addressKh": "លេខ ១៣២ មហាវិថី សម្តេចសុធារស សង្កាត់ទន្លេបាសាក់ ខណ្ឌចំការមន",
+      "district": "Chamkarmon",
+      "lat": 11.548,
+      "lng": 104.9337,
+      "totalSpaces": 450,
+      "availableSpaces": 168,
+      "hourlyRate": 0.5,
+      "hourlyRateKhr": 2000,
+      "dailyRate": 4.5,
+      "dailyRateKhr": 18000,
+      "weeklyRate": 25,
+      "weeklyRateKhr": 100000,
+      "monthlyRate": 85,
+      "monthlyRateKhr": 340000,
+      "imageUrl": "/assets/images/shopping_mall_parking_1793253327173.jpg",
+      "levels": [
+        "Level B2",
+        "Level B1",
+        "Ground Floor",
+        "Level 4 Rooftop"
+      ],
+      "features": [
+        "ev_charging",
+        "covered",
+        "security_24_7",
+        "cctv_ai",
+        "handicap"
+      ],
+      "operatorId": "op-aeon",
+      "isPromoted": true,
+      "operatingHours": "08:00 AM - 10:30 PM",
+      "contactPhone": "+855 23 901 088",
+      "supportsEarlyAccess": true,
+      "earlyAccessMinutes": 15,
+      "premiumDiscountEligible": true,
+      "premiumDiscountPercent": 8,
+      "cancellationPolicy": {
+        "freeCancellationDeadlineMinutes": 60,
+        "cancellationFeePercent": 40,
+        "refundPercent": 60,
+        "allowCancellationAfterStart": true,
+        "refundMethod": "original_payment"
+      }
+    },
+    {
+      "id": "lot-the-bridge",
+      "name": "The Bridge",
+      "nameKh": "អគារ ដឹប្រ៊ីជ (The Bridge)",
+      "category": "mall",
+      "address": "National Assembly Street, Sangkat Tonle Bassac, Khan Chamkarmon",
+      "addressKh": "ផ្លូវរដ្ឋសភា សង្កាត់ទន្លេបាសាក់ ខណ្ឌចំការមន",
+      "district": "Chamkarmon",
+      "lat": 11.5521,
+      "lng": 104.937,
+      "totalSpaces": 350,
+      "availableSpaces": 142,
+      "hourlyRate": 0.5,
+      "hourlyRateKhr": 2000,
+      "dailyRate": 5,
+      "dailyRateKhr": 20000,
+      "weeklyRate": 28,
+      "weeklyRateKhr": 112000,
+      "monthlyRate": 95,
+      "monthlyRateKhr": 380000,
+      "imageUrl": "/assets/images/glass_tower_parking_1793253329398.jpg",
+      "levels": [
+        "Level B1",
+        "Level B2",
+        "Level 1 Podium"
+      ],
+      "features": [
+        "ev_charging",
+        "covered",
+        "security_24_7",
+        "cctv_ai"
+      ],
+      "operatorId": "op-the-bridge",
+      "operatingHours": "24 Hours Open",
+      "contactPhone": "+855 23 900 128"
+    },
+    {
+      "id": "lot-aeon-sen-sok",
+      "name": "AEON Mall Sen Sok City (AEON 2)",
+      "nameKh": "ផ្សារទំនើប អ៊ីអន សែនសុខ (អ៊ីអន ២)",
+      "category": "mall",
+      "address": "St 1003, Sangkat Phnom Penh Thmey, Khan Sen Sok",
+      "addressKh": "ផ្លូវ ១០០៣ សង្កាត់ភ្នំពេញថ្មី ខណ្ឌសែនសុខ",
+      "district": "Sen Sok",
+      "lat": 11.60025,
+      "lng": 104.88536,
+      "totalSpaces": 680,
+      "availableSpaces": 290,
+      "hourlyRate": 0.5,
+      "hourlyRateKhr": 2000,
+      "dailyRate": 4.5,
+      "dailyRateKhr": 18000,
+      "weeklyRate": 25,
+      "weeklyRateKhr": 100000,
+      "monthlyRate": 80,
+      "monthlyRateKhr": 320000,
+      "imageUrl": "/assets/images/shopping_mall_parking_1793253327173.jpg",
+      "levels": [
+        "Outdoor Surface Bay",
+        "Level B1",
+        "Level 2 Covered",
+        "Rooftop Deck"
+      ],
+      "features": [
+        "ev_charging",
+        "covered",
+        "security_24_7",
+        "cctv_ai",
+        "handicap"
+      ],
+      "operatorId": "op-aeon-group",
+      "operatingHours": "08:00 AM - 10:30 PM",
+      "contactPhone": "+855 23 911 888"
+    },
+    {
+      "id": "lot-exchange-sq",
+      "name": "Exchange Square",
+      "nameKh": "អគារ អិចឆេង ស្ឃែរ",
+      "category": "office",
+      "address": "St 106 corner St 61, Sangkat Wat Phnom, Khan Daun Penh",
+      "addressKh": "ផ្លូវ ១០៦ កែងផ្លូវ ៦១ សង្កាត់វត្តភ្នំ ខណ្ឌដូនពេញ",
+      "district": "Daun Penh",
+      "lat": 11.5738,
+      "lng": 104.92083,
+      "totalSpaces": 280,
+      "availableSpaces": 74,
+      "hourlyRate": 1,
+      "hourlyRateKhr": 4000,
+      "dailyRate": 9,
+      "dailyRateKhr": 36000,
+      "weeklyRate": 50,
+      "weeklyRateKhr": 200000,
+      "monthlyRate": 160,
+      "monthlyRateKhr": 640000,
+      "imageUrl": "/assets/images/glass_tower_parking_1793253329398.jpg",
+      "levels": [
+        "Basement 1",
+        "Basement 2",
+        "Basement 3"
+      ],
+      "features": [
+        "covered",
+        "security_24_7",
+        "cctv_ai",
+        "handicap"
+      ],
+      "operatorId": "op-hongkong-land",
+      "operatingHours": "06:00 AM - 11:00 PM",
+      "contactPhone": "+855 23 963 688"
+    },
+    {
+      "id": "lot-nagaworld",
+      "name": "NagaWorld",
+      "nameKh": "ណាហ្គាវើលដ៍ ភ្នំពេញ (NagaWorld)",
+      "category": "mall",
+      "address": "Samdach Techo Hun Sen Park, Sangkat Tonle Bassac, Khan Chamkarmon",
+      "addressKh": "សួនសម្តេចតេជោ ហ៊ុន សែន សង្កាត់ទន្លេបាសាក់ ខណ្ឌចំការមន",
+      "district": "Chamkarmon",
+      "lat": 11.5533,
+      "lng": 104.9333,
+      "totalSpaces": 500,
+      "availableSpaces": 185,
+      "hourlyRate": 0.75,
+      "hourlyRateKhr": 3000,
+      "imageUrl": "/assets/images/glass_tower_parking_1793253329398.jpg",
+      "levels": [
+        "Basement 1",
+        "Basement 2",
+        "VIP Garage Gate"
+      ],
+      "features": [
+        "valet",
+        "covered",
+        "security_24_7",
+        "cctv_ai",
+        "ev_charging"
+      ],
+      "operatorId": "op-nagaworld",
+      "operatingHours": "24 Hours Open",
+      "contactPhone": "+855 23 228 822"
+    },
+    {
+      "id": "lot-central-car-park",
+      "name": "Central Car Park",
+      "nameKh": "ចំណតរថយន្តកណ្តាលរាជធានី (Central Car Park)",
+      "category": "office",
+      "address": "Street 108, Sangkat Wat Phnom, Khan Daun Penh",
+      "addressKh": "ផ្លូវ ១០៨ សង្កាត់វត្តភ្នំ ខណ្ឌដូនពេញ",
+      "district": "Daun Penh",
+      "lat": 11.5745,
+      "lng": 104.9175,
+      "totalSpaces": 310,
+      "availableSpaces": 98,
+      "hourlyRate": 0.5,
+      "hourlyRateKhr": 2000,
+      "imageUrl": "/assets/images/city_center_garage_1793253328222.jpg",
+      "levels": [
+        "Ground Multi-Level",
+        "Level 2 Covered",
+        "Level 3 Rooftop"
+      ],
+      "features": [
+        "covered",
+        "security_24_7",
+        "cctv_ai"
+      ],
+      "operatorId": "op-central-park",
+      "operatingHours": "06:00 AM - 11:00 PM",
+      "contactPhone": "+855 23 888 108"
+    },
+    {
+      "id": "lot-ucb",
+      "name": "Union Commercial Bank PLC",
+      "nameKh": "ធនាគារ សហពាណិជ្ជ ភីអិលស៊ី (UCB)",
+      "category": "office",
+      "address": "No. 61 Kramuon Sar St, Sangkat Phsar Thmey II, Khan Daun Penh",
+      "addressKh": "លេខ ៦១ ផ្លូវក្រមួនស សង្កាត់ផ្សារថ្មី២ ខណ្ឌដូនពេញ",
+      "district": "Daun Penh",
+      "lat": 11.5685,
+      "lng": 104.917,
+      "totalSpaces": 190,
+      "availableSpaces": 46,
+      "hourlyRate": 1,
+      "hourlyRateKhr": 4000,
+      "imageUrl": "/assets/images/glass_tower_parking_1793253329398.jpg",
+      "levels": [
+        "Basement 1",
+        "Basement 2"
+      ],
+      "features": [
+        "covered",
+        "security_24_7",
+        "cctv_ai",
+        "valet"
+      ],
+      "operatorId": "op-ucb",
+      "operatingHours": "07:30 AM - 09:00 PM",
+      "contactPhone": "+855 23 214 112"
+    },
+    {
+      "id": "lot-chipmong-noro",
+      "name": "Chipmong Noro Mall",
+      "nameKh": "ផ្សារទំនើប ជីប ម៉ុង ណូរ៉ូ ម៉ល",
+      "category": "mall",
+      "address": "Preah Norodom Blvd (corner St 360 & St 370), Sangkat Boeng Keng Kang I, Khan Boeng Keng Kang",
+      "addressKh": "មហាវិថី ព្រះនរោត្តម (កែងផ្លូវ ៣៦០) សង្កាត់បឹងកេងកង១ ខណ្ឌបឹងកេងកង",
+      "district": "Boeng Keng Kang",
+      "lat": 11.5492,
+      "lng": 104.9285,
+      "totalSpaces": 240,
+      "availableSpaces": 88,
+      "hourlyRate": 0.5,
+      "hourlyRateKhr": 2000,
+      "imageUrl": "/assets/images/shopping_mall_parking_1793253327173.jpg",
+      "levels": [
+        "Basement 1",
+        "Ground Deck"
+      ],
+      "features": [
+        "ev_charging",
+        "covered",
+        "security_24_7",
+        "cctv_ai"
+      ],
+      "operatorId": "op-chipmong",
+      "operatingHours": "08:30 AM - 10:00 PM",
+      "contactPhone": "+855 23 999 888"
+    },
+    {
+      "id": "lot-the-point",
+      "name": "The Point Community Mall",
+      "nameKh": "ផ្សារសហគមន៍ ដឹ ភ័ញ (The Point)",
+      "category": "mall",
+      "address": "#113C Mao Tse Toung Blvd (St 245), Sangkat Tuol Svay Prey I, Khan Boeng Keng Kang",
+      "addressKh": "លេខ ១១៣C មហាវិថី ម៉ៅសេទុង សង្កាត់ទួលស្វាយព្រៃ១ ខណ្ឌបឹងកេងកង",
+      "district": "Boeng Keng Kang",
+      "lat": 11.54485,
+      "lng": 104.91189,
+      "totalSpaces": 220,
+      "availableSpaces": 76,
+      "hourlyRate": 0.5,
+      "hourlyRateKhr": 2000,
+      "imageUrl": "/assets/images/modern_parking_facility_1793253326759.jpg",
+      "levels": [
+        "Ground Surface",
+        "Level 2 Covered"
+      ],
+      "features": [
+        "covered",
+        "security_24_7",
+        "cctv_ai"
+      ],
+      "operatorId": "op-the-point",
+      "operatingHours": "08:00 AM - 10:00 PM",
+      "contactPhone": "+855 23 881 245"
+    },
+    {
+      "id": "lot-k-mall",
+      "name": "K Mall",
+      "nameKh": "ផ្សារទំនើប ខេ ម៉ល (K Mall Veng Sreng)",
+      "category": "mall",
+      "address": "Veng Sreng Blvd, Sangkat Chom Chao I, Khan Pur Senchey",
+      "addressKh": "មហាវិថី វេងស្រេង សង្កាត់ចោមចៅ១ ខណ្ឌពោធិ៍សែនជ័យ",
+      "district": "Pur Senchey",
+      "lat": 11.53198,
+      "lng": 104.86704,
+      "totalSpaces": 320,
+      "availableSpaces": 145,
+      "hourlyRate": 0.35,
+      "hourlyRateKhr": 1500,
+      "imageUrl": "/assets/images/shopping_mall_parking_1793253327173.jpg",
+      "levels": [
+        "Basement 1",
+        "Surface Field"
+      ],
+      "features": [
+        "ev_charging",
+        "covered",
+        "security_24_7",
+        "cctv_ai"
+      ],
+      "operatorId": "op-urbanland",
+      "operatingHours": "08:30 AM - 10:00 PM",
+      "contactPhone": "+855 23 900 880"
+    },
+    {
+      "id": "lot-the-peak",
+      "name": "The Peak",
+      "nameKh": "អគារ ដឹភីក (The Peak Phnom Penh)",
+      "category": "mall",
+      "address": "Village 14, Samdach Hun Sen St, Sangkat Tonle Bassac, Khan Chamkarmon",
+      "addressKh": "ភូមិ១៤ ផ្លូវសម្តេច ហ៊ុន សែន សង្កាត់ទន្លេបាសាក់ ខណ្ឌចំការមន",
+      "district": "Chamkarmon",
+      "lat": 11.553,
+      "lng": 104.9385,
+      "totalSpaces": 420,
+      "availableSpaces": 160,
+      "hourlyRate": 0.75,
+      "hourlyRateKhr": 3000,
+      "imageUrl": "/assets/images/glass_tower_parking_1793253329398.jpg",
+      "levels": [
+        "Basement 1",
+        "Basement 2",
+        "Basement 3"
+      ],
+      "features": [
+        "valet",
+        "ev_charging",
+        "covered",
+        "security_24_7",
+        "cctv_ai"
+      ],
+      "operatorId": "op-the-peak",
+      "operatingHours": "24 Hours Open",
+      "contactPhone": "+855 23 928 888"
+    },
+    {
+      "id": "lot-aeon-mean-chey",
+      "name": "Aeon Mean Chey",
+      "nameKh": "ផ្សារទំនើប អ៊ីអន មានជ័យ (អ៊ីអន ៣)",
+      "category": "mall",
+      "address": "Samdach Techo Hun Sen Blvd (60m Road), Sangkat Chak Angre Krom, Khan Meanchey",
+      "addressKh": "មហាវិថី សម្តេចតេជោ ហ៊ុន សែន (ផ្លូវ ៦០ម៉ែត្រ) សង្កាត់ចាក់អង្រែក្រោម ខណ្ឌមានជ័យ",
+      "district": "Meanchey",
+      "lat": 11.48393,
+      "lng": 104.91812,
+      "totalSpaces": 850,
+      "availableSpaces": 420,
+      "hourlyRate": 0.5,
+      "hourlyRateKhr": 2000,
+      "imageUrl": "/assets/images/shopping_mall_parking_1793253327173.jpg",
+      "levels": [
+        "Surface Field Mega",
+        "Level B1",
+        "Level 2 Covered",
+        "Rooftop Solar"
+      ],
+      "features": [
+        "ev_charging",
+        "covered",
+        "security_24_7",
+        "cctv_ai",
+        "handicap"
+      ],
+      "operatorId": "op-aeon-group",
+      "operatingHours": "08:00 AM - 10:30 PM",
+      "contactPhone": "+855 23 922 888"
+    },
+    {
+      "id": "lot-chipmong-271",
+      "name": "Chipmong 271 Mega Mall",
+      "nameKh": "ផ្សារទំនើប ជីប ម៉ុង ២៧១ មេហ្គា ម៉ល",
+      "category": "mall",
+      "address": "Yothapol Khemarak Phoumin Blvd (St 271), Sangkat Chak Angrae Leu, Khan Meanchey",
+      "addressKh": "មហាវិថី យោធពលខេមរភូមិន្ទ (ផ្លូវ ២៧១) សង្កាត់ចាក់អង្រែលើ ខណ្ឌមានជ័យ",
+      "district": "Meanchey",
+      "lat": 11.52511,
+      "lng": 104.92379,
+      "totalSpaces": 600,
+      "availableSpaces": 275,
+      "hourlyRate": 0.5,
+      "hourlyRateKhr": 2000,
+      "imageUrl": "/assets/images/shopping_mall_parking_1793253327173.jpg",
+      "levels": [
+        "Basement B1",
+        "Basement B2",
+        "Level 1 Ground"
+      ],
+      "features": [
+        "ev_charging",
+        "covered",
+        "security_24_7",
+        "cctv_ai"
+      ],
+      "operatorId": "op-chipmong",
+      "operatingHours": "08:30 AM - 10:00 PM",
+      "contactPhone": "+855 23 999 271"
+    },
+    {
+      "id": "lot-chipmong-tower",
+      "name": "Chipmong Tower",
+      "nameKh": "អគារពាណិជ្ជកម្ម ជីប ម៉ុង ថៅវើរ (Chipmong Tower)",
+      "category": "office",
+      "address": "Russian Federation Blvd (near St 169), Sangkat Mittapheap, Khan 7 Makara",
+      "addressKh": "មហាវិថី សហព័ន្ធរុស្ស៊ី (ជិតផ្លូវ ១៦៩) សង្កាត់មិត្តភាព ខណ្ឌ ៧មករា",
+      "district": "7 Makara",
+      "lat": 11.57048,
+      "lng": 104.90274,
+      "totalSpaces": 380,
+      "availableSpaces": 110,
+      "hourlyRate": 1,
+      "hourlyRateKhr": 4000,
+      "imageUrl": "/assets/images/glass_tower_parking_1793253329398.jpg",
+      "levels": [
+        "Basement 1",
+        "Basement 2",
+        "Basement 3"
+      ],
+      "features": [
+        "covered",
+        "security_24_7",
+        "cctv_ai",
+        "ev_charging",
+        "valet"
+      ],
+      "operatorId": "op-chipmong",
+      "operatingHours": "24 Hours Open",
+      "contactPhone": "+855 23 999 169"
+    },
+    {
+      "id": "lot-techo-airport",
+      "name": "Techo International Airport",
+      "nameKh": "អាកាសយានដ្ឋានអន្តរជាតិតេជោ (Techo Airport Smart Parking)",
+      "category": "stadium",
+      "address": "Hun Sen Blvd South, Kandal Steung & Bati District",
+      "addressKh": "មហាវិថី សម្តេចតេជោ ហ៊ុន សែន ស្រុកកណ្តាលស្ទឹង និងស្រុកបាទី",
+      "district": "Kandal Steung",
+      "lat": 11.3596,
+      "lng": 104.9213,
+      "totalSpaces": 1200,
+      "availableSpaces": 650,
+      "hourlyRate": 1,
+      "hourlyRateKhr": 4000,
+      "imageUrl": "/assets/images/modern_parking_facility_1793253326759.jpg",
+      "levels": [
+        "Terminal 1 Multi-Deck",
+        "Surface Long-Stay Express",
+        "VIP Terminal"
+      ],
+      "features": [
+        "covered",
+        "security_24_7",
+        "cctv_ai",
+        "ev_charging",
+        "valet"
+      ],
+      "operatorId": "op-techo-airport-caic",
+      "operatingHours": "24 Hours Open",
+      "contactPhone": "+855 23 890 000"
+    },
+    {
+      "id": "lot-olympic",
+      "name": "National Olympic Stadium",
+      "nameKh": "ពហុកីឡដ្ឋានជាតិអូឡាំពិក",
+      "category": "stadium",
+      "address": "Charles de Gaulle Blvd (St 217), Sangkat Veal Vong, Khan 7 Makara",
+      "addressKh": "មហាវិថី ឆាល ដឺហ្គោល សង្កាត់វាលវង់ ខណ្ឌ ៧មករា",
+      "district": "7 Makara",
+      "lat": 11.5583,
+      "lng": 104.9119,
+      "totalSpaces": 520,
+      "availableSpaces": 310,
+      "hourlyRate": 0.35,
+      "hourlyRateKhr": 1500,
+      "imageUrl": "/assets/images/modern_parking_facility_1793253326759.jpg",
+      "levels": [
+        "Surface Field Bay A",
+        "Surface Field Bay B"
+      ],
+      "features": [
+        "security_24_7",
+        "cctv_ai"
+      ],
+      "operatorId": "op-olympic-mgmt",
+      "operatingHours": "05:00 AM - 10:00 PM",
+      "contactPhone": "+855 23 216 548"
+    },
+    {
+      "id": "lot-vattanac",
+      "name": "Vattanac Capital Tower",
+      "nameKh": "អគារ វឌ្ឍនៈ កាពីតូល",
+      "category": "office",
+      "address": "No. 66 Preah Monivong Blvd, Sangkat Wat Phnom, Khan Daun Penh",
+      "addressKh": "លេខ ៦៦ មហាវិថី ព្រះមុនីវង្ស សង្កាត់វត្តភ្នំ ខណ្ឌដូនពេញ",
+      "district": "Daun Penh",
+      "lat": 11.57349,
+      "lng": 104.91878,
+      "totalSpaces": 320,
+      "availableSpaces": 45,
+      "hourlyRate": 1.5,
+      "hourlyRateKhr": 6000,
+      "imageUrl": "/assets/images/glass_tower_parking_1793253329398.jpg",
+      "levels": [
+        "Basement 1",
+        "Basement 2",
+        "Basement 3"
+      ],
+      "features": [
+        "ev_charging",
+        "covered",
+        "security_24_7",
+        "cctv_ai",
+        "valet"
+      ],
+      "operatorId": "op-vattanac",
+      "isPromoted": true,
+      "operatingHours": "24 Hours Open",
+      "contactPhone": "+855 23 963 888",
+      "supportsEarlyAccess": true,
+      "earlyAccessMinutes": 15,
+      "premiumDiscountEligible": true,
+      "premiumDiscountPercent": 10
+    },
+    {
+      "id": "lot-calmette",
+      "name": "Calmette Hospital Smart Parking",
+      "nameKh": "ចំណតរថយន្តឆ្លាតវៃ មន្ទីរពេទ្យកាល់ម៉ែត",
+      "category": "hospital",
+      "address": "No. 3 Preah Monivong Blvd, Sangkat Srah Chak, Khan Daun Penh",
+      "addressKh": "លេខ ៣ មហាវិថី ព្រះមុនីវង្ស សង្កាត់ស្រះចក ខណ្ឌដូនពេញ",
+      "district": "Daun Penh",
+      "lat": 11.58132,
+      "lng": 104.91582,
+      "totalSpaces": 210,
+      "availableSpaces": 14,
+      "hourlyRate": 0.25,
+      "hourlyRateKhr": 1000,
+      "imageUrl": "/assets/images/modern_parking_facility_1793253326759.jpg",
+      "levels": [
+        "Level Ground",
+        "Level 1 Mezzanine"
+      ],
+      "features": [
+        "covered",
+        "security_24_7",
+        "handicap",
+        "cctv_ai"
+      ],
+      "operatorId": "op-calmette-health",
+      "operatingHours": "24 Hours Open",
+      "contactPhone": "+855 23 426 948"
+    },
+    {
+      "id": "lot-rupp",
+      "name": "Royal University of Phnom Penh (RUPP)",
+      "nameKh": "សាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ (RUPP)",
+      "category": "university",
+      "address": "Russian Federation Blvd, Sangkat Tuek L'ak I, Khan Tuol Kouk",
+      "addressKh": "មហាវិថី សហព័ន្ធរុស្ស៊ី សង្កាត់ទឹកល្អក់១ ខណ្ឌទួលគោក",
+      "district": "Tuol Kouk",
+      "lat": 11.569,
+      "lng": 104.8914,
+      "totalSpaces": 260,
+      "availableSpaces": 92,
+      "hourlyRate": 0.25,
+      "hourlyRateKhr": 1000,
+      "imageUrl": "/assets/images/modern_parking_facility_1793253326759.jpg",
+      "levels": [
+        "STEM Campus Lot",
+        "Main Gate Compound"
+      ],
+      "features": [
+        "covered",
+        "security_24_7",
+        "cctv_ai"
+      ],
+      "operatorId": "op-rupp",
+      "operatingHours": "06:30 AM - 09:00 PM",
+      "contactPhone": "+855 23 883 640"
+    },
+    {
+      "id": "lot-canadia",
+      "name": "Canadia Bank Financial Tower",
+      "nameKh": "អគារពាណិជ្ជកម្ម ធនាគារ កាណាឌីយ៉ា",
+      "category": "office",
+      "address": "No. 315 Preah Ang Duong St (St 110) corner Preah Monivong Blvd, Daun Penh",
+      "addressKh": "លេខ ៣១៥ ផ្លូវ ព្រះអង្គឌួង (១១០) កែង ព្រះមុនីវង្ស ខណ្ឌដូនពេញ",
+      "district": "Daun Penh",
+      "lat": 11.57196,
+      "lng": 104.91859,
+      "totalSpaces": 310,
+      "availableSpaces": 52,
+      "hourlyRate": 1,
+      "hourlyRateKhr": 4000,
+      "imageUrl": "/assets/images/glass_tower_parking_1793253329398.jpg",
+      "levels": [
+        "Underground B1",
+        "Underground B2"
+      ],
+      "features": [
+        "covered",
+        "ev_charging",
+        "security_24_7",
+        "cctv_ai",
+        "valet"
+      ],
+      "operatorId": "op-canadia",
+      "operatingHours": "24 Hours Open",
+      "contactPhone": "+855 23 868 222"
+    },
+    {
+      "id": "lot-wat-phnom-free",
+      "name": "Wat Phnom Public Free Parking Zone",
+      "nameKh": "ចំណតសាធារណៈឥតគិតថ្លៃ វត្តភ្នំ",
+      "category": "market",
+      "address": "Preah Norodom Blvd & St 96 (Wat Phnom Garden), Khan Daun Penh",
+      "addressKh": "មហាវិថី ព្រះនរោត្តម កែងផ្លូវ ៩៦ (សួនច្បារវត្តភ្នំ) ខណ្ឌដូនពេញ",
+      "district": "Daun Penh",
+      "lat": 11.5762,
+      "lng": 104.9228,
+      "totalSpaces": 60,
+      "availableSpaces": 42,
+      "hourlyRate": 0,
+      "hourlyRateKhr": 0,
+      "dailyRate": 0,
+      "dailyRateKhr": 0,
+      "isFreeParking": true,
+      "accessibleEntrance": true,
+      "imageUrl": "/assets/images/modern_parking_facility_1793253326759.jpg",
+      "levels": [
+        "Ground Zone A",
+        "Accessible Zone B"
+      ],
+      "features": [
+        "handicap",
+        "security_24_7",
+        "cctv_ai"
+      ],
+      "operatorId": "op-city-center",
+      "operatingHours": "05:30 AM - 10:00 PM",
+      "contactPhone": "+855 23 888 101",
+      "rating": 4.8
+    },
+    {
+      "id": "lot-olympic-free",
+      "name": "Olympic Stadium Public Free Lot",
+      "nameKh": "ចំណតឥតគិតថ្លៃ ពហុកីឡដ្ឋានអូឡាំពិក",
+      "category": "stadium",
+      "address": "Oknha Tep Phan St (St 182) East Gate, Khan 7 Makara",
+      "addressKh": "ផ្លូវ ឧកញ៉ា ទេពផន (១៨២) ច្រកខាងកើត ខណ្ឌ ៧មករា",
+      "district": "7 Makara",
+      "lat": 11.5582,
+      "lng": 104.9114,
+      "totalSpaces": 140,
+      "availableSpaces": 95,
+      "hourlyRate": 0,
+      "hourlyRateKhr": 0,
+      "dailyRate": 0,
+      "dailyRateKhr": 0,
+      "isFreeParking": true,
+      "accessibleEntrance": true,
+      "imageUrl": "/assets/images/modern_parking_facility_1793253326759.jpg",
+      "levels": [
+        "East Surface Lot",
+        "Wheelchair Priority Row"
+      ],
+      "features": [
+        "handicap",
+        "security_24_7",
+        "cctv_ai"
+      ],
+      "operatorId": "op-olympic-mgmt",
+      "operatingHours": "05:00 AM - 09:30 PM",
+      "contactPhone": "+855 23 888 202",
+      "rating": 4.7
+    },
+    {
+      "id": "lot-koh-pich-free",
+      "name": "Koh Pich Riverside Free Visitor Zone",
+      "nameKh": "ចំណតភ្ញៀវទេសចរឥតគិតថ្លៃ កោះពេជ្រ",
+      "category": "mall",
+      "address": "Koh Pich Promenade North, Sangkat Tonle Bassac, Khan Chamkarmon",
+      "addressKh": "ផ្លូវមាត់ទន្លេកោះពេជ្រ សង្កាត់ទន្លេបាសាក់ ខណ្ឌចំការមន",
+      "district": "Chamkarmon",
+      "lat": 11.5529,
+      "lng": 104.9412,
+      "totalSpaces": 90,
+      "availableSpaces": 68,
+      "hourlyRate": 0,
+      "hourlyRateKhr": 0,
+      "dailyRate": 0,
+      "dailyRateKhr": 0,
+      "isFreeParking": true,
+      "accessibleEntrance": true,
+      "imageUrl": "/assets/images/city_center_garage_1793253328222.jpg",
+      "levels": [
+        "Promenade Zone",
+        "Accessible Walkway"
+      ],
+      "features": [
+        "handicap",
+        "security_24_7",
+        "cctv_ai"
+      ],
+      "operatorId": "op-city-center",
+      "operatingHours": "24 Hours Open",
+      "contactPhone": "+855 23 888 303",
+      "rating": 4.8
+    },
+    {
+      "id": "lot-chroy-changvar-free",
+      "name": "Chroy Changvar River Park Free Lot",
+      "nameKh": "ចំណតសួនច្បារជ្រោយចង្វារ ឥតគិតថ្លៃ",
+      "category": "market",
+      "address": "Riverfront Park Blvd, Sangkat Chroy Changvar, Khan Chroy Changvar",
+      "addressKh": "មហាវិថីសួនច្បារជ្រោយចង្វារ ខណ្ឌជ្រោយចង្វារ",
+      "district": "Chroy Changvar",
+      "lat": 11.5844,
+      "lng": 104.9332,
+      "totalSpaces": 75,
+      "availableSpaces": 54,
+      "hourlyRate": 0,
+      "hourlyRateKhr": 0,
+      "dailyRate": 0,
+      "dailyRateKhr": 0,
+      "isFreeParking": true,
+      "accessibleEntrance": true,
+      "imageUrl": "/assets/images/modern_parking_facility_1793253326759.jpg",
+      "levels": [
+        "Riverfront Ground",
+        "Step-Free Entry Bay"
+      ],
+      "features": [
+        "handicap",
+        "security_24_7"
+      ],
+      "operatorId": "op-city-center",
+      "operatingHours": "05:00 AM - 11:00 PM",
+      "contactPhone": "+855 23 888 404",
+      "rating": 4.6
+    }
+  ],
+  "parkingSpaces": [
+    {
+      "id": "aeon1-b1-a12",
+      "lotId": "lot-aeon-1",
+      "spaceNumber": "A12",
+      "level": "Level B1",
+      "status": "available",
+      "size": "2.5 m x 5.0 m",
+      "type": "standard",
+      "pricePerHour": 0.5,
+      "imageUrl": "https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=500&q=80",
+      "aiConfidence": 0.98
+    },
+    {
+      "id": "aeon1-b1-a13",
+      "lotId": "lot-aeon-1",
+      "spaceNumber": "A13",
+      "level": "Level B1",
+      "status": "available",
+      "size": "2.5 m x 5.0 m",
+      "type": "standard",
+      "pricePerHour": 0.5,
+      "imageUrl": "https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=500&q=80",
+      "aiConfidence": 0.95
+    },
+    {
+      "id": "aeon1-b1-a14",
+      "lotId": "lot-aeon-1",
+      "spaceNumber": "A14",
+      "level": "Level B1",
+      "status": "occupied",
+      "size": "2.5 m x 5.0 m",
+      "type": "standard",
+      "pricePerHour": 0.5,
+      "imageUrl": "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=500&q=80",
+      "currentVehiclePlate": "2BL-8888 PP",
+      "occupiedSince": "10:15 AM",
+      "aiConfidence": 0.99
+    },
+    {
+      "id": "aeon1-b1-a15",
+      "lotId": "lot-aeon-1",
+      "spaceNumber": "A15",
+      "level": "Level B1",
+      "status": "available",
+      "size": "2.5 m x 5.0 m",
+      "type": "standard",
+      "pricePerHour": 0.5,
+      "imageUrl": "https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=500&q=80",
+      "aiConfidence": 0.96
+    },
+    {
+      "id": "aeon1-b1-ev01",
+      "lotId": "lot-aeon-1",
+      "spaceNumber": "EV-01",
+      "level": "Level B1",
+      "status": "available",
+      "size": "3.0 m x 5.5 m",
+      "type": "ev",
+      "pricePerHour": 1,
+      "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=500&q=80",
+      "aiConfidence": 0.99
+    },
+    {
+      "id": "aeon1-b1-ev02",
+      "lotId": "lot-aeon-1",
+      "spaceNumber": "EV-02",
+      "level": "Level B1",
+      "status": "occupied",
+      "size": "3.0 m x 5.5 m",
+      "type": "ev",
+      "pricePerHour": 1,
+      "imageUrl": "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=500&q=80",
+      "currentVehiclePlate": "2BQ-0099 PP (BYD Atto)",
+      "occupiedSince": "09:40 AM",
+      "aiConfidence": 0.97
+    },
+    {
+      "id": "aeon1-b1-dis01",
+      "lotId": "lot-aeon-1",
+      "spaceNumber": "HC-01",
+      "level": "Level B1",
+      "status": "available",
+      "size": "3.5 m x 5.5 m",
+      "type": "handicap",
+      "pricePerHour": 0.5,
+      "imageUrl": "https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=500&q=80",
+      "aiConfidence": 0.99
+    },
+    {
+      "id": "aeon1-b1-a16",
+      "lotId": "lot-aeon-1",
+      "spaceNumber": "A16",
+      "level": "Level B1",
+      "status": "occupied",
+      "size": "2.5 m x 5.0 m",
+      "type": "standard",
+      "pricePerHour": 0.5,
+      "imageUrl": "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=500&q=80",
+      "currentVehiclePlate": "2BF-1992 PP",
+      "occupiedSince": "11:05 AM",
+      "aiConfidence": 0.98
+    },
+    {
+      "id": "aeon1-b1-a17",
+      "lotId": "lot-aeon-1",
+      "spaceNumber": "A17",
+      "level": "Level B1",
+      "status": "reserved",
+      "size": "2.5 m x 5.0 m",
+      "type": "standard",
+      "pricePerHour": 0.5,
+      "imageUrl": "https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=500&q=80",
+      "currentVehiclePlate": "2AK-3456 PP",
+      "aiConfidence": 0.94
+    },
+    {
+      "id": "aeon1-b1-a18",
+      "lotId": "lot-aeon-1",
+      "spaceNumber": "A18",
+      "level": "Level B1",
+      "status": "available",
+      "size": "2.5 m x 5.0 m",
+      "type": "standard",
+      "pricePerHour": 0.5,
+      "imageUrl": "https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=500&q=80",
+      "aiConfidence": 0.97
+    },
+    {
+      "id": "aeon1-b2-b01",
+      "lotId": "lot-aeon-1",
+      "spaceNumber": "B01",
+      "level": "Level B2",
+      "status": "available",
+      "size": "2.5 m x 5.0 m",
+      "type": "standard",
+      "pricePerHour": 0.5,
+      "imageUrl": "https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=500&q=80",
+      "aiConfidence": 0.99
+    },
+    {
+      "id": "aeon1-b2-b02",
+      "lotId": "lot-aeon-1",
+      "spaceNumber": "B02",
+      "level": "Level B2",
+      "status": "occupied",
+      "size": "2.5 m x 5.0 m",
+      "type": "standard",
+      "pricePerHour": 0.5,
+      "imageUrl": "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=500&q=80",
+      "currentVehiclePlate": "2AX-7721 PP",
+      "occupiedSince": "10:48 AM",
+      "aiConfidence": 0.98
+    },
+    {
+      "id": "aeon1-b2-b03",
+      "lotId": "lot-aeon-1",
+      "spaceNumber": "B03",
+      "level": "Level B2",
+      "status": "available",
+      "size": "2.5 m x 5.0 m",
+      "type": "standard",
+      "pricePerHour": 0.5,
+      "imageUrl": "https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=500&q=80",
+      "aiConfidence": 0.95
+    },
+    {
+      "id": "vat-b1-v01",
+      "lotId": "lot-vattanac",
+      "spaceNumber": "VIP-01",
+      "level": "Basement 1",
+      "status": "available",
+      "size": "3.2 m x 6.0 m",
+      "type": "vip",
+      "pricePerHour": 2,
+      "imageUrl": "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=500&q=80",
+      "aiConfidence": 0.99
+    },
+    {
+      "id": "vat-b1-v02",
+      "lotId": "lot-vattanac",
+      "spaceNumber": "VIP-02",
+      "level": "Basement 1",
+      "status": "occupied",
+      "size": "3.2 m x 6.0 m",
+      "type": "vip",
+      "pricePerHour": 2,
+      "imageUrl": "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=500&q=80",
+      "currentVehiclePlate": "2BM-9999 PP (Lexus LX600)",
+      "occupiedSince": "08:30 AM",
+      "aiConfidence": 0.99
+    },
+    {
+      "id": "wpf-g1-01",
+      "lotId": "lot-wat-phnom-free",
+      "spaceNumber": "FREE-01",
+      "level": "Ground Zone A",
+      "status": "available",
+      "size": "2.6 m x 5.2 m",
+      "type": "standard",
+      "pricePerHour": 0,
+      "isFree": true,
+      "imageUrl": "/assets/images/modern_parking_facility_1793253326759.jpg",
+      "aiConfidence": 0.98
+    },
+    {
+      "id": "wpf-g1-02",
+      "lotId": "lot-wat-phnom-free",
+      "spaceNumber": "FREE-02",
+      "level": "Ground Zone A",
+      "status": "available",
+      "size": "2.6 m x 5.2 m",
+      "type": "standard",
+      "pricePerHour": 0,
+      "isFree": true,
+      "imageUrl": "/assets/images/modern_parking_facility_1793253326759.jpg",
+      "aiConfidence": 0.97
+    },
+    {
+      "id": "wpf-g1-03",
+      "lotId": "lot-wat-phnom-free",
+      "spaceNumber": "FREE-03",
+      "level": "Ground Zone A",
+      "status": "occupied",
+      "size": "2.6 m x 5.2 m",
+      "type": "standard",
+      "pricePerHour": 0,
+      "isFree": true,
+      "currentVehiclePlate": "2AX-4411 PP",
+      "occupiedSince": "09:15 AM",
+      "imageUrl": "/assets/images/modern_parking_facility_1793253326759.jpg",
+      "aiConfidence": 0.98
+    },
+    {
+      "id": "wpf-g1-04",
+      "lotId": "lot-wat-phnom-free",
+      "spaceNumber": "FREE-04",
+      "level": "Ground Zone A",
+      "status": "reserved",
+      "size": "2.6 m x 5.2 m",
+      "type": "standard",
+      "pricePerHour": 0,
+      "isFree": true,
+      "currentVehiclePlate": "2BK-2290 PP",
+      "imageUrl": "/assets/images/modern_parking_facility_1793253326759.jpg",
+      "aiConfidence": 0.96
+    },
+    {
+      "id": "wpf-hc-01",
+      "lotId": "lot-wat-phnom-free",
+      "spaceNumber": "ACC-01",
+      "level": "Accessible Zone B",
+      "status": "available",
+      "size": "3.6 m x 5.5 m",
+      "type": "handicap",
+      "pricePerHour": 0,
+      "isFree": true,
+      "imageUrl": "/assets/images/modern_parking_facility_1793253326759.jpg",
+      "aiConfidence": 0.99
+    },
+    {
+      "id": "wpf-hc-02",
+      "lotId": "lot-wat-phnom-free",
+      "spaceNumber": "ACC-02",
+      "level": "Accessible Zone B",
+      "status": "available",
+      "size": "3.6 m x 5.5 m",
+      "type": "handicap",
+      "pricePerHour": 0,
+      "isFree": true,
+      "imageUrl": "/assets/images/modern_parking_facility_1793253326759.jpg",
+      "aiConfidence": 0.99
+    },
+    {
+      "id": "olyf-01",
+      "lotId": "lot-olympic-free",
+      "spaceNumber": "OLY-F1",
+      "level": "East Surface Lot",
+      "status": "available",
+      "size": "2.6 m x 5.2 m",
+      "type": "standard",
+      "pricePerHour": 0,
+      "isFree": true,
+      "imageUrl": "/assets/images/modern_parking_facility_1793253326759.jpg",
+      "aiConfidence": 0.98
+    },
+    {
+      "id": "olyf-02",
+      "lotId": "lot-olympic-free",
+      "spaceNumber": "OLY-F2",
+      "level": "East Surface Lot",
+      "status": "occupied",
+      "size": "2.6 m x 5.2 m",
+      "type": "standard",
+      "pricePerHour": 0,
+      "isFree": true,
+      "currentVehiclePlate": "2BC-5501 PP",
+      "occupiedSince": "07:45 AM",
+      "imageUrl": "/assets/images/modern_parking_facility_1793253326759.jpg",
+      "aiConfidence": 0.97
+    },
+    {
+      "id": "olyf-03",
+      "lotId": "lot-olympic-free",
+      "spaceNumber": "OLY-F3",
+      "level": "East Surface Lot",
+      "status": "reserved",
+      "size": "2.6 m x 5.2 m",
+      "type": "standard",
+      "pricePerHour": 0,
+      "isFree": true,
+      "imageUrl": "/assets/images/modern_parking_facility_1793253326759.jpg",
+      "aiConfidence": 0.95
+    },
+    {
+      "id": "olyf-hc1",
+      "lotId": "lot-olympic-free",
+      "spaceNumber": "OLY-ACC1",
+      "level": "Wheelchair Priority Row",
+      "status": "available",
+      "size": "3.6 m x 5.5 m",
+      "type": "handicap",
+      "pricePerHour": 0,
+      "isFree": true,
+      "imageUrl": "/assets/images/modern_parking_facility_1793253326759.jpg",
+      "aiConfidence": 0.99
     }
   ]
 }

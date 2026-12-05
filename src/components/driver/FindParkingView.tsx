@@ -44,6 +44,8 @@ export const FindParkingView: React.FC<FindParkingViewProps> = ({
   const [category, setCategory] = useState<string>('all');
   const [maxPrice, setMaxPrice] = useState<number>(5);
   const [availableOnly, setAvailableOnly] = useState<boolean>(false);
+  const [freeOnly, setFreeOnly] = useState<boolean>(false);
+  const [accessibleOnly, setAccessibleOnly] = useState<boolean>(false);
   const [evOnly, setEvOnly] = useState<boolean>(false);
   const [coveredOnly, setCoveredOnly] = useState<boolean>(false);
   const [sortBy, setSortBy] = useState<'distance' | 'price_asc' | 'availability' | 'name'>('distance');
@@ -117,6 +119,14 @@ export const FindParkingView: React.FC<FindParkingViewProps> = ({
           return false;
         }
 
+        if (freeOnly && !lot.isFreeParking && lot.hourlyRate !== 0) {
+          return false;
+        }
+
+        if (accessibleOnly && !lot.accessibleEntrance && !lot.features.includes('handicap')) {
+          return false;
+        }
+
         if (evOnly && !lot.features.includes('ev_charging')) {
           return false;
         }
@@ -142,6 +152,8 @@ export const FindParkingView: React.FC<FindParkingViewProps> = ({
     category,
     maxPrice,
     availableOnly,
+    freeOnly,
+    accessibleOnly,
     evOnly,
     coveredOnly,
     sortBy
@@ -166,7 +178,7 @@ export const FindParkingView: React.FC<FindParkingViewProps> = ({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={lang === 'kh' ? 'ស្វែងរកតាមឈ្មោះ ឬខណ្ឌ...' : 'Search parking by name, street, or district...'}
-              className="w-full bg-slate-50 focus:bg-white border border-slate-200 focus:border-[#0D6B4E] rounded-xl pl-10 pr-8 py-2 text-xs sm:text-sm text-slate-900 outline-none transition font-medium"
+              className="w-full bg-slate-50 focus:bg-white border border-slate-200 focus:border-[#0284C7] rounded-xl pl-10 pr-8 py-2 text-xs sm:text-sm text-slate-900 outline-none transition font-medium"
             />
             {query && (
               <button
@@ -195,7 +207,7 @@ export const FindParkingView: React.FC<FindParkingViewProps> = ({
                 onClick={() => setCategory(cat.id)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
                   category === cat.id
-                    ? 'bg-[#0D6B4E] text-white shadow-xs'
+                    ? 'bg-[#0F2A4A] text-white shadow-xs'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
@@ -241,15 +253,35 @@ export const FindParkingView: React.FC<FindParkingViewProps> = ({
 
         {/* Secondary Filter & Sort Controls Row */}
         <div className="max-w-7xl mx-auto pt-2.5 mt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs font-medium text-slate-600">
-          <div className="flex items-center gap-4 flex-wrap">
+          <div className="flex items-center gap-3.5 flex-wrap">
+            <label className="flex items-center gap-1.5 cursor-pointer font-bold text-green-800 bg-green-50 px-2 py-1 rounded-lg border border-green-200">
+              <input
+                type="checkbox"
+                checked={freeOnly}
+                onChange={(e) => setFreeOnly(e.target.checked)}
+                className="rounded accent-[#16A34A]"
+              />
+              <span>{lang === 'kh' ? 'ឥតគិតថ្លៃ (FREE)' : 'Free Parking Only'}</span>
+            </label>
+
+            <label className="flex items-center gap-1.5 cursor-pointer font-bold text-[#0F2A4A] bg-sky-50 px-2 py-1 rounded-lg border border-sky-200">
+              <input
+                type="checkbox"
+                checked={accessibleOnly}
+                onChange={(e) => setAccessibleOnly(e.target.checked)}
+                className="rounded accent-[#0284C7]"
+              />
+              <span>{lang === 'kh' ? '♿ ងាយស្រួលដើរ' : '♿ Step-Free'}</span>
+            </label>
+
             <label className="flex items-center gap-1.5 cursor-pointer font-bold text-slate-700">
               <input
                 type="checkbox"
                 checked={availableOnly}
                 onChange={(e) => setAvailableOnly(e.target.checked)}
-                className="rounded accent-[#0D6B4E]"
+                className="rounded accent-[#0F2A4A]"
               />
-              <span>{lang === 'kh' ? 'កន្លែងទំនេរតែប៉ុណ្ណោះ' : 'Available Bays Only'}</span>
+              <span>{lang === 'kh' ? 'កន្លែងទំនេរតែប៉ុណ្ណោះ' : 'Available Only'}</span>
             </label>
 
             <label className="flex items-center gap-1.5 cursor-pointer font-bold text-slate-700">
@@ -257,9 +289,9 @@ export const FindParkingView: React.FC<FindParkingViewProps> = ({
                 type="checkbox"
                 checked={evOnly}
                 onChange={(e) => setEvOnly(e.target.checked)}
-                className="rounded accent-[#0D6B4E]"
+                className="rounded accent-[#0F2A4A]"
               />
-              <span>{lang === 'kh' ? 'សាកភ្លើង EV' : 'EV Charging'}</span>
+              <span>{lang === 'kh' ? 'សាកភ្លើង EV' : 'EV'}</span>
             </label>
 
             <label className="flex items-center gap-1.5 cursor-pointer font-bold text-slate-700">
@@ -267,7 +299,7 @@ export const FindParkingView: React.FC<FindParkingViewProps> = ({
                 type="checkbox"
                 checked={coveredOnly}
                 onChange={(e) => setCoveredOnly(e.target.checked)}
-                className="rounded accent-[#0D6B4E]"
+                className="rounded accent-[#0F2A4A]"
               />
               <span>{lang === 'kh' ? 'មានដំបូល' : 'Covered'}</span>
             </label>
@@ -276,15 +308,15 @@ export const FindParkingView: React.FC<FindParkingViewProps> = ({
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1.5">
               <span className="text-slate-400 font-bold">Max:</span>
-              <span className="font-mono text-[#0D6B4E] font-bold">{formatRate(maxPrice)}</span>
+              <span className="font-mono text-[#0F2A4A] font-bold">{formatRate(maxPrice)}</span>
               <input
                 type="range"
-                min="0.25"
+                min="0"
                 max="5.0"
                 step="0.25"
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(parseFloat(e.target.value))}
-                className="w-20 accent-[#0D6B4E] cursor-pointer"
+                className="w-20 accent-[#0284C7] cursor-pointer"
               />
             </div>
 
@@ -341,6 +373,8 @@ export const FindParkingView: React.FC<FindParkingViewProps> = ({
                   setCategory('all');
                   setMaxPrice(5);
                   setAvailableOnly(false);
+                  setFreeOnly(false);
+                  setAccessibleOnly(false);
                   setEvOnly(false);
                   setCoveredOnly(false);
                 }}

@@ -58,6 +58,9 @@ import {
   removeTelegramBinding,
   savePersistentParkingSession,
   getSubscriptionByUserId,
+  getPersistentParkingState,
+  updatePersistentSpaceStatus,
+  resetPersistentParkingDemoState,
   getFacilitySubscriptionRule,
   savePersistentUser,
   savePersistentDriver,
@@ -3300,6 +3303,66 @@ router.get('/maps/reverse-geocode', async (req: Request, res: Response) => {
   } catch (err: any) {
     res.status(502).json({ error: err?.message || 'Reverse geocoding request failed' });
   }
+});
+
+// ==========================================
+// PERSISTENT PARKING LOTS & SPACES ENDPOINTS
+// ==========================================
+
+router.get('/parking/state', (_req: Request, res: Response) => {
+  const state = getPersistentParkingState();
+  res.json({
+    ...state,
+    source: 'backend_persisted',
+  });
+});
+
+router.post('/parking/spaces/:spaceId/status', (req: Request, res: Response) => {
+  const { spaceId } = req.params;
+  const { status, vehiclePlate, fallbackSpace } = req.body || {};
+
+  if (!['available', 'occupied', 'reserved'].includes(status)) {
+    res.status(400).json({ error: 'Invalid status. Must be available, occupied, or reserved.' });
+    return;
+  }
+
+  const result = updatePersistentSpaceStatus(spaceId, status, vehiclePlate, fallbackSpace);
+  if (!result.space) {
+    res.status(404).json({ error: 'Parking space not found.' });
+    return;
+  }
+
+  res.json({
+    success: true,
+    ...result,
+  });
+});
+
+router.post('/parking/select-space', (req: Request, res: Response) => {
+  const { spaceId, vehiclePlate, fallbackSpace } = req.body || {};
+  if (!spaceId) {
+    res.status(400).json({ error: 'spaceId is required' });
+    return;
+  }
+
+  const result = updatePersistentSpaceStatus(spaceId, 'reserved', vehiclePlate || 'WALK-IN', fallbackSpace);
+  if (!result.space) {
+    res.status(404).json({ error: 'Parking space not found.' });
+    return;
+  }
+
+  res.json({
+    success: true,
+    ...result,
+  });
+});
+
+router.post('/parking/reset-demo', (_req: Request, res: Response) => {
+  const state = resetPersistentParkingDemoState();
+  res.json({
+    success: true,
+    ...state,
+  });
 });
 
 // Catch-all for unmatched /api/* routes so they never fall through to Vite proxy or SPA HTML

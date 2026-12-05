@@ -4,6 +4,7 @@
 export type AppRoute =
   | '/'
   | '/parking'
+  | '/navigation'
   | '/bookings'
   | '/pass'
   | '/login'
@@ -26,6 +27,10 @@ export function normalizePath(path: string): AppRoute {
     case '/search':
     case '/map':
       return '/parking';
+    case '/navigation':
+    case '/navigate':
+    case '/directions':
+      return '/navigation';
     case '/bookings':
     case '/my-bookings':
     case '/reservations':
@@ -69,14 +74,7 @@ export function normalizePath(path: string): AppRoute {
 
 export function getCurrentRoute(): AppRoute {
   if (typeof window === 'undefined') return '/';
-  const path = normalizePath(window.location.pathname);
-  const hasUser = !!localStorage.getItem('spc_auth_user');
-  const isGuest = sessionStorage.getItem('spc_guest_browsing') === 'true';
-  // On first viewing of website without an active session or explicit guest browsing, show login/register panel
-  if (!hasUser && !isGuest && (path === '/' || path === '/dashboard')) {
-    return '/login';
-  }
-  return path;
+  return normalizePath(window.location.pathname);
 }
 
 export function navigateTo(path: string, replace = false): void {

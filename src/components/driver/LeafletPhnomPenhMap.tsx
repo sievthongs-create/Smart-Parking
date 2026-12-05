@@ -356,7 +356,7 @@ export const LeafletPhnomPenhMap: React.FC<LeafletPhnomPenhMapProps> = ({
         const latLngs: [number, number][] = route.pathCoordinates.map((pt) => [pt.lat, pt.lng]);
 
         const poly = L.polyline(latLngs, {
-          color: route.color || '#0D6B4E',
+          color: route.color || '#0284C7',
           weight,
           opacity,
           dashArray: route.isStraightLineEstimate ? '8 8' : undefined
@@ -381,7 +381,7 @@ export const LeafletPhnomPenhMap: React.FC<LeafletPhnomPenhMapProps> = ({
     if (tripRoute && tripRoute.pathCoordinates && tripRoute.pathCoordinates.length > 0) {
       const latLngs: [number, number][] = tripRoute.pathCoordinates.map((p) => [p.lat, p.lng]);
       L.polyline(latLngs, {
-        color: '#0D6B4E',
+        color: '#0284C7',
         weight: tripRoute.isStraightLineEstimate ? 4 : 6,
         opacity: 0.92,
         dashArray: tripRoute.isStraightLineEstimate ? '8 8' : undefined
@@ -568,24 +568,36 @@ export const LeafletPhnomPenhMap: React.FC<LeafletPhnomPenhMapProps> = ({
       const isSelected = selectedLot?.id === lot.id;
       const isFull = lot.availableSpaces <= 0;
       const isLimited = lot.availableSpaces > 0 && lot.availableSpaces < lot.totalSpaces * 0.25;
-      const bgColor = isFull ? '#DC2626' : isLimited ? '#D97706' : '#2A613B';
-      const badgeText = isFull ? 'FULL' : `${lot.availableSpaces} Free`;
+      const isFreeLot = lot.isFreeParking || lot.hourlyRate === 0;
+      const bgColor = isFull ? '#DC2626' : isLimited ? '#F97316' : '#16A34A';
+      const badgeText = isFull
+        ? 'Full (0)'
+        : isFreeLot
+        ? `FREE · ${lot.availableSpaces}`
+        : `${lot.availableSpaces} Free`;
+      const compactLabel = isFull
+        ? '0 Free'
+        : isFreeLot
+        ? `FREE · ${lot.availableSpaces}`
+        : `${lot.availableSpaces} Free`;
 
       let html = '';
       if (variant === 'compact') {
         const pillClasses = isSelected
-          ? 'bg-[#0D6B4E] text-white border-white ring-2 ring-[#0D6B4E]/40 scale-110'
-          : 'bg-white text-[#0D6B4E] border-[#0D6B4E]/30 hover:bg-emerald-50';
-        const arrowBg = isSelected ? '#0D6B4E' : '#FFFFFF';
+          ? 'bg-[#0F2A4A] text-white border-white ring-2 ring-sky-400/50 scale-110'
+          : isFreeLot
+          ? 'bg-[#16A34A] text-white border-white hover:bg-green-700'
+          : 'bg-white text-[#0F2A4A] border-[#0F2A4A]/30 hover:bg-sky-50';
+        const arrowBg = isSelected ? '#0F2A4A' : isFreeLot ? '#16A34A' : '#FFFFFF';
         html = `<div style="transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;cursor:pointer;">
                   <div class="px-3 py-1 rounded-full text-xs font-black shadow-lg flex items-center gap-0.5 border whitespace-nowrap ${pillClasses}">
-                    <span>$${lot.hourlyRate.toFixed(1)}</span>
+                    <span>${isFreeLot ? 'FREE' : `${lot.availableSpaces} Free`}</span>
                   </div>
                   <div class="w-2 h-2 rotate-45 -mt-1 shadow-xs" style="background-color:${arrowBg};"></div>
                 </div>`;
       } else if (isSelected) {
         html = `<div style="transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;cursor:pointer;">
-                  <div class="px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-black text-white shadow-2xl flex items-center gap-2 border-2 border-white ring-4 ring-emerald-400/60" style="background-color:${bgColor};">
+                  <div class="px-3 py-1.5 rounded-2xl text-xs font-black text-white shadow-2xl flex items-center gap-1.5 border-2 border-white ring-4 ring-sky-400/70" style="background-color:${bgColor};">
                     <div class="w-5 h-5 rounded-lg bg-white/20 flex items-center justify-center font-mono font-black text-xs">P</div>
                     <span class="tabular-nums tracking-tight whitespace-nowrap">${escapeHtml(badgeText)}</span>
                     <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
@@ -594,7 +606,7 @@ export const LeafletPhnomPenhMap: React.FC<LeafletPhnomPenhMapProps> = ({
                 </div>`;
       } else if (internalZoom >= 14.5) {
         html = `<div style="transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;cursor:pointer;">
-                  <div class="px-2.5 py-1.5 rounded-2xl text-xs font-black text-white shadow-xl flex items-center gap-1.5 border-2 border-white" style="background-color:${bgColor};">
+                  <div class="px-2.5 py-1 rounded-2xl text-[11px] font-black text-white shadow-xl flex items-center gap-1.5 border-2 border-white" style="background-color:${bgColor};">
                     <div class="w-4 h-4 rounded bg-white/20 flex items-center justify-center font-mono font-black text-[10px]">P</div>
                     <span class="tabular-nums tracking-tight whitespace-nowrap">${escapeHtml(badgeText)}</span>
                   </div>
@@ -602,9 +614,9 @@ export const LeafletPhnomPenhMap: React.FC<LeafletPhnomPenhMapProps> = ({
                 </div>`;
       } else if (internalZoom >= 13) {
         html = `<div style="transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;cursor:pointer;">
-                  <div class="px-2 py-1 rounded-xl text-[11px] font-black text-white shadow-md flex items-center gap-1 border-2 border-white" style="background-color:${bgColor};">
-                    <span class="font-mono text-[10px] opacity-90">P</span>
-                    <span class="tabular-nums tracking-tight whitespace-nowrap">${isFull ? '0' : lot.availableSpaces}</span>
+                  <div class="px-2 py-0.5 rounded-xl text-[10px] font-black text-white shadow-md flex items-center gap-1 border-2 border-white" style="background-color:${bgColor};">
+                    <span class="font-mono text-[9px] opacity-90">P</span>
+                    <span class="tabular-nums tracking-tight whitespace-nowrap">${escapeHtml(compactLabel)}</span>
                   </div>
                   <div class="w-2.5 h-2.5 rotate-45 -mt-1 shadow-sm border-r border-b border-white" style="background-color:${bgColor};"></div>
                 </div>`;

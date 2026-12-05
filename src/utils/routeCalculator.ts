@@ -5,16 +5,25 @@ import {
   TripRoute,
   RouteStep,
   AlternativeRoute,
-  MultiRouteTrip
+  MultiRouteTrip,
+  TransportModeEstimate
 } from '../types';
 import { calculateDistanceMeters } from '../data/landmarksData';
 
 // Palette for alternative routes on Google Map and UI cards
 export const ROUTE_COLORS = {
-  route1: '#0D6B4E', // ParkEase Signature Emerald
-  route2: '#2563EB', // Royal Blue
-  route3: '#7C3AED'  // Violet Purple
+  route1: '#0284C7', // Smart Parking Sky Blue
+  route2: '#0F2A4A', // Smart Parking Navy Blue
+  route3: '#16A34A'  // Available Green
 };
+
+export function formatDistanceSmart(distanceMeters: number): string {
+  const safeMeters = Math.max(0, Math.round(distanceMeters));
+  if (safeMeters < 1000) {
+    return `${safeMeters} m`;
+  }
+  return `${(safeMeters / 1000).toFixed(1)} km`;
+}
 
 /**
  * Format timestamp into human-readable 12-hour ETA (e.g. "10:42 AM")
@@ -53,6 +62,7 @@ export async function calculateAlternativeRoutes(
         if (routesLib?.Route?.computeRoutes) {
           let gTravelMode = 'DRIVING';
           if (travelMode === 'WALKING') gTravelMode = 'WALKING';
+          else if (travelMode === 'BICYCLING') gTravelMode = 'BICYCLING';
           else if (travelMode === 'TRANSIT') gTravelMode = 'TRANSIT';
           else if (travelMode === 'TWO_WHEELER') gTravelMode = 'TWO_WHEELER';
 
@@ -89,6 +99,9 @@ export async function calculateAlternativeRoutes(
             if (gTravelMode === 'TWO_WHEELER') {
               response = await routesLib.Route.computeRoutes(buildRequest('DRIVING'));
               gTravelMode = 'DRIVING';
+            } else if (gTravelMode === 'BICYCLING') {
+              response = await routesLib.Route.computeRoutes(buildRequest('WALKING'));
+              gTravelMode = 'WALKING';
             } else {
               throw computeErr;
             }
@@ -129,6 +142,7 @@ export async function calculateAlternativeRoutes(
 
         let gTravelMode = maps.TravelMode.DRIVING;
         if (travelMode === 'WALKING') gTravelMode = maps.TravelMode.WALKING;
+        if (travelMode === 'BICYCLING') gTravelMode = maps.TravelMode.BICYCLING || maps.TravelMode.WALKING;
         if (travelMode === 'TRANSIT') gTravelMode = maps.TravelMode.TRANSIT;
         if (travelMode === 'TWO_WHEELER') {
           gTravelMode = maps.TravelMode.TWO_WHEELER || maps.TravelMode.DRIVING;
@@ -539,14 +553,15 @@ function createStraightLineFallback(
   errorMessage?: string
 ): MultiRouteTrip {
   const straightDistMeters = calculateDistanceMeters(origin.lat, origin.lng, destination.lat, destination.lng);
-  const straightDistKm = Number((straightDistMeters / 1000).toFixed(1));
+  const straightDistKm = Number((straightDistMeters / 1000).toFixed(2));
 
-  let avgSpeedKmh = 25;
-  if (travelMode === 'TWO_WHEELER') avgSpeedKmh = 30;
-  else if (travelMode === 'WALKING') avgSpeedKmh = 4.5;
+  let avgSpeedKmh = 22;
+  if (travelMode === 'TWO_WHEELER') avgSpeedKmh = 28;
+  else if (travelMode === 'BICYCLING') avgSpeedKmh = 15;
+  else if (travelMode === 'WALKING') avgSpeedKmh = 4.8;
   else if (travelMode === 'TRANSIT') avgSpeedKmh = 18;
 
-  const estMinutes = Math.max(2, Math.round((straightDistKm / avgSpeedKmh) * 60));
+  const estMinutes = Math.max(1, Math.round((straightDistMeters / 1000 / avgSpeedKmh) * 60));
 
   if (status === 'zero_results') {
     return {
@@ -563,12 +578,14 @@ function createStraightLineFallback(
     };
   }
 
+  const smartDistanceLabel = formatDistanceSmart(straightDistMeters);
+
   const straightLineRoute: AlternativeRoute = {
     id: 'straight-line-estimate',
     name: 'Straight-Line Distance Estimate',
     summary: 'Direct trajectory (Road navigation unavailable)',
-    distanceKm: straightDistKm,
-    distanceText: `${straightDistKm} km (Direct)`,
+    distanceKm: Number((straightDistMeters / 1000).toFixed(1)),
+    distanceText: `${smartDistanceLabel} (Direct)`,
     durationMins: estMinutes,
     durationText: `~${estMinutes} mins (Estimated)`,
     delayMins: 0,
@@ -581,10 +598,16 @@ function createStraightLineFallback(
     ],
     steps: [
       {
-        instruction: `Straight-line distance to ${destination.name}. Road navigation unavailable.`,
-        instructionKh: `ចម្ងាយបន្ទាត់ត្រង់ទៅកាន់ ${destination.nameKh || destination.name}។ មិនមានទិន្នន័យផ្លូវថ្នល់។`,
-        distance: `${straightDistKm} km`,
+        instruction: `Straight-line distance (${smartDistanceLabel}) to ${destination.name}. Road navigation unavailable.`,
+        instructionKh: `ចម្ងាយបន្ទាត់ត្រង់ (${smartDistanceLabel}) ទៅកាន់ ${destination.nameKh || destination.name}។`,
+        distance: smartDistanceLabel,
         icon: 'straight'
+      },
+      {
+        instruction: `Arrive at ${destination.name}`,
+        instructionKh: `មកដល់ទីតាំង ${destination.nameKh || destination.name}`,
+        distance: '0 m',
+        icon: 'arrive'
       }
     ],
     tollsEstimated: 'No road data',
@@ -682,3 +705,173 @@ export async function calculateTripRoute(
     isStraightLineEstimate: only.isStraightLineEstimate
   };
 }
+
+/**
+ * Computes consistent 4-mode transportation estimates (Walking, Motorcycle, Car, Bicycle)
+ * between the user's current position and the selected parking location.
+ * Uses real-world road/sidewalk multipliers when Google Maps Directions is offline.
+ */
+export function calculateFourModeEstimates(
+  origin: { lat: number; lng: number },
+  destination: { lat: number; lng: number },
+  accessibilityPriority: boolean = false
+): TransportModeEstimate[] {
+  const straightMeters = calculateDistanceMeters(origin.lat, origin.lng, destination.lat, destination.lng);
+  const roadMeters = Math.round(straightMeters * 1.24);
+  const walkMeters = Math.round(straightMeters * (accessibilityPriority ? 1.18 : 1.15));
+
+  const specs: Array<{
+    mode: TransportModeEstimate['mode'];
+    labelEn: string;
+    labelKh: string;
+    meters: number;
+    speedKmh: number;
+    accessibleNoteEn?: string;
+    accessibleNoteKh?: string;
+  }> = [
+    {
+      mode: 'WALKING',
+      labelEn: 'Walking',
+      labelKh: 'ដើរ',
+      meters: walkMeters,
+      speedKmh: accessibilityPriority ? 3.8 : 4.8,
+      accessibleNoteEn: accessibilityPriority ? 'Step-free sidewalk & ramp priority enabled' : undefined,
+      accessibleNoteKh: accessibilityPriority ? 'ផ្តល់អាទិភាពផ្លូវដើររាបស្មើ និងគ្មានកាំជណ្តើរ' : undefined,
+    },
+    {
+      mode: 'TWO_WHEELER',
+      labelEn: 'Motorcycle',
+      labelKh: 'ម៉ូតូ',
+      meters: roadMeters,
+      speedKmh: 28,
+    },
+    {
+      mode: 'DRIVING',
+      labelEn: 'Car',
+      labelKh: 'រថយន្ត',
+      meters: roadMeters,
+      speedKmh: 22,
+    },
+    {
+      mode: 'BICYCLING',
+      labelEn: 'Bicycle',
+      labelKh: 'កង់',
+      meters: Math.round(straightMeters * 1.18),
+      speedKmh: 15,
+    },
+  ];
+
+  return specs.map((spec) => {
+    const km = Number((spec.meters / 1000).toFixed(2));
+    const mins = Math.max(1, Math.round((spec.meters / 1000 / spec.speedKmh) * 60));
+    return {
+      mode: spec.mode,
+      labelEn: spec.labelEn,
+      labelKh: spec.labelKh,
+      distanceMeters: spec.meters,
+      distanceKm: km,
+      distanceText: formatDistanceSmart(spec.meters),
+      durationMins: mins,
+      durationText: `${mins} min`,
+      eta: formatETA(mins),
+      isLiveApi: false,
+      accessibleNoteEn: spec.accessibleNoteEn,
+      accessibleNoteKh: spec.accessibleNoteKh,
+    };
+  });
+}
+
+export interface RouteCongestionInfo {
+  hasCongestion: boolean | null;
+  level: 'clear' | 'moderate' | 'heavy' | 'unavailable';
+  label: string;
+  shortLabel: string;
+  detail: string;
+}
+
+/**
+ * Formats whether a guided route currently has traffic congestion or not,
+ * using only real traffic-aware API fields or non-motorized path rules.
+ */
+export function getRouteCongestionInfo(
+  route: Pick<AlternativeRoute, 'trafficStatus' | 'delayMins' | 'isTrafficAware' | 'isStraightLineEstimate'> | Pick<TripRoute, 'trafficStatus' | 'isStraightLineEstimate'> | null | undefined,
+  travelMode: TravelModeType = 'DRIVING',
+  lang: 'en' | 'kh' = 'en'
+): RouteCongestionInfo {
+  if (!route || route.isStraightLineEstimate) {
+    return {
+      hasCongestion: null,
+      level: 'unavailable',
+      label: lang === 'kh' ? 'មិនមានទិន្នន័យកកស្ទះ (ប៉ាន់ស្មាន)' : 'Traffic N/A (Est. Route)',
+      shortLabel: lang === 'kh' ? 'ប៉ាន់ស្មាន' : 'Est. Only',
+      detail: lang === 'kh'
+        ? 'ផ្លូវប៉ាន់ស្មានបណ្តោះអាសន្ន — មិនទាន់មានទិន្នន័យស្ទះចរាចរណ៍ជាក់ស្តែង'
+        : 'Straight-line estimate — live road congestion data unavailable'
+    };
+  }
+
+  // Walking & cycling paths are not subject to motor-vehicle road congestion
+  if (travelMode === 'WALKING' || travelMode === 'BICYCLING') {
+    return {
+      hasCongestion: false,
+      level: 'clear',
+      label: lang === 'kh' ? 'គ្មានការកកស្ទះចរាចរណ៍' : 'No Congestion',
+      shortLabel: lang === 'kh' ? 'មិនស្ទះ' : 'No congestion',
+      detail: lang === 'kh'
+        ? 'ផ្លូវសម្រាប់ថ្មើរជើង/កង់ មិនរងផលប៉ះពាល់ពីការកកស្ទះឡាន'
+        : 'Pedestrian/cycle corridor — unaffected by vehicle traffic'
+    };
+  }
+
+  const isTrafficAware = 'isTrafficAware' in route ? route.isTrafficAware : true;
+  const delayMins = 'delayMins' in route ? (route.delayMins || 0) : 0;
+
+  if (!isTrafficAware) {
+    return {
+      hasCongestion: false,
+      level: 'clear',
+      label: lang === 'kh' ? 'គ្មានការកកស្ទះរាយការណ៍' : 'No Congestion Reported',
+      shortLabel: lang === 'kh' ? 'មិនស្ទះ' : 'No congestion',
+      detail: lang === 'kh'
+        ? 'មិនមានសេចក្តីរាយការណ៍កកស្ទះលើផ្លូវនេះទេ'
+        : 'Normal road flow with no congestion delay reported'
+    };
+  }
+
+  if (route.trafficStatus === 'heavy') {
+    const minsText = delayMins > 0 ? ` (+${delayMins}${lang === 'kh' ? 'ន' : 'm'})` : '';
+    return {
+      hasCongestion: true,
+      level: 'heavy',
+      label: lang === 'kh' ? `មានការកកស្ទះខ្លាំង${minsText}` : `Has Congestion${minsText}`,
+      shortLabel: lang === 'kh' ? `ស្ទះខ្លាំង${minsText}` : `Heavy${minsText}`,
+      detail: lang === 'kh'
+        ? `ផ្លូវនេះមានការកកស្ទះចរាចរណ៍ខ្លាំង (យឺតប្រហែល ${delayMins || 4} នាទី)`
+        : `Traffic congestion detected on this route (+${delayMins || 4} min delay)`
+    };
+  }
+
+  if (route.trafficStatus === 'moderate') {
+    const minsText = delayMins > 0 ? ` (+${delayMins}${lang === 'kh' ? 'ន' : 'm'})` : '';
+    return {
+      hasCongestion: true,
+      level: 'moderate',
+      label: lang === 'kh' ? `ស្ទះចរាចរណ៍មធ្យម${minsText}` : `Moderate Congestion${minsText}`,
+      shortLabel: lang === 'kh' ? `ស្ទះមធ្យម${minsText}` : `Moderate${minsText}`,
+      detail: lang === 'kh'
+        ? `មានការកកស្ទះមធ្យមលើផ្លូវនេះ (យឺតប្រហែល ${delayMins || 1} នាទី)`
+        : `Moderate road congestion along this route (+${delayMins || 1} min delay)`
+    };
+  }
+
+  return {
+    hasCongestion: false,
+    level: 'clear',
+    label: lang === 'kh' ? 'គ្មានការកកស្ទះ (ផ្លូវស្រឡះ)' : 'No Congestion (Clear)',
+    shortLabel: lang === 'kh' ? 'មិនស្ទះ' : 'No congestion',
+    detail: lang === 'kh'
+      ? 'ផ្លូវស្រឡះល្អ គ្មានការកកស្ទះចរាចរណ៍'
+      : 'Clear traffic flow — no congestion on this guided route'
+  };
+}
+

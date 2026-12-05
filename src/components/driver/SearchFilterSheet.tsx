@@ -7,6 +7,8 @@ export interface FilterOptions {
   valetParkingOnly: boolean;
   evChargingOnly: boolean;
   coveredOnly: boolean;
+  freeOnly?: boolean;
+  accessibleOnly?: boolean;
 }
 
 interface SearchFilterSheetProps {
@@ -56,7 +58,9 @@ export const SearchFilterSheet: React.FC<SearchFilterSheetProps> = ({
       maxDistance: 15,
       valetParkingOnly: false,
       evChargingOnly: false,
-      coveredOnly: false
+      coveredOnly: false,
+      freeOnly: false,
+      accessibleOnly: false
     };
     setLocalFilters(defaultF);
     setLocalCategory('all');
@@ -75,7 +79,7 @@ export const SearchFilterSheet: React.FC<SearchFilterSheetProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
           <div className="flex items-center gap-2">
-            <SlidersHorizontal className="w-4 h-4 text-[#0D6B4E]" />
+            <SlidersHorizontal className="w-4 h-4 text-[#0284C7]" />
             <h3 className="text-base font-black text-slate-900">Search & Parking Filters</h3>
           </div>
           <button
@@ -98,8 +102,8 @@ export const SearchFilterSheet: React.FC<SearchFilterSheetProps> = ({
                   type="button"
                   onClick={() => setLocalCategory(cat.id)}
                   className={`py-2 px-2 rounded-xl text-xs font-bold transition text-center cursor-pointer border ${
-                    isSelected
-                      ? 'bg-[#0D6B4E] text-white border-[#0D6B4E] shadow-xs'
+                      isSelected
+                      ? 'bg-[#0F2A4A] text-white border-[#0F2A4A] shadow-xs'
                       : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                   }`}
                 >
@@ -127,7 +131,7 @@ export const SearchFilterSheet: React.FC<SearchFilterSheetProps> = ({
                   onClick={() => setLocalFilters((prev) => ({ ...prev, sortBy: option.id }))}
                   className={`py-2 px-2 rounded-xl text-xs font-bold transition text-center cursor-pointer border ${
                     isSelected
-                      ? 'bg-[#0D6B4E] text-white border-[#0D6B4E] shadow-xs'
+                      ? 'bg-[#0F2A4A] text-white border-[#0F2A4A] shadow-xs'
                       : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                   }`}
                 >
@@ -142,7 +146,7 @@ export const SearchFilterSheet: React.FC<SearchFilterSheetProps> = ({
         <div className="space-y-2 pt-1">
           <div className="flex items-center justify-between">
             <label className="text-xs font-bold text-slate-800">Max Distance</label>
-            <span className="text-xs font-bold text-[#0D6B4E] bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+            <span className="text-xs font-bold text-[#0F2A4A] bg-sky-50 px-2.5 py-0.5 rounded-full border border-sky-200">
               Up to {localFilters.maxDistance} km
             </span>
           </div>
@@ -156,7 +160,7 @@ export const SearchFilterSheet: React.FC<SearchFilterSheetProps> = ({
             onChange={(e) =>
               setLocalFilters((prev) => ({ ...prev, maxDistance: parseInt(e.target.value) }))
             }
-            className="w-full accent-[#0D6B4E] cursor-pointer"
+            className="w-full accent-[#0284C7] cursor-pointer"
           />
           <div className="flex justify-between text-[10px] text-slate-400 font-medium">
             <span>1 km</span>
@@ -165,8 +169,54 @@ export const SearchFilterSheet: React.FC<SearchFilterSheetProps> = ({
           </div>
         </div>
 
-        {/* 4. Amenities & Valet Parking Toggle */}
+        {/* 4. Amenities, Free & Accessible Parking Toggles */}
         <div className="space-y-2 pt-1">
+          {/* Free Public Parking Toggle */}
+          <div className="flex items-center justify-between p-2.5 rounded-xl bg-green-50/70 border border-green-200">
+            <div>
+              <p className="text-xs font-bold text-green-950">Free Public Parking ($0.00)</p>
+              <p className="text-[10px] text-green-700">Show only free municipal &amp; community lots</p>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                setLocalFilters((prev) => ({ ...prev, freeOnly: !prev.freeOnly }))
+              }
+              className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer p-0.5 ${
+                localFilters.freeOnly ? 'bg-[#16A34A]' : 'bg-slate-300'
+              }`}
+            >
+              <div
+                className={`w-5 h-5 rounded-full bg-white transition-transform ${
+                  localFilters.freeOnly ? 'translate-x-5' : 'translate-x-0'
+                }`}
+              />
+            </button>
+          </div>
+
+          {/* Accessible / Step-Free Toggle */}
+          <div className="flex items-center justify-between p-2.5 rounded-xl bg-sky-50/70 border border-sky-200">
+            <div>
+              <p className="text-xs font-bold text-[#0F2A4A]">♿ Accessible / Step-Free</p>
+              <p className="text-[10px] text-slate-600">Prioritize step-free entrances &amp; wide bays</p>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                setLocalFilters((prev) => ({ ...prev, accessibleOnly: !prev.accessibleOnly }))
+              }
+              className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer p-0.5 ${
+                localFilters.accessibleOnly ? 'bg-[#0284C7]' : 'bg-slate-300'
+              }`}
+            >
+              <div
+                className={`w-5 h-5 rounded-full bg-white transition-transform ${
+                  localFilters.accessibleOnly ? 'translate-x-5' : 'translate-x-0'
+                }`}
+              />
+            </button>
+          </div>
+
           {/* Valet Parking Toggle */}
           <div className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200">
             <div>
@@ -179,7 +229,7 @@ export const SearchFilterSheet: React.FC<SearchFilterSheetProps> = ({
                 setLocalFilters((prev) => ({ ...prev, valetParkingOnly: !prev.valetParkingOnly }))
               }
               className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer p-0.5 ${
-                localFilters.valetParkingOnly ? 'bg-[#0D6B4E]' : 'bg-slate-300'
+                localFilters.valetParkingOnly ? 'bg-[#0F2A4A]' : 'bg-slate-300'
               }`}
             >
               <div
@@ -202,7 +252,7 @@ export const SearchFilterSheet: React.FC<SearchFilterSheetProps> = ({
                 setLocalFilters((prev) => ({ ...prev, evChargingOnly: !prev.evChargingOnly }))
               }
               className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer p-0.5 ${
-                localFilters.evChargingOnly ? 'bg-[#0D6B4E]' : 'bg-slate-300'
+                localFilters.evChargingOnly ? 'bg-[#0F2A4A]' : 'bg-slate-300'
               }`}
             >
               <div
@@ -225,7 +275,7 @@ export const SearchFilterSheet: React.FC<SearchFilterSheetProps> = ({
                 setLocalFilters((prev) => ({ ...prev, coveredOnly: !prev.coveredOnly }))
               }
               className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer p-0.5 ${
-                localFilters.coveredOnly ? 'bg-[#0D6B4E]' : 'bg-slate-300'
+                localFilters.coveredOnly ? 'bg-[#0F2A4A]' : 'bg-slate-300'
               }`}
             >
               <div
@@ -251,7 +301,7 @@ export const SearchFilterSheet: React.FC<SearchFilterSheetProps> = ({
           <button
             type="button"
             onClick={handleApply}
-            className="py-2.5 rounded-xl bg-[#0D6B4E] hover:bg-[#0A5C43] text-white font-bold text-xs shadow-md transition cursor-pointer"
+            className="py-2.5 rounded-xl bg-[#0F2A4A] hover:bg-[#173A63] text-white font-bold text-xs shadow-md transition cursor-pointer"
           >
             Apply Filters
           </button>

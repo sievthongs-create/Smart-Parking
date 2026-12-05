@@ -25,6 +25,7 @@ import { SubscriptionPlansView } from '../subscription/SubscriptionPlansView';
 import { MySubscriptionDashboard } from '../subscription/MySubscriptionDashboard';
 import { SubscriptionCheckoutModal } from '../subscription/SubscriptionCheckoutModal';
 import { RouteComparisonPanel } from './RouteComparisonPanel';
+import { NavigationView } from './NavigationView';
 import { navigateTo } from '../../services/router';
 import {
   Search,
@@ -79,6 +80,12 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
     startNavigationToLot,
     stopNavigation,
     userLocation,
+    locationPermissionState,
+    requestUserGeolocation,
+    isLocatingUser,
+    selectedSpace,
+    clearSelectedSpace,
+    selectedTransportMode,
     detectCurrentLocationAuto,
     setIsLocationModalOpen,
     userSubscription,
@@ -136,7 +143,9 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
     maxDistance: 15,
     valetParkingOnly: false,
     evChargingOnly: false,
-    coveredOnly: false
+    coveredOnly: false,
+    freeOnly: false,
+    accessibleOnly: false
   });
 
   // Filter lots based on query, category, and advanced filter options
@@ -152,8 +161,10 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
       const matchValet = !filters.valetParkingOnly || lot.features.includes('valet');
       const matchEv = !filters.evChargingOnly || lot.features.includes('ev_charging');
       const matchCovered = !filters.coveredOnly || lot.features.includes('covered');
+      const matchFree = !filters.freeOnly || Boolean(lot.isFreeParking || lot.hourlyRate === 0);
+      const matchAccessible = !filters.accessibleOnly || Boolean(lot.accessibleEntrance || lot.features.includes('handicap'));
 
-      return matchSearch && matchCategory && matchValet && matchEv && matchCovered;
+      return matchSearch && matchCategory && matchValet && matchEv && matchCovered && matchFree && matchAccessible;
     });
   }, [lots, searchQuery, categoryFilter, filters]);
 
@@ -161,8 +172,10 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
     if (lot) {
       setSelectedLot(lot);
       setIsRouteComparisonOpen(false);
-      setMultiRouteTrip(null);
-      setTripRoute(null);
+      calculateAndShowAlternativesForLot(lot, selectedTransportMode, {
+        openComparison: false,
+        targetTab: null
+      });
     } else {
       setSelectedLot(null);
       setIsRouteComparisonOpen(false);
@@ -188,9 +201,42 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
     }
   }, [driverTab, setDriverTab]);
 
+  const [isLocationBannerDismissed, setIsLocationBannerDismissed] = useState(false);
+
   const content = (
     <div className="relative w-full h-full flex flex-col bg-[#F8FAFC] overflow-hidden select-none">
-      
+      {/* Step 2 Location Access Prompt Banner (dismissible, non-blocking) */}
+      {!userLocation.isAutoDetected && !isLocationBannerDismissed && locationPermissionState !== 'denied' && (
+        <div className="bg-[#0F2A4A] text-white px-3 sm:px-5 py-2 text-xs shrink-0 border-b border-sky-900/50">
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <MapPin className="w-3.5 h-3.5 text-sky-300 shrink-0" />
+              <span className="truncate font-medium">
+                {t.allowLocationBanner || 'Allow location access to measure distance and route you to nearby free parking.'}
+              </span>
+            </div>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => requestUserGeolocation()}
+                disabled={isLocatingUser}
+                className="px-2.5 py-1 rounded-lg bg-[#0284C7] hover:bg-sky-500 text-white font-bold text-[11px] cursor-pointer transition"
+              >
+                {isLocatingUser ? '...' : (t.allowLocationBtn || 'Allow GPS Access')}
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsLocationBannerDismissed(true)}
+                className="p-1 text-sky-200 hover:text-white cursor-pointer"
+                aria-label="Dismiss location prompt"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* NOTIFICATION VIEW OVERLAY */}
       {isNotificationsOpen ? (
         <NotificationsView
@@ -252,7 +298,7 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
                     className="px-3.5 py-2 rounded-full bg-white/98 backdrop-blur-md shadow-lg border border-slate-200/90 text-xs font-bold text-slate-800 flex items-center gap-1.5 hover:bg-slate-50 transition cursor-pointer active:scale-95"
                     aria-label="Back to all parking locations"
                   >
-                    <ArrowLeft className="w-3.5 h-3.5 text-[#0D6B4E]" />
+                    <ArrowLeft className="w-3.5 h-3.5 text-[#0F2A4A]" />
                     <span>{lang === 'kh' ? 'ត្រឡប់ទៅចំណតទាំងអស់' : 'Back to all parking'}</span>
                   </button>
                 </div>
@@ -261,12 +307,12 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
                 <div className="absolute top-3 inset-x-3 sm:inset-x-6 z-20 space-y-1.5 pointer-events-none sm:max-w-xl sm:mx-auto">
                   {/* Search Input Box */}
                   <div className="bg-white/98 backdrop-blur-md rounded-2xl shadow-lg border border-slate-200/90 p-1.5 pl-3.5 flex items-center gap-2 pointer-events-auto">
-                    <Search className="w-4 h-4 text-[#0D6B4E] shrink-0" />
+                    <Search className="w-4 h-4 text-[#0284C7] shrink-0" />
                     <input
                       type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder={t.searchPlaceholder || 'Search parking (e.g. AEON, Vattanac)...'}
+                      placeholder={t.searchPlaceholder || 'Search parking (e.g. AEON, Wat Phnom Free)...'}
                       className="w-full text-xs sm:text-sm bg-transparent border-none outline-none text-slate-900 placeholder:text-slate-400 font-medium"
                     />
                     {searchQuery && (
@@ -283,8 +329,8 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
                     <button
                       onClick={() => setIsFilterSheetOpen(true)}
                       className={`h-8 px-2.5 rounded-xl flex items-center gap-1 shrink-0 text-xs font-bold transition cursor-pointer ${
-                        categoryFilter !== 'all' || filters.valetParkingOnly || filters.evChargingOnly || filters.coveredOnly
-                          ? 'bg-[#0D6B4E] text-white shadow-xs'
+                        categoryFilter !== 'all' || filters.valetParkingOnly || filters.evChargingOnly || filters.coveredOnly || filters.freeOnly || filters.accessibleOnly
+                          ? 'bg-[#0F2A4A] text-white shadow-xs'
                           : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
                       }`}
                       title="Filter Parking"
@@ -311,23 +357,24 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
                         onClick={() => {
                           detectCurrentLocationAuto();
                         }}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md shadow-xs border border-slate-200/90 text-[11px] font-semibold text-slate-800 hover:bg-slate-50 transition cursor-pointer max-w-[85%] truncate active:scale-95"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md shadow-xs border border-slate-200/90 text-[11px] font-semibold text-slate-800 hover:bg-slate-50 transition cursor-pointer truncate max-w-[260px] active:scale-95"
                         title="Your Real Detected Location (Tap to re-detect)"
                       >
                         <span className={`w-2 h-2 rounded-full ${userLocation.isAutoDetected ? 'bg-emerald-500 animate-pulse' : 'bg-blue-500'} shrink-0`} />
                         <span className="truncate">
-                          {userLocation.name || 'Detecting real location...'}
+                          {userLocation.name || 'Phnom Penh'}
                         </span>
                         {userLocation.accuracy && (
-                          <span className="text-[10px] text-slate-400 font-mono shrink-0">
+                          <span className="text-[10px] text-slate-500 font-normal shrink-0">
                             ±{userLocation.accuracy}m
                           </span>
                         )}
                       </button>
+
                       <button
                         type="button"
                         onClick={() => setIsLocationModalOpen(true)}
-                        className="text-[11px] font-bold text-[#0D6B4E] hover:underline shrink-0 px-1 py-0.5 rounded cursor-pointer"
+                        className="text-[11px] font-bold text-[#0284C7] bg-white/95 px-2.5 py-1 rounded-full border border-slate-200/90 hover:underline shrink-0 cursor-pointer"
                       >
                         {lang === 'kh' ? 'ប្តូរ' : 'Change'}
                       </button>
@@ -348,9 +395,8 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
                               key={lot.id}
                               type="button"
                               onClick={() => {
-                                setSelectedLot(lot);
                                 setSearchQuery('');
-                                setIsRouteComparisonOpen(false);
+                                handleSelectLotFromMap(lot);
                               }}
                               className="w-full px-3.5 py-2.5 text-left flex items-center justify-between gap-2 hover:bg-slate-50 transition cursor-pointer"
                             >
@@ -364,11 +410,11 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
                                 </p>
                               </div>
                               <div className="text-right shrink-0">
-                                <span className="text-xs font-bold text-emerald-700 block">
+                                <span className={`text-xs font-bold block ${lot.availableSpaces <= 0 ? 'text-red-600' : 'text-green-700'}`}>
                                   {lot.availableSpaces} free
                                 </span>
                                 <span className="text-[10px] text-slate-500 font-mono">
-                                  ${lot.hourlyRate}/hr
+                                  {lot.isFreeParking || lot.hourlyRate === 0 ? 'FREE' : `$${lot.hourlyRate}/hr`}
                                 </span>
                               </div>
                             </button>
@@ -389,8 +435,7 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
                     onSearchChange={setSearchQuery}
                     onOpenFilters={() => setIsFilterSheetOpen(true)}
                     onSelectLot={(lot) => {
-                      setTripRoute(null);
-                      setSelectedLot(lot);
+                      handleSelectLotFromMap(lot);
                       setViewMode('map');
                     }}
                     onOpenMap={() => setViewMode('map')}
@@ -439,13 +484,41 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
                       />
                     )}
 
-                    {/* Compact Expandable Bottom Sheet for Selected Lot (STATE C) */}
+                    {/* Compact Expandable Bottom Sheet with Integrated Navigation for Selected Lot (STATE C) */}
                     {selectedLot && !activeNavigationLot && !isRouteComparisonOpen && (
                       <ParkingBottomSheet
                         lot={selectedLot}
                         onViewSpaces={() => setBookingDetailsTarget({ lot: selectedLot })}
                         onNavigate={() => handleStartNavigation(selectedLot)}
-                        onClose={() => setSelectedLot(null)}
+                        onStartLiveNavigation={(fallbackRoute) => {
+                          const routeToUse = tripRoute || fallbackRoute;
+                          setTripRoute(routeToUse);
+                          setActiveNavigationLot(selectedLot);
+                          setActiveTripNavigation(routeToUse);
+                        }}
+                        onOpenGoogleMaps={() => {
+                          const modeParam =
+                            selectedTransportMode === 'WALKING'
+                              ? 'walking'
+                              : selectedTransportMode === 'BICYCLING' || selectedTransportMode === 'TWO_WHEELER'
+                              ? 'bicycling'
+                              : selectedTransportMode === 'TRANSIT'
+                              ? 'transit'
+                              : 'driving';
+                          const url = `https://www.google.com/maps/dir/?api=1&origin=${userLocation.lat},${userLocation.lng}&destination=${selectedLot.lat},${selectedLot.lng}&travelmode=${modeParam}`;
+                          try {
+                            const link = document.createElement('a');
+                            link.href = url;
+                            link.target = '_blank';
+                            link.rel = 'noopener noreferrer';
+                            document.body.appendChild(link);
+                            link.click();
+                            document.body.removeChild(link);
+                          } catch {
+                            window.open(url, '_blank');
+                          }
+                        }}
+                        onClose={() => handleSelectLotFromMap(null)}
                         onOpenStreetView={() => setStreetViewLot(selectedLot)}
                       />
                     )}
@@ -476,7 +549,15 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
                           setIsRouteComparisonOpen(false);
                         }}
                         onOpenGoogleMaps={(route) => {
-                          const url = `https://www.google.com/maps/dir/?api=1&origin=${multiRouteTrip.origin.lat},${multiRouteTrip.origin.lng}&destination=${multiRouteTrip.destination.lat},${multiRouteTrip.destination.lng}&travelmode=driving`;
+                          const modeParam =
+                            multiRouteTrip.travelMode === 'WALKING'
+                              ? 'walking'
+                              : multiRouteTrip.travelMode === 'BICYCLING' || multiRouteTrip.travelMode === 'TWO_WHEELER'
+                              ? 'bicycling'
+                              : multiRouteTrip.travelMode === 'TRANSIT'
+                              ? 'transit'
+                              : 'driving';
+                          const url = `https://www.google.com/maps/dir/?api=1&origin=${multiRouteTrip.origin.lat},${multiRouteTrip.origin.lng}&destination=${multiRouteTrip.destination.lat},${multiRouteTrip.destination.lng}&travelmode=${modeParam}`;
                           try {
                             const link = document.createElement('a');
                             link.href = url;
@@ -494,8 +575,6 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
                         }}
                         onBack={() => {
                           setIsRouteComparisonOpen(false);
-                          setSelectedAlternativeIndex(null);
-                          setTripRoute(null);
                         }}
                         onClose={() => {
                           setIsRouteComparisonOpen(false);
@@ -517,6 +596,13 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
           {driverTab === 'bookings' && (
             <div className="flex-1 min-h-0 w-full overflow-y-auto pb-20 sm:pb-24">
               <BookingsList />
+            </div>
+          )}
+
+          {/* TAB 4: NAVIGATION & DIRECTIONS */}
+          {driverTab === 'navigation' && (
+            <div className="flex-1 min-h-0 w-full overflow-y-auto pb-20 sm:pb-24">
+              <NavigationView />
             </div>
           )}
 
@@ -607,10 +693,10 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
             </div>
           )}
 
-          {/* Mobile-First Bottom Navigation Bar (ParkEase Brand Theme) */}
+          {/* Mobile-First Bottom Navigation Bar (Navy Blue, White & Sky Blue) */}
           <nav
             aria-label="Main Navigation"
-            className="shrink-0 z-40 w-full bg-white/98 backdrop-blur-md border-t border-slate-200/90 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] px-1 sm:px-3 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] flex items-center justify-around select-none"
+            className="shrink-0 z-40 w-full bg-white/98 backdrop-blur-md border-t border-slate-200/90 shadow-[0_-4px_20px_rgba(15,42,74,0.06)] px-1 sm:px-3 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] flex items-center justify-around select-none"
           >
             <button
               type="button"
@@ -623,11 +709,11 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
               aria-current={driverTab === 'home' && !isNotificationsOpen ? 'page' : undefined}
               className={`flex-1 flex flex-col items-center justify-center gap-0.5 py-1 px-1 rounded-xl transition cursor-pointer min-h-[44px] ${
                 driverTab === 'home' && !isNotificationsOpen
-                  ? 'text-[#0D6B4E] font-black'
+                  ? 'text-[#0F2A4A] bg-sky-50 font-black'
                   : 'text-slate-400 hover:text-slate-600'
               }`}
             >
-              <Home className={`w-5 h-5 ${driverTab === 'home' && !isNotificationsOpen ? 'stroke-[2.5]' : 'stroke-2'}`} />
+              <Home className={`w-5 h-5 ${driverTab === 'home' && !isNotificationsOpen ? 'stroke-[2.5] text-[#0284C7]' : 'stroke-2'}`} />
               <span className="text-[10px] sm:text-[11px] font-bold tracking-tight whitespace-nowrap">{t.navHome || 'Home'}</span>
             </button>
 
@@ -641,16 +727,16 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
                 setDriverTab('map');
                 navigateTo('/parking');
               }}
-              aria-label={t.navMap || 'Map'}
+              aria-label={t.navFindParking || 'Find Parking'}
               aria-current={driverTab === 'map' && !isNotificationsOpen ? 'page' : undefined}
               className={`flex-1 flex flex-col items-center justify-center gap-0.5 py-1 px-1 rounded-xl transition cursor-pointer min-h-[44px] ${
                 driverTab === 'map' && !isNotificationsOpen
-                  ? 'text-[#0D6B4E] font-black'
+                  ? 'text-[#0F2A4A] bg-sky-50 font-black'
                   : 'text-slate-400 hover:text-slate-600'
               }`}
             >
-              <MapIcon className={`w-5 h-5 ${driverTab === 'map' && !isNotificationsOpen ? 'stroke-[2.5]' : 'stroke-2'}`} />
-              <span className="text-[10px] sm:text-[11px] font-bold tracking-tight whitespace-nowrap">{t.navMap || 'Map'}</span>
+              <MapIcon className={`w-5 h-5 ${driverTab === 'map' && !isNotificationsOpen ? 'stroke-[2.5] text-[#0284C7]' : 'stroke-2'}`} />
+              <span className="text-[10px] sm:text-[11px] font-bold tracking-tight whitespace-nowrap">{t.navFindParking || 'Find Parking'}</span>
             </button>
 
             <button
@@ -660,45 +746,45 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
                 setDriverTab('bookings');
                 navigateTo('/bookings');
               }}
-              aria-label={t.navBookings || 'My Bookings'}
+              aria-label={t.navMyBookings || 'My Bookings'}
               aria-current={driverTab === 'bookings' && !isNotificationsOpen ? 'page' : undefined}
               className={`flex-1 flex flex-col items-center justify-center gap-0.5 py-1 px-1 rounded-xl transition relative cursor-pointer min-h-[44px] ${
                 driverTab === 'bookings' && !isNotificationsOpen
-                  ? 'text-[#0D6B4E] font-black'
+                  ? 'text-[#0F2A4A] bg-sky-50 font-black'
                   : 'text-slate-400 hover:text-slate-600'
               }`}
             >
               <div className="relative">
-                <Ticket className={`w-5 h-5 ${driverTab === 'bookings' && !isNotificationsOpen ? 'stroke-[2.5]' : 'stroke-2'}`} />
+                <Ticket className={`w-5 h-5 ${driverTab === 'bookings' && !isNotificationsOpen ? 'stroke-[2.5] text-[#0284C7]' : 'stroke-2'}`} />
                 {activeBooking && (
-                  <span className="absolute -top-1 -right-1 w-2 h-2 bg-[#0D6B4E] rounded-full animate-ping" />
+                  <span className="absolute -top-1 -right-1 w-2 h-2 bg-[#0284C7] rounded-full animate-ping" />
                 )}
               </div>
-              <span className="text-[10px] sm:text-[11px] font-bold tracking-tight whitespace-nowrap">{t.navBookings || 'Bookings'}</span>
+              <span className="text-[10px] sm:text-[11px] font-bold tracking-tight whitespace-nowrap">{t.navMyBookings || 'My Bookings'}</span>
             </button>
 
             <button
               type="button"
               onClick={() => {
                 setIsNotificationsOpen(false);
-                setDriverTab('subscriptions');
-                navigateTo('/pass');
+                setDriverTab('navigation');
+                navigateTo('/navigation');
               }}
-              aria-label={lang === 'kh' ? 'កាតសមាជិក' : (t.navPass || 'Pass')}
-              aria-current={driverTab === 'subscriptions' && !isNotificationsOpen ? 'page' : undefined}
+              aria-label={t.navNavigation || 'Navigation'}
+              aria-current={driverTab === 'navigation' && !isNotificationsOpen ? 'page' : undefined}
               className={`flex-1 flex flex-col items-center justify-center gap-0.5 py-1 px-1 rounded-xl transition relative cursor-pointer min-h-[44px] ${
-                driverTab === 'subscriptions' && !isNotificationsOpen
-                  ? 'text-[#0D6B4E] font-black'
+                driverTab === 'navigation' && !isNotificationsOpen
+                  ? 'text-[#0F2A4A] bg-sky-50 font-black'
                   : 'text-slate-400 hover:text-slate-600'
               }`}
             >
               <div className="relative">
-                <IdCard className={`w-5 h-5 ${driverTab === 'subscriptions' && !isNotificationsOpen ? 'stroke-[2.5]' : 'stroke-2'}`} />
-                {userSubscription?.status === 'active' && (
-                  <span className="absolute -top-1 -right-1 w-2 h-2 bg-emerald-500 rounded-full" />
+                <Navigation className={`w-5 h-5 ${driverTab === 'navigation' && !isNotificationsOpen ? 'stroke-[2.5] text-[#0284C7]' : 'stroke-2'}`} />
+                {selectedSpace && (
+                  <span className="absolute -top-1 -right-1 w-2 h-2 bg-[#16A34A] rounded-full" />
                 )}
               </div>
-              <span className="text-[10px] sm:text-[11px] font-bold tracking-tight whitespace-nowrap">{lang === 'kh' ? 'កាតសមាជិក' : (t.navPass || 'Pass')}</span>
+              <span className="text-[10px] sm:text-[11px] font-bold tracking-tight whitespace-nowrap">{t.navNavigation || 'Navigation'}</span>
             </button>
 
             <button
@@ -712,11 +798,11 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
               aria-current={driverTab === 'profile' && !isNotificationsOpen ? 'page' : undefined}
               className={`flex-1 flex flex-col items-center justify-center gap-0.5 py-1 px-1 rounded-xl transition cursor-pointer min-h-[44px] ${
                 driverTab === 'profile' && !isNotificationsOpen
-                  ? 'text-[#0D6B4E] font-black'
+                  ? 'text-[#0F2A4A] bg-sky-50 font-black'
                   : 'text-slate-400 hover:text-slate-600'
               }`}
             >
-              <User className={`w-5 h-5 ${driverTab === 'profile' && !isNotificationsOpen ? 'stroke-[2.5]' : 'stroke-2'}`} />
+              <User className={`w-5 h-5 ${driverTab === 'profile' && !isNotificationsOpen ? 'stroke-[2.5] text-[#0284C7]' : 'stroke-2'}`} />
               <span className="text-[10px] sm:text-[11px] font-bold tracking-tight whitespace-nowrap">{t.navProfile || 'Profile'}</span>
             </button>
           </nav>
@@ -798,7 +884,9 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
             maxDistance: 15,
             valetParkingOnly: false,
             evChargingOnly: false,
-            coveredOnly: false
+            coveredOnly: false,
+            freeOnly: false,
+            accessibleOnly: false
           });
         }}
       />
@@ -849,14 +937,16 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
           }}
         >
           <div className="bg-white rounded-[32px] p-6 max-w-sm w-full text-center space-y-4 shadow-2xl border border-slate-100">
-            <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-[#0D6B4E] flex items-center justify-center mx-auto shadow-inner">
-              <CheckCircle2 className="w-9 h-9" />
+            <div className="w-16 h-16 rounded-2xl bg-sky-50 text-[#0F2A4A] flex items-center justify-center mx-auto shadow-inner">
+              <CheckCircle2 className="w-9 h-9 text-[#0284C7]" />
             </div>
             <div>
               <h3 className="text-lg font-black text-slate-900">Arrived at Destination!</h3>
               <p className="text-xs text-slate-500 mt-1 leading-relaxed">
                 Welcome to <span className="font-bold text-slate-800">{arrivalNoticeLot.name}</span>.
-                Smart entrance barrier opening automatically via LPR vision camera.
+                {arrivalNoticeLot.isFreeParking || arrivalNoticeLot.hourlyRate === 0
+                  ? ' Free public parking bay guidance ready.'
+                  : ' Smart entrance barrier opening automatically via LPR vision camera.'}
               </p>
             </div>
             <div className="space-y-2 pt-1">
@@ -866,7 +956,7 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
                   setArrivalNoticeLot(null);
                   setDetailModalLot(targetLot);
                 }}
-                className="w-full py-3 px-4 rounded-full bg-[#0D6B4E] hover:bg-[#0A5C43] text-white font-black text-xs shadow-md shadow-emerald-700/25 transition cursor-pointer"
+                className="w-full py-3 px-4 rounded-full bg-[#0F2A4A] hover:bg-[#173A63] text-white font-black text-xs shadow-md transition cursor-pointer"
               >
                 Select / View Parking Space
               </button>

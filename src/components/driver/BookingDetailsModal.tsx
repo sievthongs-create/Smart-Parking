@@ -147,6 +147,8 @@ export const BookingDetailsModal: React.FC<BookingDetailsModalProps> = ({
     return calculateParkingFee(activeLot, 0, hours, isSubscriber);
   }, [activeLot, hours, isSubscriber]);
 
+  const isFreeLot = Boolean(activeLot.isFreeParking || activeLot.hourlyRate === 0);
+
   // Real-time space availability verification
   const spaceConflict = useMemo(() => {
     return checkSpaceAvailability(
@@ -160,6 +162,9 @@ export const BookingDetailsModal: React.FC<BookingDetailsModalProps> = ({
   if (!isOpen) return null;
 
   const formatPrice = (usd: number) => {
+    if (isFreeLot || usd === 0) {
+      return lang === 'kh' ? 'ឥតគិតថ្លៃ ($0.00)' : 'FREE ($0.00)';
+    }
     if (currency === 'KHR') {
       return `${Math.round(usd * 4000).toLocaleString()} ៛`;
     }
@@ -226,13 +231,13 @@ export const BookingDetailsModal: React.FC<BookingDetailsModalProps> = ({
       >
         
         {/* Header */}
-        <div className="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between shrink-0">
+        <div className="bg-[#0F2A4A] text-white px-5 py-3.5 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
             {step === 'review_pay' && (
               <button
                 type="button"
                 onClick={() => setStep('details')}
-                className="p-1.5 -ml-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition cursor-pointer"
+                className="p-1.5 -ml-1.5 rounded-lg text-sky-200 hover:text-white hover:bg-white/10 transition cursor-pointer"
                 aria-label="Back to booking details"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -240,14 +245,14 @@ export const BookingDetailsModal: React.FC<BookingDetailsModalProps> = ({
             )}
             <div>
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                <span className="w-2 h-2 rounded-full bg-sky-400" />
                 <h2 className="text-sm sm:text-base font-black tracking-tight">
-                  {step === 'details' && 'Reserve Parking'}
-                  {step === 'review_pay' && 'Review & Payment'}
+                  {step === 'details' && (isFreeLot ? 'Select Free Parking Space' : 'Reserve Parking')}
+                  {step === 'review_pay' && (isFreeLot ? 'Confirm Free Parking Pass' : 'Review & Payment')}
                   {step === 'confirmed' && 'Reservation Confirmed!'}
                 </h2>
               </div>
-              <p className="text-[11px] text-slate-400 truncate max-w-[240px] sm:max-w-xs mt-0.5">
+              <p className="text-[11px] text-sky-200/80 truncate max-w-[240px] sm:max-w-xs mt-0.5">
                 {activeLot.name} · Bay {activeSpace.spaceNumber} ({activeSpace.level})
               </p>
             </div>
@@ -283,11 +288,11 @@ export const BookingDetailsModal: React.FC<BookingDetailsModalProps> = ({
                 </p>
               </div>
 
-              <div className="text-right shrink-0 bg-white px-2.5 py-1 rounded-xl border border-slate-200">
-                <span className="text-xs font-black font-mono text-[#0D6B4E] block">
+              <div className={`text-right shrink-0 px-2.5 py-1 rounded-xl border ${isFreeLot ? 'bg-green-50 border-green-200' : 'bg-white border-slate-200'}`}>
+                <span className={`text-xs font-black font-mono block ${isFreeLot ? 'text-green-700' : 'text-[#0F2A4A]'}`}>
                   {formatPrice(activeLot.hourlyRate)}
                 </span>
-                <span className="text-[9px] text-slate-400">per hr</span>
+                <span className="text-[9px] text-slate-400">{isFreeLot ? 'public free' : 'per hr'}</span>
               </div>
             </div>
 
@@ -513,9 +518,9 @@ export const BookingDetailsModal: React.FC<BookingDetailsModalProps> = ({
             <button
               type="button"
               onClick={handleProceedToReview}
-              className="w-full py-3.5 px-4 rounded-xl bg-[#0D6B4E] hover:bg-[#0A5C43] active:bg-[#084834] text-white font-bold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 px-4 rounded-xl bg-[#0F2A4A] hover:bg-[#173A63] active:bg-[#0B2038] text-white font-bold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
             >
-              <span>Review Price ({formatPrice(pricing.totalAmount)})</span>
+              <span>{isFreeLot ? 'Confirm Free Space ($0.00)' : `Review Price (${formatPrice(pricing.totalAmount)})`}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
@@ -581,7 +586,18 @@ export const BookingDetailsModal: React.FC<BookingDetailsModalProps> = ({
               </div>
             </div>
 
-            {/* Payment Method Selector */}
+            {/* Payment Method Selector (skipped / optional for $0.00 FREE public spaces) */}
+            {isFreeLot ? (
+              <div className="p-3.5 rounded-2xl bg-green-50 border border-green-200 text-xs text-green-900 flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-extrabold">No Payment Required — Public Free Parking</p>
+                  <p className="text-[11px] text-green-800 mt-0.5">
+                    This Phnom Penh public parking space is $0.00. Confirm below to reserve Bay {activeSpace.spaceNumber} and start navigation immediately.
+                  </p>
+                </div>
+              </div>
+            ) : (
             <div>
               <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1.5">
                 Select Payment Method
@@ -599,11 +615,11 @@ export const BookingDetailsModal: React.FC<BookingDetailsModalProps> = ({
                     onClick={() => setPaymentMethod(item.id as any)}
                     className={`p-2.5 rounded-xl border text-left transition flex items-center gap-2 cursor-pointer ${
                       paymentMethod === item.id
-                        ? 'border-[#0D6B4E] bg-emerald-50/60 ring-1 ring-emerald-500/20'
+                        ? 'border-[#0284C7] bg-sky-50/70 ring-1 ring-sky-500/20'
                         : 'border-slate-200 bg-white hover:bg-slate-50'
                     }`}
                   >
-                    <div className="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-[10px] shrink-0">
+                    <div className="w-7 h-7 rounded-lg bg-[#0F2A4A] text-white flex items-center justify-center font-bold text-[10px] shrink-0">
                       {item.id === 'khqr' ? 'QR' : item.id === 'aba_pay' ? 'ABA' : item.id === 'wing' ? 'W' : 'CC'}
                     </div>
                     <div className="min-w-0">
@@ -614,11 +630,12 @@ export const BookingDetailsModal: React.FC<BookingDetailsModalProps> = ({
                 ))}
               </div>
             </div>
+            )}
 
             {/* Cancellation Terms */}
             <div className="text-[11px] text-slate-500 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
               <span className="font-semibold text-slate-700 block">Cancellation Policy:</span>
-              Cancel free of charge anytime prior to your scheduled check-in time. Instant refund to your account.
+              Cancel free of charge anytime prior to your scheduled check-in time.
             </div>
 
             {/* Availability / Submission Error Banner */}
@@ -634,7 +651,7 @@ export const BookingDetailsModal: React.FC<BookingDetailsModalProps> = ({
               type="button"
               disabled={isSubmitting}
               onClick={handleConfirmBooking}
-              className="w-full py-3.5 px-4 rounded-xl bg-[#0D6B4E] hover:bg-[#0A5C43] active:bg-[#084834] text-white font-bold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="w-full py-3.5 px-4 rounded-xl bg-[#0F2A4A] hover:bg-[#173A63] active:bg-[#0B2038] text-white font-bold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>
@@ -643,8 +660,8 @@ export const BookingDetailsModal: React.FC<BookingDetailsModalProps> = ({
                 </>
               ) : (
                 <>
-                  <ShieldCheck className="w-4 h-4" />
-                  <span>Confirm &amp; Pay {formatPrice(pricing.totalAmount)}</span>
+                  <ShieldCheck className="w-4 h-4 text-sky-300" />
+                  <span>{isFreeLot ? 'Confirm Free Space ($0.00)' : `Confirm & Pay ${formatPrice(pricing.totalAmount)}`}</span>
                 </>
               )}
             </button>
@@ -708,7 +725,7 @@ export const BookingDetailsModal: React.FC<BookingDetailsModalProps> = ({
               </div>
               <div className="flex justify-between pt-1 border-t border-slate-200">
                 <span className="text-slate-500">Status:</span>
-                <span className="font-bold text-emerald-700">Confirmed &amp; Paid</span>
+                <span className="font-bold text-green-700">{isFreeLot ? 'Confirmed (Free Pass)' : 'Confirmed & Paid'}</span>
               </div>
             </div>
 
@@ -720,9 +737,9 @@ export const BookingDetailsModal: React.FC<BookingDetailsModalProps> = ({
                   onClose();
                   startNavigationToLot(activeLot);
                 }}
-                className="w-full py-3.5 px-4 rounded-xl bg-[#0D6B4E] hover:bg-[#0A5C43] text-white font-bold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3.5 px-4 rounded-xl bg-[#0F2A4A] hover:bg-[#173A63] text-white font-bold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Navigation className="w-4 h-4 fill-current" />
+                <Navigation className="w-4 h-4 fill-current text-sky-300" />
                 <span>Get Directions to {activeLot.name.split(' ')[0]}</span>
               </button>
 

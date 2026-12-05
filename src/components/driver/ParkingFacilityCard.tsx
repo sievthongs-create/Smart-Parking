@@ -37,10 +37,14 @@ export const ParkingFacilityCard: React.FC<ParkingFacilityCardProps> = ({
   const isPremier = premierSubscription?.status === 'active';
 
   const isFull = lot.availableSpaces <= 0;
-  const isLimited = lot.availableSpaces > 0 && lot.availableSpaces < Math.max(1, lot.totalSpaces * 0.2);
+  const isLimited = lot.availableSpaces > 0 && lot.availableSpaces < Math.max(1, lot.totalSpaces * 0.25);
+  const isFreeLot = lot.isFreeParking || lot.hourlyRate === 0;
   const occupiedSpaces = Math.max(0, lot.totalSpaces - lot.availableSpaces);
 
   const formatRate = (usd: number) => {
+    if (isFreeLot || usd === 0) {
+      return lang === 'kh' ? 'ឥតគិតថ្លៃ' : 'FREE';
+    }
     if (currency === 'KHR') {
       const khrRate = lot.hourlyRateKhr || Math.round(usd * 4000);
       return `${khrRate.toLocaleString()} ៛`;
@@ -55,7 +59,7 @@ export const ParkingFacilityCard: React.FC<ParkingFacilityCardProps> = ({
     <article
       className={`bg-white rounded-2xl border transition-all duration-200 flex flex-col justify-between overflow-hidden group ${
         isSelected
-          ? 'border-[#0D6B4E] ring-2 ring-[#0D6B4E]/15 shadow-sm'
+          ? 'border-[#0284C7] ring-2 ring-sky-500/20 shadow-sm'
           : 'border-slate-200/90 hover:border-slate-300 hover:shadow-sm shadow-2xs'
       }`}
     >
@@ -78,26 +82,31 @@ export const ParkingFacilityCard: React.FC<ParkingFacilityCardProps> = ({
             <span>Google Maps</span>
           </div>
 
-          {/* Availability Status Badge */}
-          <div className="absolute top-2.5 left-2.5">
+          {/* Availability Status Badge (Green=Available, Orange=Reserved/Limited, Red=Occupied) */}
+          <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
             <span
               className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold shadow-xs backdrop-blur-md ${
                 isFull
-                  ? 'bg-rose-600/95 text-white'
+                  ? 'bg-[#DC2626]/95 text-white'
                   : isLimited
-                  ? 'bg-amber-600/95 text-white'
-                  : 'bg-[#0D6B4E]/95 text-white'
+                  ? 'bg-[#F97316]/95 text-white'
+                  : 'bg-[#16A34A]/95 text-white'
               }`}
             >
               <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
               <span>
                 {isFull
-                  ? (lang === 'kh' ? 'ពេញ' : 'Full')
+                  ? (lang === 'kh' ? 'ពេញ' : 'Occupied')
                   : isLimited
                   ? (lang === 'kh' ? `នៅសល់ ${lot.availableSpaces}` : `${lot.availableSpaces} Left`)
                   : (lang === 'kh' ? `ទំនេរ ${lot.availableSpaces}` : `${lot.availableSpaces} Available`)}
               </span>
             </span>
+            {isFreeLot && (
+              <span className="px-2 py-1 rounded-lg bg-[#0F2A4A]/95 text-white text-[10px] font-black uppercase shadow-xs">
+                FREE
+              </span>
+            )}
           </div>
 
           {/* Distance Indicator */}
@@ -108,9 +117,11 @@ export const ParkingFacilityCard: React.FC<ParkingFacilityCardProps> = ({
           )}
 
           {/* Pricing Banner Overlay */}
-          <div className="absolute bottom-2.5 right-2.5 bg-white/95 backdrop-blur-md text-slate-900 px-2.5 py-1 rounded-lg text-xs font-mono font-black shadow-xs border border-slate-200/80">
-            {isPremier ? (
-              <span className="flex items-center gap-1 text-emerald-800">
+          <div className={`absolute bottom-2.5 right-2.5 backdrop-blur-md px-2.5 py-1 rounded-lg text-xs font-mono font-black shadow-xs border ${isFreeLot ? 'bg-green-50/95 text-green-800 border-green-300' : 'bg-white/95 text-slate-900 border-slate-200/80'}`}>
+            {isFreeLot ? (
+              <span className="text-green-700">FREE · $0.00</span>
+            ) : isPremier ? (
+              <span className="flex items-center gap-1 text-[#0F2A4A]">
                 <Crown className="w-3 h-3 text-amber-500 fill-amber-400" />
                 <span>{formatRate(lot.hourlyRate * 0.85)}</span>
                 <span className="line-through text-slate-400 text-[10px]">{formatRate(lot.hourlyRate)}</span>
@@ -120,7 +131,7 @@ export const ParkingFacilityCard: React.FC<ParkingFacilityCardProps> = ({
               </span>
             ) : (
               <>
-                <span className="text-[#0D6B4E]">{formatRate(lot.hourlyRate)}</span>
+                <span className="text-[#0F2A4A]">{formatRate(lot.hourlyRate)}</span>
                 <span className="text-[10px] font-sans font-medium text-slate-500 ml-0.5">
                   {lang === 'kh' ? '/ម៉ោង' : '/hr'}
                 </span>
@@ -133,7 +144,7 @@ export const ParkingFacilityCard: React.FC<ParkingFacilityCardProps> = ({
         <div className="p-4 space-y-2.5">
           {/* Title & Category */}
           <div>
-            <div className="flex items-center gap-2 text-[11px] font-bold text-[#0D6B4E] uppercase tracking-wide">
+            <div className="flex items-center gap-2 text-[11px] font-bold text-[#0284C7] uppercase tracking-wide">
               <span>{lot.category || 'Facility'}</span>
               {lot.isPromoted && (
                 <span className="text-[9px] font-black uppercase tracking-wider text-amber-900 bg-amber-100 border border-amber-300 px-1.5 py-0.2 rounded-md">
@@ -143,7 +154,7 @@ export const ParkingFacilityCard: React.FC<ParkingFacilityCardProps> = ({
               <span className="text-slate-300">·</span>
               <span className="text-slate-500 font-medium normal-case">{lot.district || 'Phnom Penh'}</span>
             </div>
-            <h3 className="font-extrabold text-base text-slate-900 group-hover:text-[#0D6B4E] transition leading-snug line-clamp-1 mt-0.5">
+            <h3 className="font-extrabold text-base text-slate-900 group-hover:text-[#0F2A4A] transition leading-snug line-clamp-1 mt-0.5">
               {displayName}
             </h3>
             <p className="text-xs text-slate-500 mt-1 flex items-start gap-1 line-clamp-1">
@@ -183,8 +194,8 @@ export const ParkingFacilityCard: React.FC<ParkingFacilityCardProps> = ({
                 </span>
               )}
               {lot.features.includes('covered') && (
-                <span className="flex items-center gap-0.5 text-[#0D6B4E] text-[11px] font-bold" title="Covered Garage">
-                  <ShieldCheck className="w-3.5 h-3.5" />
+                <span className="flex items-center gap-0.5 text-[#0F2A4A] text-[11px] font-bold" title="Covered Garage">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#0284C7]" />
                   <span>{lang === 'kh' ? 'មានដំបូល' : 'Covered'}</span>
                 </span>
               )}
@@ -208,21 +219,21 @@ export const ParkingFacilityCard: React.FC<ParkingFacilityCardProps> = ({
         <button
           type="button"
           onClick={() => onGetDirections(lot)}
-          className="flex-1 py-2 px-2.5 rounded-xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer min-h-[44px]"
-          title="Get driving directions"
+          className="flex-1 py-2 px-2.5 rounded-xl border border-sky-200 bg-sky-50 hover:bg-sky-100 text-[#0F2A4A] text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer min-h-[44px]"
+          title="Get directions"
         >
-          <Navigation className="w-3.5 h-3.5 text-[#0D6B4E]" />
+          <Navigation className="w-3.5 h-3.5 text-[#0284C7]" />
           <span>{lang === 'kh' ? 'នាំផ្លូវ' : 'Directions'}</span>
         </button>
 
         <button
           type="button"
           onClick={() => (onReserve ? onReserve(lot) : onViewDetails(lot))}
-          className="flex-1 py-2 px-2.5 rounded-xl bg-[#0D6B4E] hover:bg-[#0A5C43] text-white text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer shadow-xs min-h-[44px]"
-          title="Reserve a spot at this facility"
+          className="flex-1 py-2 px-2.5 rounded-xl bg-[#0F2A4A] hover:bg-[#173A63] text-white text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer shadow-xs min-h-[44px]"
+          title="Select or reserve a spot at this facility"
         >
-          <CalendarCheck className="w-3.5 h-3.5" />
-          <span>{lang === 'kh' ? 'កក់កន្លែង' : 'Reserve'}</span>
+          <CalendarCheck className="w-3.5 h-3.5 text-sky-300" />
+          <span>{isFreeLot ? (lang === 'kh' ? 'ជ្រើសរើសឥតគិតថ្លៃ' : 'Select Free') : (lang === 'kh' ? 'កក់កន្លែង' : 'Reserve')}</span>
         </button>
       </div>
     </article>

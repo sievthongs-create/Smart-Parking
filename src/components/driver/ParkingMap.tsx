@@ -353,7 +353,7 @@ function LiveNavigationRoute({
       const polyOptions: google.maps.PolylineOptions = {
         path: tripRoute.pathCoordinates,
         geodesic: true,
-        strokeColor: '#0D6B4E',
+        strokeColor: '#0284C7',
         strokeOpacity: tripRoute.isStraightLineEstimate ? 0 : 0.95,
         strokeWeight: tripRoute.isStraightLineEstimate ? 4 : 6,
         zIndex: 40,
@@ -365,7 +365,7 @@ function LiveNavigationRoute({
             icon: {
               path: 'M 0,-1 0,1',
               strokeOpacity: 0.85,
-              strokeColor: '#0D6B4E',
+              strokeColor: '#0284C7',
               scale: 4
             },
             offset: '0',
@@ -811,10 +811,21 @@ export const ParkingMap: React.FC<ParkingMapProps> = ({
         {(selectedLot ? lots.filter((l) => l.id === selectedLot.id) : lots).map((lot) => {
           const isFull = lot.availableSpaces <= 0;
           const isLimited = lot.availableSpaces > 0 && lot.availableSpaces < lot.totalSpaces * 0.25;
+          const isFreeLot = lot.isFreeParking || lot.hourlyRate === 0;
           const isSelected = selectedLot?.id === lot.id;
 
-          const bgColor = isFull ? '#DC2626' : isLimited ? '#D97706' : '#2A613B';
-          const badgeText = isFull ? 'FULL' : `${lot.availableSpaces} Free`;
+          // Semantic status colors: Green = Available, Orange = Reserved/Limited, Red = Occupied/Full
+          const bgColor = isFull ? '#DC2626' : isLimited ? '#F97316' : '#16A34A';
+          const badgeText = isFull
+            ? (lang === 'kh' ? 'ពេញ (0)' : 'Full (0)')
+            : isFreeLot
+            ? `FREE · ${lot.availableSpaces}`
+            : `${lot.availableSpaces} Free`;
+          const compactLabel = isFull
+            ? '0 Free'
+            : isFreeLot
+            ? `FREE · ${lot.availableSpaces}`
+            : `${lot.availableSpaces} Free`;
 
           // Responsive zoom scaling tiers
           const isCloseUpZoom = currentZoom >= 14.5;
@@ -845,7 +856,7 @@ export const ParkingMap: React.FC<ParkingMapProps> = ({
                 {isSelected ? (
                   <>
                     <div
-                      className="px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-black text-white shadow-2xl flex items-center gap-2 border-2 border-white ring-4 ring-emerald-400/60 shadow-emerald-950/40"
+                      className="px-3 py-1.5 rounded-2xl text-xs font-black text-white shadow-2xl flex items-center gap-1.5 border-2 border-white ring-4 ring-sky-400/70 shadow-slate-950/40"
                       style={{ backgroundColor: bgColor }}
                     >
                       <div className="w-5 h-5 rounded-lg bg-white/20 flex items-center justify-center font-mono font-black text-xs">
@@ -860,17 +871,16 @@ export const ParkingMap: React.FC<ParkingMapProps> = ({
                     ></div>
                   </>
                 ) : isCloseUpZoom ? (
-                  /* 2. Zoom >= 15: Full badge with available bays text */
+                  /* 2. Zoom >= 14.5: Badge with available Free bays */
                   <>
                     <div
-                      className="px-2.5 py-1.5 rounded-2xl text-xs font-black text-white shadow-xl flex items-center gap-1.5 border-2 border-white"
+                      className="px-2.5 py-1 rounded-2xl text-[11px] font-black text-white shadow-xl flex items-center gap-1.5 border-2 border-white"
                       style={{ backgroundColor: bgColor }}
                     >
                       <div className="w-4 h-4 rounded bg-white/20 flex items-center justify-center font-mono font-black text-[10px]">
                         P
                       </div>
                       <span className="tabular-nums tracking-tight whitespace-nowrap">{badgeText}</span>
-                      <span className="w-1.5 h-1.5 rounded-full bg-white/80"></span>
                     </div>
                     <div
                       className="w-3 h-3 rotate-45 -mt-1.5 shadow border-r border-b border-white"
@@ -878,15 +888,15 @@ export const ParkingMap: React.FC<ParkingMapProps> = ({
                     ></div>
                   </>
                 ) : isMidZoom ? (
-                  /* 3. Zoom 13.5 - 14.99: Compact badge (P + number only, width ~42px, zero text collision) */
+                  /* 3. Zoom 13 - 14.49: Compact Free badge */
                   <>
                     <div
-                      className="px-2 py-1 rounded-xl text-[11px] font-black text-white shadow-md flex items-center gap-1 border-2 border-white"
+                      className="px-2 py-0.5 rounded-xl text-[10px] font-black text-white shadow-md flex items-center gap-1 border-2 border-white"
                       style={{ backgroundColor: bgColor }}
                     >
-                      <span className="font-mono text-[10px] opacity-90">P</span>
+                      <span className="font-mono text-[9px] opacity-90">P</span>
                       <span className="tabular-nums tracking-tight whitespace-nowrap">
-                        {isFull ? '0' : lot.availableSpaces}
+                        {compactLabel}
                       </span>
                     </div>
                     <div
@@ -899,13 +909,13 @@ export const ParkingMap: React.FC<ParkingMapProps> = ({
                     </div>
                   </>
                 ) : (
-                  /* 4. Zoom < 13.5: Minimalist micro-pin (w-7 h-7, zero text collision across entire city) */
+                  /* 4. Zoom < 13: Compact Free pill */
                   <>
                     <div
-                      className="w-7 h-7 rounded-full text-white shadow-md flex items-center justify-center border-2 border-white"
+                      className="px-1.5 py-0.5 rounded-full text-white shadow-md flex items-center justify-center border-2 border-white"
                       style={{ backgroundColor: bgColor }}
                     >
-                      <span className="font-black font-mono text-[11px]">P</span>
+                      <span className="font-black text-[9px] whitespace-nowrap">{compactLabel}</span>
                     </div>
                     <div
                       className="w-2 h-2 rotate-45 -mt-0.5 border-r border-b border-white"
@@ -948,11 +958,13 @@ export const ParkingMap: React.FC<ParkingMapProps> = ({
               </p>
 
               <div className="flex items-center justify-between text-xs bg-slate-50 p-2 rounded-xl mb-2.5 border border-slate-100">
-                <span className="font-extrabold text-emerald-700">
+                <span className={`font-extrabold ${activeInfoWindowLot.availableSpaces <= 0 ? 'text-red-600' : 'text-green-700'}`}>
                   {activeInfoWindowLot.availableSpaces} {lang === 'kh' ? 'កន្លែងទំនេរ' : 'Free Bays'}
                 </span>
-                <span className="font-mono text-slate-700 font-black">
-                  {currency === 'KHR'
+                <span className="font-mono text-slate-800 font-black">
+                  {activeInfoWindowLot.isFreeParking || activeInfoWindowLot.hourlyRate === 0
+                    ? (lang === 'kh' ? 'ឥតគិតថ្លៃ (FREE)' : 'FREE ($0.00)')
+                    : currency === 'KHR'
                     ? `${Math.round(activeInfoWindowLot.hourlyRate * 4000).toLocaleString()} ៛/ម៉ោង`
                     : `$${activeInfoWindowLot.hourlyRate}/hr`}
                 </span>
@@ -965,10 +977,10 @@ export const ParkingMap: React.FC<ParkingMapProps> = ({
                   startNavigationToLot(activeInfoWindowLot);
                   setActiveInfoWindowLot(null);
                 }}
-                className="w-full py-2 px-2 bg-[#0D6B4E] hover:bg-[#0A5C43] text-white text-xs font-bold rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5 shadow-xs mb-2"
+                className="w-full py-2 px-2 bg-[#0F2A4A] hover:bg-[#173A63] text-white text-xs font-bold rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5 shadow-xs mb-2"
               >
-                <Navigation className="w-3.5 h-3.5 text-emerald-200" />
-                <span>{t.directionsBtn || (lang === 'kh' ? 'ទិសដៅបើកបរ' : 'Get Driving Directions')}</span>
+                <Navigation className="w-3.5 h-3.5 text-sky-300" />
+                <span>{t.directionsBtn || (lang === 'kh' ? 'ទិសដៅបើកបរ' : 'Get Directions')}</span>
               </button>
 
               <div className="flex items-center gap-2">
@@ -1721,9 +1733,27 @@ export const ParkingMap: React.FC<ParkingMapProps> = ({
           title="Set Location Manually"
           aria-label="Set Location"
         >
-          <MapPin className="w-5 h-5 text-[#0D6B4E]" />
+          <MapPin className="w-5 h-5 text-[#0F2A4A]" />
         </button>
       </div>
+
+      {/* Semantic Parking Color Legend (Available=Green, Occupied=Red, Reserved=Orange) */}
+      {!selectedLot && !isRouteComparisonOpen && (
+        <div className="hidden sm:flex absolute bottom-4 left-4 z-20 items-center gap-3 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md shadow-md border border-slate-200/90 text-[11px] font-bold text-slate-700">
+          <span className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#16A34A]" />
+            <span>{t.legendAvailable || 'Available'}</span>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626]" />
+            <span>{t.legendOccupied || 'Occupied'}</span>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#F97316]" />
+            <span>{t.legendReserved || 'Reserved / Limited'}</span>
+          </span>
+        </div>
+      )}
     </div>
   );
 };

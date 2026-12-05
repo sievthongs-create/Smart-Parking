@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ParkingLot, TripRoute, DestinationPoint } from '../../types';
 import { useParking } from '../../context/ParkingContext';
+import { getRouteCongestionInfo } from '../../utils/routeCalculator';
 import {
   Navigation,
   Compass,
@@ -35,7 +36,7 @@ export const NavigationOverlay: React.FC<NavigationOverlayProps> = ({
   onArrived,
   onContinueToNext
 }) => {
-  const { lang, t, setIsRoutePlannerOpen } = useParking();
+  const { lang, t, setIsRoutePlannerOpen, accessibilityPriority } = useParking();
 
   const [stepIndex, setStepIndex] = useState<number>(0);
   const [distanceMeters, setDistanceMeters] = useState<number>(() => {
@@ -133,11 +134,19 @@ export const NavigationOverlay: React.FC<NavigationOverlayProps> = ({
     : 'Destination';
 
   const googleMapsUrl = React.useMemo(() => {
+    const mode =
+      tripRoute?.travelMode === 'WALKING'
+        ? 'walking'
+        : tripRoute?.travelMode === 'BICYCLING' || tripRoute?.travelMode === 'TWO_WHEELER'
+        ? 'bicycling'
+        : tripRoute?.travelMode === 'TRANSIT'
+        ? 'transit'
+        : 'driving';
     if (tripRoute) {
-      return `https://www.google.com/maps/dir/?api=1&origin=${tripRoute.origin.lat},${tripRoute.origin.lng}&destination=${tripRoute.destination.lat},${tripRoute.destination.lng}&travelmode=driving`;
+      return `https://www.google.com/maps/dir/?api=1&origin=${tripRoute.origin.lat},${tripRoute.origin.lng}&destination=${tripRoute.destination.lat},${tripRoute.destination.lng}&travelmode=${mode}`;
     }
     if (lot) {
-      return `https://www.google.com/maps/dir/?api=1&destination=${lot.lat},${lot.lng}&travelmode=driving`;
+      return `https://www.google.com/maps/dir/?api=1&destination=${lot.lat},${lot.lng}&travelmode=${mode}`;
     }
     return 'https://www.google.com/maps';
   }, [tripRoute, lot]);
@@ -145,23 +154,23 @@ export const NavigationOverlay: React.FC<NavigationOverlayProps> = ({
   return (
     <div className="absolute inset-x-3 top-3 z-30 flex flex-col gap-3 pointer-events-none max-w-xl mx-auto">
       {/* Top Navigation Banner */}
-      <div className="bg-[#1C2C21]/95 backdrop-blur-md text-white rounded-[26px] p-4 shadow-2xl border border-[#2F4737] pointer-events-auto flex items-center justify-between">
+      <div className="bg-[#0F2A4A]/95 backdrop-blur-md text-white rounded-[26px] p-4 shadow-2xl border border-sky-400/30 pointer-events-auto flex items-center justify-between">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-[#4A6B53] flex items-center justify-center text-white shadow-lg shadow-[#4A6B53]/40 shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-[#0284C7] flex items-center justify-center text-white shadow-lg shadow-sky-900/40 shrink-0">
             {hasArrived ? (
-              <CheckCircle2 className="w-7 h-7 text-emerald-300" />
+              <CheckCircle2 className="w-7 h-7 text-green-300" />
             ) : currentSteps[stepIndex]?.icon === 'turn-right' ? (
               <ArrowUpRight className="w-7 h-7" />
             ) : currentSteps[stepIndex]?.icon === 'turn-left' ? (
               <ArrowDownLeft className="w-7 h-7" />
             ) : currentSteps[stepIndex]?.icon === 'arrive' ? (
-              <CheckCircle2 className="w-7 h-7 text-emerald-300" />
+              <CheckCircle2 className="w-7 h-7 text-green-300" />
             ) : (
               <ArrowUp className="w-7 h-7" />
             )}
           </div>
           <div className="min-w-0">
-            <div className="text-[11px] font-mono uppercase tracking-wider text-[#86B995] flex items-center gap-1.5 flex-wrap">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-sky-300 flex items-center gap-1.5 flex-wrap">
               <span>{hasArrived ? (lang === 'kh' ? 'បានមកដល់' : 'Arrived at') : t.navigatingTo}</span>
               <span>·</span>
               <span className="text-white font-bold truncate max-w-[200px]">{destinationName}</span>
@@ -171,12 +180,17 @@ export const NavigationOverlay: React.FC<NavigationOverlayProps> = ({
                   <span className="text-emerald-300 font-bold">{currentSteps[stepIndex]?.dist}</span>
                   <span>·</span>
                   {tripRoute && !tripRoute.isStraightLineEstimate ? (
-                    <span className="bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider border border-emerald-400/30">
+                    <span className="bg-sky-500/20 text-sky-200 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider border border-sky-400/30">
                       Live Route
                     </span>
                   ) : (
                     <span className="bg-amber-400/20 text-amber-300 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider border border-amber-400/30">
-                      {tripRoute?.isStraightLineEstimate ? 'Straight-Line Estimate' : 'Simulation Preview'}
+                      {tripRoute?.isStraightLineEstimate ? 'Estimated Route' : 'Simulation Preview'}
+                    </span>
+                  )}
+                  {accessibilityPriority && tripRoute?.travelMode === 'WALKING' && (
+                    <span className="bg-green-500/20 text-green-200 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase border border-green-400/30">
+                      ♿ Step-Free
                     </span>
                   )}
                 </>
@@ -255,27 +269,32 @@ export const NavigationOverlay: React.FC<NavigationOverlayProps> = ({
               {etaMinutes} mins
             </span>
           </div>
-          <div className="hidden sm:block">
-            <span className="text-[10px] text-[#788E7F] block font-semibold">Traffic Status</span>
-            <span
-              className={`font-bold text-xs ${
-                tripRoute && !tripRoute.isStraightLineEstimate
-                  ? tripRoute.trafficStatus === 'heavy'
-                    ? 'text-rose-600'
-                    : tripRoute.trafficStatus === 'moderate'
-                    ? 'text-amber-600'
-                    : 'text-emerald-700'
-                  : 'text-slate-600'
-              }`}
-            >
-              {tripRoute && !tripRoute.isStraightLineEstimate
-                ? tripRoute.trafficStatus === 'heavy'
-                  ? 'Heavy Traffic (Google Maps)'
-                  : tripRoute.trafficStatus === 'moderate'
-                  ? 'Moderate Traffic (Google Maps)'
-                  : 'Clear (Google Maps)'
-                : 'Estimated (Offline)'}
+          <div>
+            <span className="text-[10px] text-[#788E7F] block font-semibold">
+              {lang === 'kh' ? 'ស្ថានភាពកកស្ទះ' : 'Congestion'}
             </span>
+            {(() => {
+              const info = getRouteCongestionInfo(
+                tripRoute,
+                tripRoute?.travelMode || 'DRIVING',
+                lang
+              );
+              return (
+                <span
+                  className={`font-bold text-xs ${
+                    info.level === 'heavy'
+                      ? 'text-rose-600'
+                      : info.level === 'moderate'
+                      ? 'text-amber-600'
+                      : info.level === 'clear'
+                      ? 'text-emerald-700'
+                      : 'text-slate-600'
+                  }`}
+                >
+                  {info.shortLabel}
+                </span>
+              );
+            })()}
           </div>
         </div>
 
@@ -304,9 +323,9 @@ export const NavigationOverlay: React.FC<NavigationOverlayProps> = ({
 
           <button
             onClick={handleManualArrive}
-            className="flex-1 sm:flex-initial py-2 px-4 rounded-xl sm:rounded-full bg-[#4A6B53] hover:bg-[#3D5A45] text-white font-bold text-xs shadow-md shadow-[#4A6B53]/20 transition cursor-pointer flex items-center justify-center gap-1.5"
+            className="flex-1 sm:flex-initial py-2 px-4 rounded-xl sm:rounded-full bg-[#0F2A4A] hover:bg-[#173A63] text-white font-bold text-xs shadow-md transition cursor-pointer flex items-center justify-center gap-1.5"
           >
-            <CheckCircle2 className="w-3.5 h-3.5" />
+            <CheckCircle2 className="w-3.5 h-3.5 text-sky-300" />
             <span>I Have Arrived</span>
           </button>
         </div>

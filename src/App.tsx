@@ -44,6 +44,9 @@ function AppContent() {
       else if (newRoute === '/parking') {
         setRole('driver');
         setDriverTab('map');
+      } else if (newRoute === '/navigation') {
+        setRole('driver');
+        setDriverTab('navigation');
       } else if (newRoute === '/bookings') {
         setRole('driver');
         setDriverTab('bookings');
@@ -111,15 +114,7 @@ function AppContent() {
     };
   }, [setRole, refreshTelegramStatus, resetTelegramStateForLogout]);
 
-  // First-time viewing redirect: if user has no session and hasn't chosen guest mode, route to login/register panel
-  useEffect(() => {
-    const user = authClient.getCurrentUser();
-    const isGuest = sessionStorage.getItem('spc_guest_browsing') === 'true';
-    const path = window.location.pathname;
-    if (!user && !isGuest && (path === '/' || path === '' || path === '/dashboard')) {
-      navigateTo('/login', true);
-    }
-  }, []);
+  // First-time viewing defaults directly to Smart Parking Home/Map workflow; explicit /login remains accessible anytime
 
   // Polling for unconnected logged-in users to automatically update connection status once backend confirms
   useEffect(() => {
@@ -197,6 +192,8 @@ function AppContent() {
         return <ArchitectureDocs />;
       case '/parking':
         return <DriverApp initialTab="map" />;
+      case '/navigation':
+        return <DriverApp initialTab="navigation" />;
       case '/bookings':
         return <DriverApp initialTab="bookings" />;
       case '/pass':

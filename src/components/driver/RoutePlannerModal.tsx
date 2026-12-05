@@ -40,7 +40,8 @@ import {
   Crosshair,
   RefreshCw,
   Trash2,
-  AlertTriangle
+  AlertTriangle,
+  Bike
 } from 'lucide-react';
 
 interface RoutePlannerModalProps {
@@ -230,7 +231,7 @@ export const RoutePlannerModal: React.FC<RoutePlannerModalProps> = ({
     let modeParam = 'driving';
     if (travelMode === 'WALKING') modeParam = 'walking';
     else if (travelMode === 'TRANSIT') modeParam = 'transit';
-    else if (travelMode === 'TWO_WHEELER') modeParam = 'bicycling';
+    else if (travelMode === 'BICYCLING' || travelMode === 'TWO_WHEELER') modeParam = 'bicycling';
 
     return `https://www.google.com/maps/dir/?api=1&origin=${origin.lat},${origin.lng}&destination=${destination.lat},${destination.lng}&travelmode=${modeParam}`;
   }, [origin, destination, travelMode]);
@@ -497,10 +498,10 @@ export const RoutePlannerModal: React.FC<RoutePlannerModalProps> = ({
             </label>
             <div className="grid grid-cols-4 gap-2">
               {[
-                { mode: 'DRIVING' as TravelModeType, label: t.drivingMode, icon: <Car className="w-4 h-4" /> },
-                { mode: 'TWO_WHEELER' as TravelModeType, label: t.motoMode, icon: <Zap className="w-4 h-4" /> },
-                { mode: 'WALKING' as TravelModeType, label: t.walkingMode, icon: <Footprints className="w-4 h-4" /> },
-                { mode: 'TRANSIT' as TravelModeType, label: t.transitMode, icon: <Bus className="w-4 h-4" /> }
+                { mode: 'WALKING' as TravelModeType, label: t.modeWalking || t.walkingMode, icon: <Footprints className="w-4 h-4" /> },
+                { mode: 'TWO_WHEELER' as TravelModeType, label: t.modeMotorcycle || t.motoMode, icon: <Zap className="w-4 h-4" /> },
+                { mode: 'DRIVING' as TravelModeType, label: t.modeCar || t.drivingMode, icon: <Car className="w-4 h-4" /> },
+                { mode: 'BICYCLING' as TravelModeType, label: t.modeBicycle || 'Bicycle', icon: <Bike className="w-4 h-4" /> }
               ].map((item) => (
                 <button
                   key={item.mode}
@@ -508,8 +509,8 @@ export const RoutePlannerModal: React.FC<RoutePlannerModalProps> = ({
                   onClick={() => setTravelMode(item.mode)}
                   className={`flex flex-col items-center justify-center p-2.5 rounded-2xl border text-center transition cursor-pointer ${
                     travelMode === item.mode
-                      ? 'bg-indigo-900 text-white border-indigo-900 shadow-md ring-2 ring-indigo-400/20'
-                      : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                      ? 'bg-[#0F2A4A] text-white border-[#0F2A4A] shadow-md ring-2 ring-sky-400/30'
+                      : 'bg-white text-slate-700 border-slate-200 hover:bg-sky-50'
                   }`}
                 >
                   <div className="mb-1">{item.icon}</div>

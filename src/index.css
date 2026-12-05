@@ -257,3 +257,22 @@ body.khmer-font .line-clamp-2 {
 .animate-pulse-ring {
   animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
+
+/* Accessibility: Large Readable Text Mode */
+html.large-text-mode {
+  font-size: 18px;
+}
+
+html.large-text-mode button,
+html.large-text-mode input,
+html.large-text-mode select {
+  min-height: 44px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

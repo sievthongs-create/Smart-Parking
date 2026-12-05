@@ -1,6 +1,6 @@
 export type UserRole = 'driver' | 'operator' | 'admin' | 'developer' | 'docs';
 export type Language = 'en' | 'kh';
-export type DriverTab = 'home' | 'search' | 'map' | 'bookings' | 'activity' | 'profile' | 'admin' | 'subscriptions';
+export type DriverTab = 'home' | 'search' | 'map' | 'navigation' | 'bookings' | 'activity' | 'profile' | 'admin' | 'subscriptions';
 
 export interface CancellationPolicy {
   freeCancellationDeadlineMinutes: number; // e.g. 60 min before start
@@ -59,6 +59,8 @@ export interface ParkingLot {
   earlyAccessMinutes?: number;   // e.g. 15 minutes before general booking
   premiumDiscountEligible?: boolean; // Eligible for premium member discounts
   premiumDiscountPercent?: number;  // Configurable discount (e.g. 5-10%)
+  isFreeParking?: boolean; // Explicitly marked public FREE parking zone ($0.00)
+  accessibleEntrance?: boolean; // Step-free / mobility-friendly walkway & entrance
 }
 
 export interface ParkingSpace {
@@ -70,12 +72,30 @@ export interface ParkingSpace {
   size: string; // e.g. '2.5 m x 5.0 m'
   type: 'standard' | 'ev' | 'handicap' | 'vip';
   pricePerHour: number;
+  isFree?: boolean;
   imageUrl: string;
   currentVehiclePlate?: string;
   occupiedSince?: string;
   aiConfidence?: number;
   telemetrySource?: 'confirmed_sensor' | 'alpr_camera' | 'manual_attendant' | 'estimated';
   lastVerifiedAt?: string;
+}
+
+export interface SelectedSpaceSelection {
+  lotId: string;
+  lotName: string;
+  lotNameKh?: string;
+  address: string;
+  addressKh?: string;
+  spaceId: string;
+  spaceNumber: string;
+  level: string;
+  spaceType: ParkingSpace['type'];
+  isFree: boolean;
+  pricePerHour: number;
+  lat: number;
+  lng: number;
+  selectedAt: string;
 }
 
 export type BookingStatus = 'upcoming' | 'active' | 'completed' | 'cancelled' | 'expired';
@@ -479,7 +499,22 @@ export interface UserCurrentLocation {
   fallbackNoticeKh?: string;
 }
 
-export type TravelModeType = 'DRIVING' | 'TWO_WHEELER' | 'WALKING' | 'TRANSIT';
+export type TravelModeType = 'DRIVING' | 'TWO_WHEELER' | 'WALKING' | 'BICYCLING' | 'TRANSIT';
+
+export interface TransportModeEstimate {
+  mode: 'WALKING' | 'TWO_WHEELER' | 'DRIVING' | 'BICYCLING';
+  labelEn: string;
+  labelKh: string;
+  distanceMeters: number;
+  distanceKm: number;
+  distanceText: string;
+  durationMins: number;
+  durationText: string;
+  eta: string;
+  isLiveApi: boolean;
+  accessibleNoteEn?: string;
+  accessibleNoteKh?: string;
+}
 
 export interface DestinationPoint {
   id: string;

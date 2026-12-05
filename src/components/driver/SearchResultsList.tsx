@@ -97,7 +97,7 @@ export const SearchResultsList: React.FC<SearchResultsListProps> = ({
           )}
           <button
             onClick={onOpenFilters}
-            className="w-9 h-9 rounded-full bg-[#0D6B4E] text-white flex items-center justify-center shrink-0 shadow-sm cursor-pointer hover:bg-[#0A5C43]"
+            className="w-9 h-9 rounded-full bg-[#0F2A4A] text-white flex items-center justify-center shrink-0 shadow-sm cursor-pointer hover:bg-[#173A63]"
             title="Open Filters"
           >
             <SlidersHorizontal className="w-4 h-4" />
@@ -114,7 +114,7 @@ export const SearchResultsList: React.FC<SearchResultsListProps> = ({
             { id: 'nearest' as SmartParkingSortOption, label: 'Nearest' },
             { id: 'fastest' as SmartParkingSortOption, label: '⚡ Fastest' },
             { id: 'least_congested' as SmartParkingSortOption, label: '🌿 Least Traffic' },
-            { id: 'price' as SmartParkingSortOption, label: 'Lowest Price' },
+            { id: 'price' as SmartParkingSortOption, label: 'Free / Lowest Price' },
             { id: 'availability' as SmartParkingSortOption, label: 'Most Spaces' }
           ].map((item) => (
             <button
@@ -122,7 +122,7 @@ export const SearchResultsList: React.FC<SearchResultsListProps> = ({
               onClick={() => setSortBy(item.id)}
               className={`px-2.5 py-1 rounded-full whitespace-nowrap transition cursor-pointer font-bold ${
                 sortBy === item.id
-                  ? 'bg-[#0D6B4E] text-white shadow-xs'
+                  ? 'bg-[#0F2A4A] text-white shadow-xs'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
@@ -138,7 +138,7 @@ export const SearchResultsList: React.FC<SearchResultsListProps> = ({
           </span>
           <button
             onClick={onOpenMap}
-            className="font-bold text-[#0D6B4E] hover:underline flex items-center gap-1 cursor-pointer"
+            className="font-bold text-[#0284C7] hover:underline flex items-center gap-1 cursor-pointer"
           >
             <span>View on Map</span>
             <ChevronRight className="w-3.5 h-3.5" />
@@ -208,10 +208,10 @@ export const SearchResultsList: React.FC<SearchResultsListProps> = ({
                     </div>
                     <button
                       onClick={(e) => toggleBookmark(lot.id, e)}
-                      className="text-slate-400 hover:text-[#0D6B4E] p-1 cursor-pointer shrink-0"
+                      className="text-slate-400 hover:text-[#0284C7] p-1 cursor-pointer shrink-0"
                     >
                       {isBookmarked ? (
-                        <BookmarkCheck className="w-4 h-4 text-[#0D6B4E] fill-[#0D6B4E]" />
+                        <BookmarkCheck className="w-4 h-4 text-[#0284C7] fill-[#0284C7]" />
                       ) : (
                         <Bookmark className="w-4 h-4" />
                       )}
@@ -222,23 +222,33 @@ export const SearchResultsList: React.FC<SearchResultsListProps> = ({
 
                   <div className="flex items-center justify-between mt-2 pt-1 border-t border-slate-100 text-xs">
                     <div className="flex items-center gap-2 text-[11px] text-slate-500 font-medium">
-                      <span className="flex items-center gap-0.5 text-[#0D6B4E] font-bold">
+                      <span className="flex items-center gap-0.5 text-[#0284C7] font-bold">
                         <MapPin className="w-3 h-3" />
-                        {dist} km
+                        {distMeters < 1000 ? `${distMeters} m` : `${dist} km`}
                       </span>
                       <span>·</span>
                       <span className="font-semibold text-slate-700">
                         {driveMins}m drive
                       </span>
                       <span>·</span>
-                      <span className="text-emerald-600 font-bold">{lot.availableSpaces} spots</span>
+                      <span className={`font-bold ${lot.availableSpaces <= 0 ? 'text-red-600' : 'text-green-700'}`}>
+                        {lot.availableSpaces} spots
+                      </span>
                     </div>
 
                     <div className="text-right">
-                      <span className="font-extrabold text-xs text-[#0D6B4E]">
-                        {formatPrice(lot.hourlyRate)}
-                      </span>
-                      <span className="text-[10px] text-slate-400 font-normal"> /hr</span>
+                      {lot.isFreeParking || lot.hourlyRate === 0 ? (
+                        <span className="px-2 py-0.5 rounded-full bg-green-100 text-green-800 border border-green-300 font-black text-[10px]">
+                          FREE
+                        </span>
+                      ) : (
+                        <>
+                          <span className="font-extrabold text-xs text-[#0F2A4A]">
+                            {formatPrice(lot.hourlyRate)}
+                          </span>
+                          <span className="text-[10px] text-slate-400 font-normal"> /hr</span>
+                        </>
+                      )}
                     </div>
                   </div>
                 </div>
