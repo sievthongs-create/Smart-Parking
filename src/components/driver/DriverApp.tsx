@@ -625,7 +625,7 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-slate-200">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                      <span className="font-semibold text-slate-700">ParkEase Pass</span>
+                      <span className="font-semibold text-[#16A34A]">ParkEase Pass</span>
                       <span aria-hidden="true">·</span>
                       {userSubscription?.status === 'active' ? (
                         <span className="font-medium text-emerald-700">
@@ -647,7 +647,7 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
                   <div
                     role="tablist"
                     aria-label="Pass sections"
-                    className="inline-flex items-center bg-slate-200/70 p-1 rounded-lg self-start sm:self-auto"
+                    className="inline-flex items-center bg-emerald-50/90 border border-emerald-200/80 p-1 rounded-lg self-start sm:self-auto"
                   >
                     <button
                       type="button"
@@ -656,8 +656,8 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
                       onClick={() => setSubTab('plans')}
                       className={`px-4 py-2 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         subTab === 'plans'
-                          ? 'bg-white text-slate-900 shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          ? 'bg-[#16A34A] text-white shadow-xs'
+                          : 'text-emerald-800 hover:text-emerald-950'
                       }`}
                     >
                       Compare Plans
@@ -669,8 +669,8 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
                       onClick={() => setSubTab('my_subscription')}
                       className={`px-4 py-2 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         subTab === 'my_subscription'
-                          ? 'bg-white text-slate-900 shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          ? 'bg-[#16A34A] text-white shadow-xs'
+                          : 'text-emerald-800 hover:text-emerald-950'
                       }`}
                     >
                       {userSubscription?.status === 'active' ? 'My Pass (Active)' : 'My Pass'}
@@ -767,24 +767,24 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
               type="button"
               onClick={() => {
                 setIsNotificationsOpen(false);
-                setDriverTab('navigation');
-                navigateTo('/navigation');
+                setDriverTab('subscriptions');
+                navigateTo('/pass');
               }}
-              aria-label={t.navNavigation || 'Navigation'}
-              aria-current={driverTab === 'navigation' && !isNotificationsOpen ? 'page' : undefined}
+              aria-label={t.navPass || 'Pass'}
+              aria-current={driverTab === 'subscriptions' && !isNotificationsOpen ? 'page' : undefined}
               className={`flex-1 flex flex-col items-center justify-center gap-0.5 py-1 px-1 rounded-xl transition relative cursor-pointer min-h-[44px] ${
-                driverTab === 'navigation' && !isNotificationsOpen
-                  ? 'text-[#0F2A4A] bg-sky-50 font-black'
-                  : 'text-slate-400 hover:text-slate-600'
+                driverTab === 'subscriptions' && !isNotificationsOpen
+                  ? 'text-[#15803D] bg-emerald-50 font-black'
+                  : 'text-[#16A34A] hover:text-[#15803D] hover:bg-emerald-50/70'
               }`}
             >
               <div className="relative">
-                <Navigation className={`w-5 h-5 ${driverTab === 'navigation' && !isNotificationsOpen ? 'stroke-[2.5] text-[#0284C7]' : 'stroke-2'}`} />
-                {selectedSpace && (
+                <IdCard className={`w-5 h-5 text-[#16A34A] ${driverTab === 'subscriptions' && !isNotificationsOpen ? 'stroke-[2.5]' : 'stroke-2'}`} />
+                {userSubscription?.status === 'active' && (
                   <span className="absolute -top-1 -right-1 w-2 h-2 bg-[#16A34A] rounded-full" />
                 )}
               </div>
-              <span className="text-[10px] sm:text-[11px] font-bold tracking-tight whitespace-nowrap">{t.navNavigation || 'Navigation'}</span>
+              <span className="text-[10px] sm:text-[11px] font-bold tracking-tight whitespace-nowrap">{t.navPass || 'Pass'}</span>
             </button>
 
             <button
@@ -956,7 +956,7 @@ export const DriverApp: React.FC<{ initialTab?: any }> = ({ initialTab }) => {
                   setArrivalNoticeLot(null);
                   setDetailModalLot(targetLot);
                 }}
-                className="w-full py-3 px-4 rounded-full bg-[#0F2A4A] hover:bg-[#173A63] text-white font-black text-xs shadow-md transition cursor-pointer"
+                className="w-full py-3 px-4 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white font-black text-xs shadow-md transition cursor-pointer"
               >
                 Select / View Parking Space
               </button>

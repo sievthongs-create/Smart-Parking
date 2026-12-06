@@ -668,7 +668,7 @@ export const SetUserLocationModal: React.FC = () => {
                   type="button"
                   onClick={handleTriggerGpsAuto}
                   disabled={isLocatingUser}
-                  className="w-full py-3 px-4 rounded-2xl bg-[#0F2A4A] hover:bg-[#173A63] text-white font-black text-xs shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3 px-4 rounded-2xl bg-[#16A34A] hover:bg-[#15803D] text-white font-black text-xs shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {isLocatingUser ? (
                     <>

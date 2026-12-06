@@ -573,7 +573,7 @@ export const LotDetailModal: React.FC<LotDetailModalProps> = ({
           {selectedSpace && selectedSpace.status === 'available' ? (
             <button
               onClick={() => setConfirmPromptSpace(selectedSpace)}
-              className="flex-1 py-3.5 px-6 rounded-full bg-[#0F2A4A] hover:bg-[#1E3A5F] text-white font-black text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
+              className="flex-1 py-3.5 px-6 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white font-black text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>
                 {isFreeLot
@@ -588,7 +588,7 @@ export const LotDetailModal: React.FC<LotDetailModalProps> = ({
                 const avail = lotSpaces.find((s) => s.status === 'available');
                 if (avail) setConfirmPromptSpace(avail);
               }}
-              className="flex-1 py-3.5 px-6 rounded-full bg-[#0F2A4A] hover:bg-[#1E3A5F] text-white font-black text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
+              className="flex-1 py-3.5 px-6 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white font-black text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>{lang === 'kh' ? 'ជ្រើសរើសកន្លែងទំនេរ' : 'Select Available Space'}</span>
               <ChevronRight className="w-4 h-4" />

@@ -747,9 +747,9 @@ export const NavigationView: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleStartLiveNavigation}
-                  className="w-full py-3.5 px-5 rounded-xl bg-[#0F2A4A] hover:bg-[#1E3A5F] text-white font-black text-sm shadow-md flex items-center justify-center gap-2 transition cursor-pointer"
+                  className="w-full py-3.5 px-5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-black text-sm shadow-md flex items-center justify-center gap-2 transition cursor-pointer"
                 >
-                  <Navigation className="w-4 h-4 text-sky-300" />
+                  <Navigation className="w-4 h-4 text-emerald-100" />
                   <span>{t.startNavigationBtn || 'Start Navigation'}</span>
                 </button>
 
@@ -785,7 +785,7 @@ export const NavigationView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setArrivedLot(null)}
-                className="w-full py-3 rounded-xl bg-[#0F2A4A] text-white font-bold text-sm cursor-pointer"
+                className="w-full py-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-sm cursor-pointer transition"
               >
                 {lang === 'kh' ? 'រួចរាល់' : 'Done'}
               </button>

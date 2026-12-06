@@ -325,7 +325,7 @@ export const RouteComparisonPanel: React.FC<RouteComparisonPanelProps> = ({
           onClick={() => {
             if (activeRoute) onStartNavigation(activeRoute);
           }}
-          className="col-span-2 h-11 min-h-[44px] px-4 rounded-xl bg-[#0F2A4A] hover:bg-[#173A63] active:bg-[#0B2038] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs transition cursor-pointer disabled:opacity-50"
+          className="col-span-2 h-11 min-h-[44px] px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] active:bg-[#166534] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs transition cursor-pointer disabled:opacity-50"
         >
           <Navigation className="w-4 h-4 fill-current shrink-0" />
           <span>

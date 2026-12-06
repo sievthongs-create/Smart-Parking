@@ -229,10 +229,10 @@ export const ParkingFacilityCard: React.FC<ParkingFacilityCardProps> = ({
         <button
           type="button"
           onClick={() => (onReserve ? onReserve(lot) : onViewDetails(lot))}
-          className="flex-1 py-2 px-2.5 rounded-xl bg-[#0F2A4A] hover:bg-[#173A63] text-white text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer shadow-xs min-h-[44px]"
+          className="flex-1 py-2 px-2.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer shadow-xs min-h-[44px]"
           title="Select or reserve a spot at this facility"
         >
-          <CalendarCheck className="w-3.5 h-3.5 text-sky-300" />
+          <CalendarCheck className="w-3.5 h-3.5 text-emerald-100" />
           <span>{isFreeLot ? (lang === 'kh' ? 'ជ្រើសរើសឥតគិតថ្លៃ' : 'Select Free') : (lang === 'kh' ? 'កក់កន្លែង' : 'Reserve')}</span>
         </button>
       </div>

@@ -571,10 +571,10 @@ export const ParkingBottomSheet: React.FC<ParkingBottomSheetProps> = ({
               className={`flex-1 h-8 px-2 rounded-lg font-bold text-[11px] flex items-center justify-center gap-1 transition cursor-pointer ${
                 isFull
                   ? 'bg-slate-200 text-slate-400 cursor-not-allowed border border-slate-300'
-                  : 'bg-[#0F2A4A] hover:bg-[#173A63] text-white'
+                  : 'bg-[#16A34A] hover:bg-[#15803D] text-white'
               }`}
             >
-              <CheckCircle2 className="w-3 h-3 text-sky-300 shrink-0" />
+              <CheckCircle2 className="w-3 h-3 text-emerald-100 shrink-0" />
               <span className="truncate">
                 {isFull
                   ? 'Full'

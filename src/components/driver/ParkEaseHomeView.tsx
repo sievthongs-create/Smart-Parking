@@ -494,9 +494,9 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                     <button
                       type="button"
                       onClick={onOpenMap}
-                      className="px-2.5 py-1 rounded-lg bg-[#0F2A4A] hover:bg-[#173A63] text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer transition"
+                      className="px-2.5 py-1 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer transition"
                     >
-                      <MapIcon className="w-3 h-3 text-sky-300" />
+                      <MapIcon className="w-3 h-3 text-emerald-100" />
                       <span>{lang === 'kh' ? 'បើកផែនទី' : 'Find Parking Map'}</span>
                     </button>
                     <button
@@ -582,8 +582,8 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                       onClick={() => handleSelectQuickDestination(dest.query)}
                       className={`px-2.5 py-1 rounded-full border text-xs font-medium shrink-0 transition-colors cursor-pointer shadow-2xs flex items-center gap-1 ${
                         searchQuery.toLowerCase() === dest.query.toLowerCase()
-                          ? 'bg-[#0F2A4A] text-white border-[#0F2A4A]'
-                          : 'bg-neutral-50 hover:bg-sky-50 border-neutral-200 text-neutral-700'
+                          ? 'bg-[#16A34A] text-white border-[#16A34A]'
+                          : 'bg-neutral-50 hover:bg-emerald-50 border-neutral-200 text-neutral-700'
                       }`}
                     >
                       <span>{lang === 'kh' ? dest.nameKh : dest.name.split(' (')[0]}</span>
@@ -681,7 +681,7 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                       onClick={() => {
                         if (heroLot) onReserveLot(heroLot);
                       }}
-                      className="flex-1 py-1.5 px-2 rounded-lg bg-[#0F2A4A] hover:bg-[#173A63] text-white text-xs font-bold transition text-center shadow-2xs cursor-pointer"
+                      className="flex-1 py-1.5 px-2 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold transition text-center shadow-2xs cursor-pointer"
                     >
                       {heroLot && (heroLot.isFreeParking || heroLot.hourlyRate === 0)
                         ? (lang === 'kh' ? 'ជ្រើសរើសឥតគិតថ្លៃ' : 'Select Free Bay')
@@ -1005,7 +1005,7 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                             e.stopPropagation();
                             onReserveLot(freeLot);
                           }}
-                          className="flex-1 py-1.5 px-2 rounded-lg bg-[#0F2A4A] hover:bg-[#173A63] text-white text-[11px] font-bold cursor-pointer transition"
+                          className="flex-1 py-1.5 px-2 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-[11px] font-bold cursor-pointer transition"
                         >
                           {lang === 'kh' ? 'ជ្រើសរើសកន្លែង' : 'Select Free Bay'}
                         </button>
@@ -1156,9 +1156,9 @@ export const ParkEaseHomeView: React.FC<ParkEaseHomeViewProps> = ({
                           e.stopPropagation();
                           onReserveLot(lot);
                         }}
-                        className="py-1.5 px-3 rounded-lg bg-[#0F2A4A] hover:bg-[#173A63] text-white text-xs font-bold transition text-center flex-1 shadow-2xs flex items-center justify-center gap-1 cursor-pointer"
+                        className="py-1.5 px-3 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold transition text-center flex-1 shadow-2xs flex items-center justify-center gap-1 cursor-pointer"
                       >
-                        <Lock className="w-3 h-3 text-sky-300" />
+                        <Lock className="w-3 h-3 text-emerald-100" />
                         <span>{isFree ? 'Select Free' : 'Reserve'}</span>
                       </button>
                     </div>

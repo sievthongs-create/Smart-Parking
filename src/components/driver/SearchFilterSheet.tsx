@@ -301,7 +301,7 @@ export const SearchFilterSheet: React.FC<SearchFilterSheetProps> = ({
           <button
             type="button"
             onClick={handleApply}
-            className="py-2.5 rounded-xl bg-[#0F2A4A] hover:bg-[#173A63] text-white font-bold text-xs shadow-md transition cursor-pointer"
+            className="py-2.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-xs shadow-md transition cursor-pointer"
           >
             Apply Filters
           </button>

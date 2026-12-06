@@ -518,7 +518,7 @@ export const BookingDetailsModal: React.FC<BookingDetailsModalProps> = ({
             <button
               type="button"
               onClick={handleProceedToReview}
-              className="w-full py-3.5 px-4 rounded-xl bg-[#0F2A4A] hover:bg-[#173A63] active:bg-[#0B2038] text-white font-bold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] active:bg-[#166534] text-white font-bold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>{isFreeLot ? 'Confirm Free Space ($0.00)' : `Review Price (${formatPrice(pricing.totalAmount)})`}</span>
               <ArrowRight className="w-4 h-4" />
@@ -651,7 +651,7 @@ export const BookingDetailsModal: React.FC<BookingDetailsModalProps> = ({
               type="button"
               disabled={isSubmitting}
               onClick={handleConfirmBooking}
-              className="w-full py-3.5 px-4 rounded-xl bg-[#0F2A4A] hover:bg-[#173A63] active:bg-[#0B2038] text-white font-bold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="w-full py-3.5 px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] active:bg-[#166534] text-white font-bold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>
@@ -660,7 +660,7 @@ export const BookingDetailsModal: React.FC<BookingDetailsModalProps> = ({
                 </>
               ) : (
                 <>
-                  <ShieldCheck className="w-4 h-4 text-sky-300" />
+                  <ShieldCheck className="w-4 h-4 text-emerald-100" />
                   <span>{isFreeLot ? 'Confirm Free Space ($0.00)' : `Confirm & Pay ${formatPrice(pricing.totalAmount)}`}</span>
                 </>
               )}
@@ -737,9 +737,9 @@ export const BookingDetailsModal: React.FC<BookingDetailsModalProps> = ({
                   onClose();
                   startNavigationToLot(activeLot);
                 }}
-                className="w-full py-3.5 px-4 rounded-xl bg-[#0F2A4A] hover:bg-[#173A63] text-white font-bold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3.5 px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Navigation className="w-4 h-4 fill-current text-sky-300" />
+                <Navigation className="w-4 h-4 fill-current text-emerald-100" />
                 <span>Get Directions to {activeLot.name.split(' ')[0]}</span>
               </button>
 

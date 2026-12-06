@@ -143,17 +143,17 @@ export const Header: React.FC = () => {
                     aria-current={isActive ? 'page' : undefined}
                     className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer relative min-h-[36px] ${
                       isActive
-                        ? 'text-[#0F2A4A] bg-sky-50 font-black'
-                        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
+                        ? 'text-[#15803D] bg-emerald-50 font-black'
+                        : 'text-[#16A34A] hover:text-[#15803D] hover:bg-emerald-50/70'
                     }`}
                   >
                     {item.icon}
                     <span>{item.label}</span>
                     {item.id === 'bookings' && activeBooking && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#0F2A4A] animate-pulse" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A] animate-pulse" />
                     )}
                     {item.id === 'subscriptions' && userSubscription?.status === 'active' && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-sky-500" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
                     )}
                   </button>
                 );
@@ -257,8 +257,8 @@ export const Header: React.FC = () => {
               onClick={() => setIsTelegramModalOpen(true)}
               className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer min-h-[34px] ${
                 telegramSettings?.enabled && telegramSettings?.chatId
-                  ? 'bg-sky-50 text-sky-850 border-sky-200 hover:bg-sky-100'
-                  : 'bg-slate-100 hover:bg-slate-200/80 text-slate-700 border-slate-200'
+                  ? 'bg-emerald-100 text-[#15803D] border-emerald-300 hover:bg-emerald-200/70'
+                  : 'bg-emerald-50 hover:bg-emerald-100 text-[#15803D] border-emerald-200'
               }`}
               title={
                 telegramSettings?.enabled && telegramSettings?.chatId
@@ -266,13 +266,13 @@ export const Header: React.FC = () => {
                   : 'Connect Telegram to receive passes & 15m expiry warnings'
               }
             >
-              <MessageSquare className="w-3.5 h-3.5 text-[#0088cc]" />
+              <MessageSquare className="w-3.5 h-3.5 text-[#16A34A]" />
               <span className="hidden sm:inline">
                 {telegramSettings?.enabled && telegramSettings?.chatId ? 'Telegram Linked' : 'Telegram'}
               </span>
               <span
                 className={`w-2 h-2 rounded-full ${
-                  telegramSettings?.enabled && telegramSettings?.chatId ? 'bg-sky-500' : 'bg-amber-400'
+                  telegramSettings?.enabled && telegramSettings?.chatId ? 'bg-[#16A34A]' : 'bg-amber-400'
                 }`}
               />
             </button>
@@ -281,12 +281,12 @@ export const Header: React.FC = () => {
             {!currentUser ? (
               <button
                 onClick={() => navigateTo('/login')}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0F2A4A] hover:bg-[#0A5C43] text-white shadow-xs transition cursor-pointer min-h-[34px]"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#16A34A] hover:bg-[#15803D] text-white shadow-xs transition cursor-pointer min-h-[34px]"
                 title="Sign In or Register"
               >
                 <Lock className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Log In / Register</span>
-                <span className="sm:hidden">Log In</span>
+                <span className="hidden sm:inline text-white">Log In / Register</span>
+                <span className="sm:hidden text-white">Log In</span>
               </button>
             ) : (
               <div className="hidden sm:flex items-center gap-1">
@@ -498,6 +498,7 @@ export const Header: React.FC = () => {
           <div className="md:hidden py-3 border-t border-slate-100 space-y-1">
             {navLinks.map((item) => {
               const isActive = driverTab === item.id && !isOperatorMode;
+              const isPass = item.id === 'subscriptions';
               return (
                 <button
                   key={item.id}
@@ -506,8 +507,8 @@ export const Header: React.FC = () => {
                   aria-current={isActive ? 'page' : undefined}
                   className={`w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-xs font-bold transition cursor-pointer min-h-[44px] ${
                     isActive
-                      ? 'text-[#0F2A4A] bg-sky-50 font-black'
-                      : 'text-slate-600 hover:bg-slate-50'
+                      ? 'text-[#15803D] bg-emerald-50 font-black'
+                      : 'text-[#16A34A] hover:bg-emerald-50/70'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
@@ -515,10 +516,10 @@ export const Header: React.FC = () => {
                     <span>{item.label}</span>
                   </div>
                   {item.id === 'bookings' && activeBooking && (
-                    <span className="w-2 h-2 rounded-full bg-[#0F2A4A] animate-pulse" />
+                    <span className="w-2 h-2 rounded-full bg-[#16A34A] animate-pulse" />
                   )}
                   {item.id === 'subscriptions' && userSubscription?.status === 'active' && (
-                    <span className="w-2 h-2 rounded-full bg-sky-500" />
+                    <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
                   )}
                 </button>
               );
@@ -589,7 +590,7 @@ export const Header: React.FC = () => {
                     setIsMobileMenuOpen(false);
                     navigateTo('/login');
                   }}
-                  className="w-full py-2.5 px-3 rounded-xl bg-[#0F2A4A] text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                  className="w-full py-2.5 px-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-xs"
                 >
                   <Lock className="w-4 h-4" />
                   <span>Log In or Register</span>
